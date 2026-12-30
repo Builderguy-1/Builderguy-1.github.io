@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-IN">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chander Kant Sharma (CK): building a sport you get to play</title>
+<meta name="description" content="CK is the co-founder of TorqWars, India's competitive RC racing. Take a lap of a track shaped like his name.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://builderguy-1.github.io/">
+<meta property="og:url" content="https://builderguy-1.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="You've watched enough. Take a lap.">
+<meta property="og:description" content="Chander Kant Sharma (CK), co-founder of TorqWars.">
+<meta property="og:image" content="https://builderguy-1.github.io/assets/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Oxanium-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#ck">Skip the race</a>
+<header class="top">
+  <p class="name">Chander Kant Sharma</p>
+  <nav aria-label="Profiles">
+    <a href="https://www.linkedin.com/in/chanderkantsharma/">LinkedIn</a>
+    <a href="https://x.com/ck_builderguy">X</a>
+    <a href="https://www.instagram.com/ck.builderguy/">Instagram</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h">
+  <div class="lead">
+    <h1 id="h">You&rsquo;ve watched <img src="assets/images/enough.svg" alt="enough" width="581" height="169"></h1>
+    <div class="ask">
+      <p>Beat the autopilot.<br><span class="k">Arrow keys steer and brake.</span><span class="m">Hold left or right to steer.</span></p>
+      <button id="go" class="btn">Start your lap</button>
+    </div>
+  </div>
+  <div id="race" class="race">
+    <canvas id="c" role="img" aria-label="A top-down race track shaped like the letters C and K, with a small RC car driving around it"></canvas>
+    <div class="hud" id="hud" hidden>
+      <p><span>Lap</span><b id="t">0.00</b></p>
+      <p><span id="refl">Autopilot</span><b id="ref">0.00</b></p>
+      <button id="quit" aria-label="Leave the race">Quit</button>
+    </div>
+    <div class="lights" id="lights" hidden aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="done" id="done" hidden role="status">
+      <p class="time" id="dt"></p>
+      <p class="gap" id="dg"></p>
+      <p class="truth">You want another go. That&rsquo;s the whole business.</p>
+      <div><button id="again" class="btn">Go again</button><a id="why" class="btn ghost" href="#ck">See what I&rsquo;m building</a></div>
+    </div>
+    <div class="pads" id="pads" hidden><button id="pl" aria-label="Steer left">&larr;</button><button id="pr" aria-label="Steer right">&rarr;</button></div>
+  </div>
+</section>
+
+<section class="ck" id="ck" tabindex="-1">
+  <figure><img src="assets/images/ck.jpg" width="1000" height="1000" alt="CK, smiling, in glasses and a dark polo shirt"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34V0H34M100 66V100H66"/></svg></figure>
+  <div>
+    <h2>I&rsquo;m building a sport you get to play.</h2>
+    <p>I&rsquo;m CK, co-founder of TorqWars. Millions watch machines race. Almost nobody gets to race one.</p>
+    <p>We&rsquo;re fixing that with RC cars first: arenas, a league and D2C. The first arena is in Bandra, Mumbai.</p>
+    <p class="mission">To make battling with machines a real sport.</p>
+  </div>
+</section>
+
+<section class="cars">
+  <img src="assets/images/cars.jpg" width="1800" height="1350" loading="lazy" alt="RC trucks lined up on green turf beside TorqWars boards">
+  <div>
+    <h2>It was never a toy.</h2>
+    <p>Game Day, Bandra. 17 Oct 2026.</p>
+  </div>
+</section>
+
+<section class="past">
+  <h2>It was always a tournament.</h2>
+  <ol>
+    <li><h3>Beyblades</h3><p><b>As a kid, Guwahati</b>I customised them, sold them and ran the tournaments.</p></li>
+    <li><h3>StockSelect</h3><p><b>2018 to 2022</b>A community for traders, built while I traded for a living.</p></li>
+    <li><h3>Fino Leagues</h3><p><b>2023 to 2024</b>Trading, turned into a league.</p></li>
+    <li><h3>Grull.work</h3><p><b>2023 to 2024</b>A freelance marketplace and design studio. It didn&rsquo;t find product-market fit. I sold the platform.</p></li>
+    <li><h3>Korzi</h3><p><b>2025 to 2026</b>RC machines for people who want control and chaos.</p></li>
+    <li><h3><a href="https://www.instagram.com/torqwars/"><img src="assets/images/torqwars.svg" alt="TorqWars, on Instagram"></a></h3><p><b>2026, with The Foundery</b>The machines, the arena and the league. All of it, in one place.</p></li>
+  </ol>
+</section>
+
+<section class="words">
+  <h2>I write about the business and culture of competitive machines.</h2>
+  <blockquote>I think we&rsquo;ve underestimated how much humans love competing. Not watching competition. Actually competing.</blockquote>
+  <blockquote>Most of us stopped playing somewhere in our twenties. It just happened.</blockquote>
+  <blockquote>If you pitch a city, a mall or a ground for an event, ask who pays for what stays, who pays for what goes, and what the owner earns if you leave after one year.</blockquote>
+  <a class="btn dark" href="https://www.linkedin.com/in/chanderkantsharma/recent-activity/all/">Read the posts on LinkedIn</a>
+</section>
+
+<section class="turn">
+  <h2>Your turn.</h2>
+  <p>Want to build this sport, race in it or put your brand on it? Write to me.</p>
+  <div>
+    <a class="btn dark" href="https://www.linkedin.com/in/chanderkantsharma/">Message me on LinkedIn</a>
+    <button id="back" class="btn line">Take another lap</button>
+  </div>
+</section>
+</main>
+<footer><p>Chander Kant Sharma. Mumbai.</p><p><a href="https://x.com/ck_builderguy">X @ck_builderguy</a><a href="https://www.instagram.com/ck.builderguy/">Instagram @ck.builderguy</a></p></footer>
+<script src="js/race.js"></script>
+</body>
+</html>
