@@ -649,7 +649,8 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
 
 /* ---------- MAKE IT FAIR (src/play): the ring lies down and is a track; the words keep their place while the section passes ---------- */
 .scene--fair{min-height:175svh;display:block;padding-top:0;padding-bottom:0}
-.fair{position:sticky;top:0;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--bar) + var(--s3)) 0 var(--s3)}
+/* anchored to the top: the title stands still whatever comes and goes under it */
+.fair{position:sticky;top:0;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;padding:max(calc(var(--bar) + var(--s3)),14svh) 0 var(--s3)}
 .fair__col{margin-left:auto}
 .fair .lead{margin-top:var(--s3);font-weight:500;max-width:24ch}
 .fair__ui{margin-top:var(--s4)}
@@ -682,6 +683,7 @@ html:not(.js) .fair__ui,.no-play .fair__ui{display:none}
 .fair__swap:hover{border-color:var(--hot)}
 .fair__swap[aria-pressed=true]{background:rgba(243,241,238,.12);border-color:var(--ink)}
 .fair__done{margin-top:var(--s3);padding-top:var(--s2);border-top:1px solid var(--rule)}
+.fair__done.is-off{visibility:hidden}
 .fair__done p{margin:0;font-size:var(--t-part);line-height:1.45;text-wrap:pretty}
 .fair__done .fair__won{font-weight:var(--w-strong)}
 .fair__done .fair__won.is-undone{text-decoration:line-through;text-decoration-thickness:1px;color:var(--soft)}
@@ -693,7 +695,7 @@ html:not(.js) .fair__ui,.no-play .fair__ui{display:none}
 @media (max-width:43.74em){
   /* the track keeps the top third; the words and the control stand under it on their own ground */
   .scene--fair{min-height:165svh;padding-top:0}
-  .fair{justify-content:flex-end;padding:33svh 0 var(--s2)}
+  .fair{padding:35svh 0 var(--s2)}
   .fair__col{margin:0 calc(60px - var(--edge)) 0 0}
   .fair__col::before{content:"";inset:-48px -100vw -40px;background:rgba(var(--shade),.86);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 48px);mask-image:linear-gradient(to bottom,transparent,#000 48px);-webkit-mask-composite:source-over;mask-composite:add}
   .fair .lead{margin-top:var(--s1)}
@@ -707,6 +709,15 @@ html:not(.js) .fair__ui,.no-play .fair__ui{display:none}
   .has-end .fair__say{min-height:0}
   .has-end .lead,.has-end .fair__label{display:none}      /* solved: the ending needs the room */
   .fair__done .go a{min-height:44px}
+}
+/* an upright tablet: the words start under the track */
+@media (min-width:43.75em) and (max-width:64em) and (orientation:portrait){.fair{padding-top:40svh}.has-end .lead{display:none}}
+/* a low, wide window: the ending needs the room the first line had */
+@media (min-width:43.75em) and (max-height:51em){
+  .fair{padding-top:calc(var(--bar) + var(--s1));padding-bottom:var(--s1)}
+  .fair__ui{margin-top:var(--s3)}.fair__label{margin-top:var(--s2)}
+  .has-end .lead{display:none}.has-end .fair__say{min-height:0}
+  .fair__done{margin-top:var(--s2)}.fair__toy{margin-top:var(--s2)}
 }
 /* a window too low to hold it all: the words scroll like any others */
 @media (max-height:40em){.scene--fair{min-height:0}.fair{position:static;min-height:0}}
