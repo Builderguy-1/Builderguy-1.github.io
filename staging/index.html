@@ -650,13 +650,24 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
 /* ---------- MAKE IT FAIR (src/play): the ring lies down and is a track; the words keep their place while the section passes ---------- */
 .scene--fair{min-height:175svh;display:block;padding-top:0;padding-bottom:0}
 /* anchored to the top: the title stands still whatever comes and goes under it */
-.fair{position:sticky;top:0;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;padding:max(calc(var(--bar) + var(--s3)),14svh) 0 var(--s3)}
+.fair{position:sticky;top:calc(var(--over,0px)*-1);min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;padding:max(calc(var(--bar) + var(--s3)),12svh) 0 var(--s2)}
 .fair__col{margin-left:auto}
 .fair .lead{margin-top:var(--s3);font-weight:500;max-width:24ch}
 .fair__ui{margin-top:var(--s4)}
 html:not(.js) .fair__ui,.no-play .fair__ui{display:none}
 /* a hundred races as a hundred marks in two heaps. One machine's are full, the other's are rings: told apart without colour */
 .fair__heaps{display:grid;grid-template-columns:1fr 1fr;row-gap:var(--s1)}
+.fair__heaps[hidden],.fair__duo[hidden]{display:none}
+.fair__side.fair__row{flex-direction:row;justify-content:space-between;align-items:baseline;gap:var(--s2)}
+.fair__duo .fair__marks{height:28px;margin-top:4px}
+.fair__duo .fair__marks i{width:4px;height:4px;border-width:1px}      /* two hundred marks: smaller ones, the words keep their size */
+.fair__cap + .fair__marks{margin-top:var(--s1)}
+.fair__side.fair__cap{color:var(--ink)}
+.has-end .lead{display:none}      /* once it has been made fair the two rows say what the first line said, and the ending needs its room */
+.fair__cap .count{font-size:var(--t-part)}
+/* the moment it is made fair the room is at its brightest: the ground behind the words is stronger for that second */
+.fair__col::before{transition:background-color .35s linear}
+.is-flash .fair__col::before{background-color:rgba(var(--shade),.93)}
 .fair__marks{grid-column:1 / -1;position:relative;height:47px}
 .fair__marks i{position:absolute;left:0;top:0;box-sizing:border-box;width:7px;height:7px;border-radius:50%;background:var(--hot);border:1.5px solid var(--hot);
   transition:transform .55s cubic-bezier(.2,.7,.2,1),background-color .3s linear,border-color .3s linear;will-change:transform}
@@ -697,7 +708,7 @@ html:not(.js) .fair__ui,.no-play .fair__ui{display:none}
   .scene--fair{min-height:165svh;padding-top:0}
   .fair{padding:35svh 0 var(--s2)}
   .fair__col{margin:0 calc(60px - var(--edge)) 0 0}
-  .fair__col::before{content:"";inset:-48px -100vw -40px;background:rgba(var(--shade),.86);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 48px);mask-image:linear-gradient(to bottom,transparent,#000 48px);-webkit-mask-composite:source-over;mask-composite:add}
+  .fair__col::before{content:"";inset:-48px -100vw -96px;background:rgba(var(--shade),.86);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 48px,#000 calc(100% - 96px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 48px,#000 calc(100% - 96px),transparent);-webkit-mask-composite:source-over;mask-composite:add}
   .fair .lead{margin-top:var(--s1)}
   .fair__ui{margin-top:var(--s2)}
   .fair__label{margin-top:var(--s2)}
@@ -707,16 +718,18 @@ html:not(.js) .fair__ui,.no-play .fair__ui{display:none}
   .fair__toy{margin-top:var(--s1)}
   .fair__done p{font-size:var(--t-body)}
   .has-end .fair__say{min-height:0}
-  .has-end .lead,.has-end .fair__label{display:none}      /* solved: the ending needs the room */
+  .has-end .lead{display:none}
+  .is-fair .fair__say,.is-fair .fair__swap{display:none}      /* the two rows carry the same numbers; the line is still said to a screen reader */
+  .is-flash .fair__col::before{background-color:rgba(var(--shade),.96)}      /* solved: the ending needs the room */
   .fair__done .go a{min-height:44px}
 }
 /* an upright tablet: the words start under the track */
-@media (min-width:43.75em) and (max-width:64em) and (orientation:portrait){.fair{padding-top:40svh}.has-end .lead{display:none}}
+@media (min-width:43.75em) and (max-width:64em) and (orientation:portrait){.fair{padding-top:38svh}}
 /* a low, wide window: the ending needs the room the first line had */
 @media (min-width:43.75em) and (max-height:51em){
   .fair{padding-top:calc(var(--bar) + var(--s1));padding-bottom:var(--s1)}
   .fair__ui{margin-top:var(--s3)}.fair__label{margin-top:var(--s2)}
-  .has-end .lead{display:none}.has-end .fair__say{min-height:0}
+  .has-end .fair__say{min-height:0}
   .fair__done{margin-top:var(--s2)}.fair__toy{margin-top:var(--s2)}
 }
 /* a window too low to hold it all: the words scroll like any others */
@@ -796,12 +809,20 @@ html:not(.js) .fair__ui,.no-play .fair__ui{display:none}
       <div class="fair">
         <div class="col fair__col">
           <h2 class="title-build" id="fair-h" tabindex="-1">Make it fair.</h2>
-          <p class="lead">One of them is faster. The other has the better driver.</p>
+          <p class="lead">Two machines. One is faster. The other has the better driver.</p>
           <div class="fair__ui">
             <div class="fair__heaps" aria-hidden="true">
               <div class="fair__marks"></div>
               <p class="fair__side fair__side--a"><span><b class="count">93</b> Faster machine</span><i></i></p>
               <p class="fair__side fair__side--b"><span>Other machine <b class="count">7</b></span><i>better driver</i></p>
+            </div>
+            <!-- made fair: both seatings at once. Here a heap is a driver's, and the marks still say which machine -->
+            <div class="fair__duo" aria-hidden="true" hidden>
+              <p class="fair__side fair__row"><span>Better driver</span><span>Other driver</span></p>
+              <div class="fair__marks"></div>
+              <p class="fair__side fair__row fair__cap"><span><b class="count">81</b> in one machine</span><span><b class="count">19</b></span></p>
+              <div class="fair__marks"></div>
+              <p class="fair__side fair__row fair__cap"><span><b class="count">82</b> in the other</span><span><b class="count">18</b></span></p>
             </div>
             <label class="fair__label" for="fair-w">Weight on the faster one</label>
             <input class="fair__range" id="fair-w" type="range" min="0" max="100" step="1" value="15">
@@ -809,7 +830,7 @@ html:not(.js) .fair__ui,.no-play .fair__ui{display:none}
             <button class="fair__swap" type="button" aria-pressed="false">Swap the drivers</button>
           </div>
           <div class="fair__done" hidden>
-            <p class="fair__won">The driver decides now.</p>
+            <p class="fair__won">Same driver. Either machine. That&nbsp;is&nbsp;fair.</p>
             <p>On 27 September we set every car to half speed. Some people turned theirs back up.</p>
             <p class="go"><a href="mailto:ck@torqwars.com?subject=The%20dial" data-contact="fair">Who should hold the dial?</a></p>
           </div>
