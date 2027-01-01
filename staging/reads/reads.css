@@ -85,6 +85,7 @@ article{max-width:var(--wide);display:flex;flex-direction:column}
 .partner{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px}
 .partner>span{color:var(--soft)}
 .ends .partner a{gap:12px;text-decoration:none;line-height:1.2}
+.ends .partner a .nb{margin-left:calc(.24em - 12px)}      /* one title, not two things with a gap between them */
 .partner svg{width:22px;height:12px;flex:none;transition:transform .25s ease}
 .partner a:hover svg{transform:translateX(5px)}
 .to-note{--c:var(--ice)}.to-build{--c:var(--amber)}
@@ -188,7 +189,7 @@ html:not(.paged) .body{max-width:37rem}
   .list .date{display:none}.list li{display:flex;gap:var(--s2)}
   .ends{flex-wrap:wrap}.partner{flex:1 1 100%}
 }
-@media (max-width:379px){.back{font-size:.9375rem}.ends .partner a{white-space:nowrap;gap:8px}.ends{column-gap:12px!important}:root{--edge:16px}.list li{flex-wrap:wrap;gap:0 8px}.list li .date{display:none}.list .sample{margin-top:-8px}.list{padding-top:0}.list section{margin-bottom:var(--s1)}.bar{font-size:.875rem;padding:0 12px;gap:0 4px}.bar a{min-width:0}.bar nav{gap:7px}.list{padding-bottom:0}.list h1{font-size:2rem;margin-bottom:var(--s1)}.list .foot{margin:0}}
+@media (max-width:379px){.back{font-size:.9375rem}.ends .partner a{white-space:nowrap;gap:8px}.ends .partner a .nb{margin-left:calc(.24em - 8px)}.ends{column-gap:12px!important}:root{--edge:16px}.list li{flex-wrap:wrap;gap:0 8px}.list li .date{display:none}.list .sample{margin-top:-8px}.list{padding-top:0}.list section{margin-bottom:var(--s1)}.bar{font-size:.875rem;padding:0 12px;gap:0 4px}.bar a{min-width:0}.bar nav{gap:7px}.list{padding-bottom:0}.list h1{font-size:2rem;margin-bottom:var(--s1)}.list .foot{margin:0}}
 @media (forced-colors:active){.scene,.sliver{display:none}}
 /* phones: the name and four links share one row, as on the front page */
 @media (max-width:43.74em){.bar{flex-wrap:nowrap;gap:0;padding:0 12px}.bar nav{gap:0}.bar nav a{padding:0 6px}.bar .name{padding-right:4px}}
@@ -231,7 +232,7 @@ article h1{view-transition-name:piece;width:fit-content}
 @media (max-width:699px),(max-height:520px){.credit a,.top a{padding-block:14px}}
 /* phones: the torn strip is too thin to read as another room; the page runs to both edges (the way there is in the foot) */
 @media (max-width:699px){.sliver{display:none}}
-@media (max-width:21.25em){.bar nav a{min-width:0;padding:0 4px}}
+@media (max-width:21.25em){.bar nav a{padding:0 1px}html .ends .partner a{font-size:1.375rem}}
 /* ---------- THE LIGHT GOES WITH THE READING: --p is 0 on the first page and 1 on the last (reads.js). The picture slides towards the words, a veil
    over it thins, and on the last page the other room opens wider and the way to it lights. Only translate and opacity move ---------- */
 :root{--p:0;--way:-1;--lift:1.55;--veil:.36;--open:1.2;--dark:.72}

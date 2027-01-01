@@ -114,8 +114,6 @@ html .count{text-transform:none;letter-spacing:0}
 @media (max-width:22.5em) and (orientation:portrait){html .scene--top .voice{font-size:min(calc(var(--voice)*var(--k-voice)),9.6vw)}}
 /* after the second jury, 1 Jan 2027 */
 html .skill--cold .skill__l{font-size:clamp(1.25rem,.88rem + .825vw,1.8rem)}                       /* the two voices read as one size */
-html .skill:focus-visible{outline:none;box-shadow:none}
-html .skill:focus-visible .skill__n{outline:3px solid var(--ink);outline-offset:5px;border-radius:2px}      /* the box is round the word, never the heading beside it */
 @media (max-width:43.74em){
   html .note__t{min-height:44px;padding-block:8px;box-sizing:border-box}
   html:root{--k-read:1.03}
@@ -384,7 +382,8 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
 /* ---------- 5: what I bring. A ledger under the ring (the machine stands high in this scene: data-fy), on one axis: the tear.
    Every row reads the same way: the skill is named up to the axis, what was done follows after it. The two hands are told by their face
    (cold: the serif; hot: Inter 600) and by the light that answers. At rest six plain lines. The one that is looked at lights its picture
-   in the room, draws its mark, and the others step back.
+   in the room, draws its mark, and the others step back. Nothing is opened or done by a row, so a row is no stop for the keyboard: the light answers a
+   pointer and the scroll only, and it is decoration (aria-hidden), so nothing is kept from anybody.
    Forms tried and dropped, 1 Jan 2027: two columns beside the ring (a list twice), six names in one row (a table), names swapping sides (hard to read) ---------- */
 .scene--skills{justify-content:flex-end;padding-top:calc(var(--bar) + var(--s4));padding-bottom:clamp(36px,6svh,72px)}
 .bring{position:relative;width:100%;max-width:92rem;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3.4vw,64px)}
@@ -402,11 +401,9 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
 .skill__l{grid-column:2;color:#e4e2e6;text-wrap:balance;transition:color .3s ease}
 .skill--cold .skill__l{font:400 clamp(1.5rem,1rem + 1.1vw,2.25rem)/1.2 var(--serif)}
 .skill--hot .skill__l{font:400 clamp(1.125rem,.8rem + .75vw,1.625rem)/1.35 var(--sans)}
-.skill:focus-visible .skill__n,.skill.mid .skill__n{background-size:100% 1px}
-.skill:focus-visible .skill__l,.skill.mid .skill__l{color:var(--ink)}
-.skill--cold:is(:focus-visible,.mid) .skill__n{color:var(--cold)}.skill--hot:is(:focus-visible,.mid) .skill__n{color:var(--hot)}
-.skills:has(.skill:focus-visible) .skill:not(:focus-visible){opacity:.78}      /* they step back, and stay readable (4.5:1 and more) */
-.skill:focus-visible{outline-offset:2px}
+.skill.mid .skill__n{background-size:100% 1px}
+.skill.mid .skill__l{color:var(--ink)}
+.skill--cold.mid .skill__n{color:var(--cold)}.skill--hot.mid .skill__n{color:var(--hot)}
 @media (hover:hover){
   .skill:hover .skill__n{background-size:100% 1px}.skill:hover .skill__l{color:var(--ink)}
   .skill--cold:hover .skill__n{color:var(--cold)}.skill--hot:hover .skill__n{color:var(--hot)}
@@ -467,8 +464,6 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
   .glimpse,.glimpse:not(.g-work),.g-work{right:0;bottom:38svh;filter:brightness(1.3);-webkit-mask-image:linear-gradient(to bottom,transparent 40px,#000 30%,#000 62%,transparent);mask-image:linear-gradient(to bottom,transparent 40px,#000 30%,#000 62%,transparent)}
   html:has([data-place="work"]) .g-work{opacity:0}
   .scene--both,.hold{justify-content:flex-end;padding-bottom:calc(var(--s5) + var(--s2))}
-  .scene--turn{padding-top:0;min-height:0}
-  .hold{position:static;min-height:0;padding-top:20svh}
   .scene--think{padding-bottom:0}
   .split,.split__line{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s3)}
   .split__r,.under .go{grid-column:2}
@@ -501,7 +496,12 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
   .who,.ask-h,.reach,.tail{margin-right:calc(60px - var(--edge))}
   /* scenes follow each other closer; a jump from the menu still lands with the title under the ring */
   .scene--build,.scene--think,.scene--skills,.scene--contact{padding-top:24svh;scroll-margin-top:calc(14svh + var(--s2))}
-  .scene--turn{padding-bottom:0}.hold{padding-bottom:var(--s4)}
+  /* THE TURN has a screen of its own: it comes in while the track leaves (the overlap), its two lines stand still under the ring while the ring is
+     wrung, and as they rise into the ring they go out (the timeline is the section's), so Notes follows close behind and no black gap is left */
+  .scene--turn{min-height:140svh;margin-top:-26svh;padding-top:0;padding-bottom:0;pointer-events:none;view-timeline:--turn block}
+  .hold{min-height:100svh;padding:0 0 15svh}
+  .scene--turn .shade--l{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent);mask-image:linear-gradient(to bottom,transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent)}
+  .scene--think{padding-top:12svh;scroll-margin-top:calc(26svh + var(--s2))}
   .scene--contact{min-height:0}
   /* what I bring: one column under the ring, like the other lists; each voice keeps its face */
   .scene--skills{justify-content:center;padding-bottom:var(--s4)}
@@ -590,7 +590,7 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
 .note__t,.skill__n{position:relative;background:none;transition:none}
 .note__t::after,.skill__n::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--cold);transform:scaleX(0);transform-origin:0 50%;transition:transform .16s ease-out;pointer-events:none}
 .skill__n::after{background:currentColor;transform-origin:100% 50%}
-.note__t:focus-visible::after,.skill:focus-visible .skill__n::after,.skill.mid .skill__n::after{transform:none}
+.note__t:focus-visible::after,.skill.mid .skill__n::after{transform:none}
 .acts a::after,.ask::after{transition:transform .16s ease-out}
 .skill{transition:opacity .16s linear}
 .bar a:focus-visible,.social a:focus-visible,.next a:focus-visible{color:var(--ink)}
@@ -688,7 +688,7 @@ html:not(.js) .fair__ui,.no-play .fair__ui{display:none}
 .fair__range:focus-visible{outline:none;box-shadow:none}
 .fair__range:focus-visible::-webkit-slider-thumb{outline:3px solid var(--ink);outline-offset:3px}
 .fair__range:focus-visible::-moz-range-thumb{outline:3px solid var(--ink);outline-offset:3px}
-.fair__say{margin:var(--s1) 0 0;min-height:3.1em;font-size:var(--t-part);line-height:1.45;text-wrap:pretty}
+.fair__say{margin:var(--s1) 0 0;min-height:3.1em;font-size:var(--t-part);line-height:1.45;text-wrap:balance}
 .fair__swap{appearance:none;margin:var(--s2) 0 0;padding:0 var(--s3);min-height:48px;display:inline-flex;align-items:center;cursor:pointer;background:rgba(var(--shade),.5);color:var(--ink);
   border:1px solid rgba(243,241,238,.55);border-radius:2px;font:var(--w-ui) var(--t-body)/1.3 var(--sans);letter-spacing:var(--ls-label);transition:border-color .15s linear,background-color .15s linear}
 .fair__swap:hover{border-color:var(--hot)}
@@ -733,9 +733,65 @@ html:not(.js) .fair__ui,.no-play .fair__ui{display:none}
   .fair__done{margin-top:var(--s2)}.fair__toy{margin-top:var(--s2)}
 }
 /* a window too low to hold it all: the words scroll like any others */
-@media (max-height:40em){.scene--fair{min-height:0}.fair{position:static;min-height:0}}
+@media (max-height:40em) and (min-width:43.75em),(max-height:36em){.scene--fair{min-height:0}.fair{position:static;min-height:0}}
+/* phones and upright tablets: the track is whole above the words, and the title never moves. What comes with the ending takes the place of what has done
+   its work: the first line goes, and the swap (it is asked for once; afterwards the dial alone makes it fair again) */
+@media (max-width:43.74em),(max-width:64em) and (orientation:portrait){
+  .fair{top:0}
+  .has-end .fair__swap{display:none}
+  .has-end .fair__say{min-height:0}
+  .fair__side span{white-space:nowrap}
+}
+@media (max-width:43.74em){
+  .fair{padding-top:calc(30svh + 14.5vw)}      /* the ring hangs at 30 % of the window, and the lying track is as deep as the window is wide */
+  .fair__done{margin-right:calc(var(--edge) - 60px)}      /* these lines stand above the sound sign: they may use the whole width */
+  .fair__done .fair__won{font-size:min(var(--t-body),4.3vw)}
+}
+@media (max-width:43.74em) and (max-height:45em){
+  .fair{padding-top:calc(30svh + 13vw);padding-bottom:var(--s1)}
+  .fair .lead{margin-top:4px;font-size:1.125rem;max-width:none;margin-right:calc(var(--edge) - 60px)}
+  .fair__ui{margin-top:10px}.fair__label{margin-top:6px}.fair__range{margin-top:-4px}
+  .fair__say{margin-top:0;font-size:1rem;min-height:2.9em}.fair__swap{margin-top:4px;min-height:44px}
+  .fair__done{margin-top:6px}.fair__done p{font-size:1rem}.fair__done .fair__won + p{margin-top:2px}.fair__done .go{margin-top:0}
+}
+/* the narrowest and lowest phones: the two names under the heaps need the whole width; the ending scrolls past the sound sign, so it keeps clear of it */
+@media (max-width:23.25em){.fair__heaps{margin-right:calc(var(--edge) - 60px)}}
+@media (max-width:43.74em) and (max-height:36em){.fair__done{margin-right:0}.fair__done .fair__won{font-size:1rem}}
+@media (min-width:43.75em) and (max-width:64em) and (orientation:portrait){
+  .fair{padding-top:calc(30svh + 18vw)}
+  .fair__col{width:min(30rem,58vw)}
+  .fair__ui{margin-top:var(--s3)}.fair__label,.fair__done,.fair__toy{margin-top:var(--s2)}
+  /* the right 64px belong to the sound sign, as on a phone on its side */
+  .scene--build .col{margin-right:calc(64px - var(--edge))}
+  #torqwars .col{width:min(30rem,54vw)}
+  #torqwars .part{grid-template-columns:8rem minmax(0,1fr);column-gap:var(--s2)}
+  .ask--lead{font-size:1.5rem;white-space:nowrap;gap:var(--s2)}.ask{min-width:0}
+}
+/* a phone on its side: the track on the left, the whole test on the right in one screen; the swap stands beside the dial */
+@media (max-height:32.5em) and (min-width:43.75em){
+  .scene--fair{min-height:190svh;padding-top:0;padding-bottom:0}
+  .fair{position:sticky;top:0;min-height:100svh;padding-top:calc(var(--bar) + 14px)}
+  .fair__col{margin-right:calc(64px - var(--edge))}
+  .fair .title-build{font-size:1.625rem}
+  .fair .lead{margin-top:2px;font-size:1rem;max-width:none}
+  .fair__ui{margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
+  .fair__heaps,.fair__duo,.fair__say{grid-column:1 / -1}
+  .fair__heaps{row-gap:2px}
+  .fair__label{grid-area:2 / 1;margin-top:6px;white-space:nowrap}.fair__range{grid-area:3 / 1;margin-top:-4px}
+  .fair__swap{grid-area:2 / 2 / span 2;align-self:end;min-height:44px;margin:0;padding:0 12px;font-size:1rem}
+  .fair__say{grid-row:4;margin-top:0;font-size:1rem;min-height:2.9em}
+  .is-fair .fair__say,.has-end .fair__swap{display:none}
+  .has-end :is(.fair__label,.fair__range){grid-column:1 / -1}
+  .fair__done{margin-top:4px;padding-top:6px}.fair__done p{font-size:1rem;line-height:1.4}.fair__done .fair__won + p,.fair__done .go{margin-top:0}
+  .fair__toy{margin-top:4px}
+}
 @media (forced-colors:active){.fair__marks i{background:CanvasText;border-color:CanvasText}.fair__marks i.b{background:Canvas}}
 @media print{.fair__ui,.fair__toy{display:none!important}}
+/* the turn on phones: its words go out as they rise into the ring */
+@media (max-width:43.74em) and (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){.turn{animation:go-out linear both;animation-timeline:--turn;animation-range:exit 8% exit 42%}}
+}
+@keyframes go-out{to{opacity:0}}
 
 </style>
 </head>
@@ -875,12 +931,12 @@ html:not(.js) .fair__ui,.no-play .fair__ui{display:none}
       <div class="bring">
         <h2 class="title-think bring__h" id="skills-h" tabindex="-1">What I bring</h2>
         <ol role="list" class="skills">
-          <li class="skill skill--cold" data-place="arena" tabindex="0"><h3 class="skill__n">Play</h3><p class="skill__l">Turned an activity into a league.</p></li>
-          <li class="skill skill--hot" data-place="hall" tabindex="0"><h3 class="skill__n">People</h3><p class="skill__l">Built communities, then stayed to run them.</p></li>
-          <li class="skill skill--hot" data-place="stair" tabindex="0"><h3 class="skill__n">Selling</h3><p class="skill__l">Sold face to face, against targets.</p></li>
-          <li class="skill skill--hot" data-place="steps" tabindex="0"><h3 class="skill__n">Hosting</h3><p class="skill__l">Worked behind a bar, judged at ScopeBev and WorldSkills India.</p></li>
-          <li class="skill skill--cold" data-place="slit" tabindex="0"><h3 class="skill__n">Risk</h3><p class="skill__l">Traded full time for years.</p></li>
-          <li class="skill skill--cold" data-place="frame" tabindex="0"><h3 class="skill__n">Making</h3><p class="skill__l">Drew an RC truck from scratch in CAD, in 2025.</p></li>
+          <li class="skill skill--cold" data-place="arena"><h3 class="skill__n">Play</h3><p class="skill__l">Turned an activity into a league.</p></li>
+          <li class="skill skill--hot" data-place="hall"><h3 class="skill__n">People</h3><p class="skill__l">Built communities, then stayed to run them.</p></li>
+          <li class="skill skill--hot" data-place="stair"><h3 class="skill__n">Selling</h3><p class="skill__l">Sold face to face, against targets.</p></li>
+          <li class="skill skill--hot" data-place="steps"><h3 class="skill__n">Hosting</h3><p class="skill__l">Worked behind a bar, judged at ScopeBev and WorldSkills India.</p></li>
+          <li class="skill skill--cold" data-place="slit"><h3 class="skill__n">Risk</h3><p class="skill__l">Traded full time for years.</p></li>
+          <li class="skill skill--cold" data-place="frame"><h3 class="skill__n">Making</h3><p class="skill__l">Drew an RC truck from scratch in CAD, in 2025.</p></li>
         </ol>
         <p class="next"><a href="#contact">Show me something you made</a></p>
       </div>

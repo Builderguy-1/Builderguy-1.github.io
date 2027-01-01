@@ -81,8 +81,6 @@ html .count{text-transform:none;letter-spacing:0}
 @media (max-width:22.5em) and (orientation:portrait){html .scene--top .voice{font-size:min(calc(var(--voice)*var(--k-voice)),9.6vw)}}
 /* after the second jury, 1 Jan 2027 */
 html .skill--cold .skill__l{font-size:clamp(1.25rem,.88rem + .825vw,1.8rem)}                       /* the two voices read as one size */
-html .skill:focus-visible{outline:none;box-shadow:none}
-html .skill:focus-visible .skill__n{outline:3px solid var(--ink);outline-offset:5px;border-radius:2px}      /* the box is round the word, never the heading beside it */
 @media (max-width:43.74em){
   html .note__t{min-height:44px;padding-block:8px;box-sizing:border-box}
   html:root{--k-read:1.03}
