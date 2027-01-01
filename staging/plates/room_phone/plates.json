@@ -117,27 +117,31 @@
  "files": {
   "base_light1": {
    "file": "base_light1.webp",
-   "bytes": 391870,
+   "bytes": 269086,
    "half": "base_light1_half.webp",
-   "halfBytes": 59298
+   "halfBytes": 59298,
+   "large": "base_light1_xl.webp"
   },
   "base_light2": {
    "file": "base_light2.webp",
-   "bytes": 219748,
+   "bytes": 144712,
    "half": "base_light2_half.webp",
-   "halfBytes": 27094
+   "halfBytes": 27094,
+   "large": "base_light2_xl.webp"
   },
   "base_light3": {
    "file": "base_light3.webp",
-   "bytes": 421442,
+   "bytes": 271772,
    "half": "base_light3_half.webp",
-   "halfBytes": 66026
+   "halfBytes": 66026,
+   "large": "base_light3_xl.webp"
   },
   "base_light4": {
    "file": "base_light4.webp",
-   "bytes": 259546,
+   "bytes": 164096,
    "half": "base_light4_half.webp",
-   "halfBytes": 36220
+   "halfBytes": 36220,
+   "large": "base_light4_xl.webp"
   },
   "base_depth": {
    "file": "base_depth.webp",
@@ -147,12 +151,12 @@
   },
   "base_normal": {
    "file": "base_normal.webp",
-   "bytes": 153922,
+   "bytes": 102228,
    "late": true
   },
   "base_tint": {
    "file": "base_tint.webp",
-   "bytes": 23830,
+   "bytes": 6404,
    "late": true
   },
   "base_masks": {
@@ -165,149 +169,149 @@
    "file": "mirror_light1_half.webp",
    "bytes": 0,
    "half": "mirror_light1_half.webp",
-   "halfBytes": 57934
+   "halfBytes": 40032
   },
   "mirror_light2": {
    "file": "mirror_light2_half.webp",
    "bytes": 0,
    "half": "mirror_light2_half.webp",
-   "halfBytes": 29536
+   "halfBytes": 20134
   },
   "mirror_light3": {
    "file": "mirror_light3_half.webp",
    "bytes": 0,
    "half": "mirror_light3_half.webp",
-   "halfBytes": 45922
+   "halfBytes": 31738
   },
   "mirror_light4": {
    "file": "mirror_light4_half.webp",
    "bytes": 0,
    "half": "mirror_light4_half.webp",
-   "halfBytes": 33750
+   "halfBytes": 23116
   },
   "blade0_light1": {
    "file": "blade0_light1.webp",
-   "bytes": 3016,
+   "bytes": 1940,
    "late": true
   },
   "blade0_light2": {
    "file": "blade0_light2.webp",
-   "bytes": 4174,
+   "bytes": 2638,
    "late": true
   },
   "blade0_light3": {
    "file": "blade0_light3.webp",
-   "bytes": 3092,
+   "bytes": 2012,
    "late": true
   },
   "blade0_light4": {
    "file": "blade0_light4.webp",
-   "bytes": 944,
+   "bytes": 604,
    "late": true
   },
   "blade0_alpha": {
    "file": "blade0_alpha.webp",
-   "bytes": 3174,
+   "bytes": 2704,
    "late": true
   },
   "blade1_light1": {
    "file": "blade1_light1.webp",
-   "bytes": 3170,
+   "bytes": 1982,
    "late": true
   },
   "blade1_light2": {
    "file": "blade1_light2.webp",
-   "bytes": 4352,
+   "bytes": 2768,
    "late": true
   },
   "blade1_light3": {
    "file": "blade1_light3.webp",
-   "bytes": 3174,
+   "bytes": 2118,
    "late": true
   },
   "blade1_light4": {
    "file": "blade1_light4.webp",
-   "bytes": 1090,
+   "bytes": 690,
    "late": true
   },
   "blade1_alpha": {
    "file": "blade1_alpha.webp",
-   "bytes": 3154,
+   "bytes": 2866,
    "late": true
   },
   "blade2_light1": {
    "file": "blade2_light1.webp",
-   "bytes": 2508,
+   "bytes": 1716,
    "late": true
   },
   "blade2_light2": {
    "file": "blade2_light2.webp",
-   "bytes": 3230,
+   "bytes": 2070,
    "late": true
   },
   "blade2_light3": {
    "file": "blade2_light3.webp",
-   "bytes": 2758,
+   "bytes": 1868,
    "late": true
   },
   "blade2_light4": {
    "file": "blade2_light4.webp",
-   "bytes": 1064,
+   "bytes": 724,
    "late": true
   },
   "blade2_alpha": {
    "file": "blade2_alpha.webp",
-   "bytes": 2542,
+   "bytes": 2148,
    "late": true
   },
   "blade3_light1": {
    "file": "blade3_light1.webp",
-   "bytes": 3272,
+   "bytes": 2128,
    "late": true
   },
   "blade3_light2": {
    "file": "blade3_light2.webp",
-   "bytes": 4336,
+   "bytes": 2678,
    "late": true
   },
   "blade3_light3": {
    "file": "blade3_light3.webp",
-   "bytes": 3772,
+   "bytes": 2482,
    "late": true
   },
   "blade3_light4": {
    "file": "blade3_light4.webp",
-   "bytes": 1352,
+   "bytes": 884,
    "late": true
   },
   "blade3_alpha": {
    "file": "blade3_alpha.webp",
-   "bytes": 3158,
+   "bytes": 2860,
    "late": true
   },
   "blade4_light1": {
    "file": "blade4_light1.webp",
-   "bytes": 3454,
+   "bytes": 2272,
    "late": true
   },
   "blade4_light2": {
    "file": "blade4_light2.webp",
-   "bytes": 4510,
+   "bytes": 2820,
    "late": true
   },
   "blade4_light3": {
    "file": "blade4_light3.webp",
-   "bytes": 3196,
+   "bytes": 2126,
    "late": true
   },
   "blade4_light4": {
    "file": "blade4_light4.webp",
-   "bytes": 1044,
+   "bytes": 684,
    "late": true
   },
   "blade4_alpha": {
    "file": "blade4_alpha.webp",
-   "bytes": 3148,
+   "bytes": 2842,
    "late": true
   }
  },
@@ -355,7 +359,248 @@
   }
  },
  "packed": {
-  "firstBytes": 438414,
-  "fullBytes": 1928836
+  "firstBytes": 386292,
+  "fullBytes": 1394716
+ },
+ "mixes": {
+  "still": {
+   "blade": 0,
+   "groups": {
+    "sky": {
+     "colour": [
+      0.14,
+      0.26,
+      1
+     ],
+     "strength": 0.1
+    },
+    "strips": {
+     "colour": [
+      0.55,
+      0.62,
+      1
+     ],
+     "strength": 0.5
+    },
+    "core": {
+     "colour": [
+      0.75,
+      0.8,
+      1
+     ],
+     "strength": 1.0
+    },
+    "mouth": {
+     "colour": [
+      1,
+      0.25,
+      0.1
+     ],
+     "strength": 0.006
+    },
+    "lamps": {
+     "colour": [
+      1,
+      0.62,
+      0.32
+     ],
+     "strength": 0.15
+    },
+    "coolkey": {
+     "colour": [
+      0.16,
+      0.3,
+      1
+     ],
+     "strength": 0.3
+    },
+    "fill": {
+     "colour": [
+      0.25,
+      0.35,
+      1
+     ],
+     "strength": 0.5
+    },
+    "shaftc": {
+     "colour": [
+      0.3,
+      0.42,
+      1
+     ],
+     "strength": 36.0
+    }
+   }
+  },
+  "between": {
+   "blade": 2,
+   "groups": {
+    "sky": {
+     "colour": [
+      0.2,
+      0.28,
+      0.9
+     ],
+     "strength": 0.05
+    },
+    "strips": {
+     "colour": [
+      0.85,
+      0.8,
+      1
+     ],
+     "strength": 0.5
+    },
+    "core": {
+     "colour": [
+      0.75,
+      0.8,
+      1
+     ],
+     "strength": 0.6
+    },
+    "heat": {
+     "colour": [
+      1,
+      0.45,
+      0.12
+     ],
+     "strength": 0.6
+    },
+    "mouth": {
+     "colour": [
+      1,
+      0.18,
+      0.34
+     ],
+     "strength": 0.05
+    },
+    "lamps": {
+     "colour": [
+      1,
+      0.6,
+      0.3
+     ],
+     "strength": 0.15
+    },
+    "coolkey": {
+     "colour": [
+      0.14,
+      0.28,
+      1
+     ],
+     "strength": 0.3
+    },
+    "amber": {
+     "colour": [
+      1,
+      0.28,
+      0.06
+     ],
+     "strength": 1.5
+    },
+    "fill": {
+     "colour": [
+      0.5,
+      0.4,
+      1
+     ],
+     "strength": 0.5
+    },
+    "shaftc": {
+     "colour": [
+      0.22,
+      0.34,
+      1
+     ],
+     "strength": 45.0
+    },
+    "shafth": {
+     "colour": [
+      1,
+      0.26,
+      0.1
+     ],
+     "strength": 1.0
+    }
+   }
+  },
+  "inplay": {
+   "blade": 4,
+   "groups": {
+    "sky": {
+     "colour": [
+      0.1,
+      0.16,
+      0.8
+     ],
+     "strength": 0.03
+    },
+    "strips": {
+     "colour": [
+      1,
+      0.97,
+      0.94
+     ],
+     "strength": 0.8
+    },
+    "heat": {
+     "colour": [
+      1,
+      0.4,
+      0.1
+     ],
+     "strength": 1.2
+    },
+    "mouth": {
+     "colour": [
+      1,
+      0.1,
+      0.03
+     ],
+     "strength": 0.3
+    },
+    "lamps": {
+     "colour": [
+      1,
+      0.4,
+      0.15
+     ],
+     "strength": 0.1
+    },
+    "amber": {
+     "colour": [
+      1,
+      0.15,
+      0.03
+     ],
+     "strength": 2.2
+    },
+    "fill": {
+     "colour": [
+      0.3,
+      0.4,
+      1
+     ],
+     "strength": 0.3
+    },
+    "shafth": {
+     "colour": [
+      1,
+      0.16,
+      0.03
+     ],
+     "strength": 1.2
+    },
+    "coolkey": {
+     "colour": [
+      0.2,
+      0.3,
+      1
+     ],
+     "strength": 0.05
+    }
+   }
+  }
  }
 }
