@@ -149,6 +149,10 @@ html:not(.gl) .intro{display:none}
   .end{align-items:center}.pill{min-height:2.75rem;padding:0 1rem;gap:.6rem}.pill i{width:1.4rem}
   html.gl{scroll-snap-type:y proximity}.gl section{scroll-snap-align:start}
 }
+@media (max-height:38em) and (orientation:portrait){
+  .gl section{padding-bottom:calc(3.4rem + env(safe-area-inset-bottom))}h2{font-size:clamp(2.1rem,9.5vw,3.4rem);margin-top:.6rem}.p{margin-top:.7rem;font-size:1rem;line-height:1.4}.open{margin-top:1rem}
+  .end{align-items:flex-end}.end h2{font-size:3rem}.who{margin-top:.5rem}.social{margin-top:.8rem;gap:0 1.2rem}.credit{margin-top:.5rem}.open--big{min-height:3rem}
+}
 @media (prefers-reduced-motion:reduce){.cue{animation:none}*{transition:none!important}.gl .ch{opacity:1;transform:none}}
 </style>
 </head>
