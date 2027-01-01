@@ -41,10 +41,40 @@
       var r = a.getBoundingClientRect(); try { window.room.link(a.matches('.note__t,.half--l') ? 'think' : 'build', (r.left + r.width / 2) / innerWidth, (r.top + r.height / 2) / innerHeight); } catch (x) { /* the page never waits for the room */ }
     }, 90);
   }
+  // the words of the first scene catch the light as it arrives (site.css)
+  document.addEventListener('room:light', function () { root.classList.add('catching'); setTimeout(function () { root.classList.remove('catching'); }, 1300); });
+
+  // THE ENDING ANSWERS THE OPENING. The last scene waits in low light; each of its three doors, pointed at, focused or touched, sends light across the
+  // room (html[data-ask], read by stage.js), and "Work with me" throws sparks too. Leaving lets it fall. Where nothing hovers the light comes by itself,
+  // once, when the scene has come to rest, and stays until the scene is left
+  var askAt = 0, askT = 0, askOn = null, came = false;
+  function send(a) {
+    var r = a.getBoundingClientRect(), x = (r.left + Math.min(r.width / 2, 90)) / innerWidth, y = (r.top + r.height / 2) / innerHeight; root.dataset.ask = '1';
+    if (performance.now() - askAt < 500 || !window.room) return; askAt = performance.now();
+    try { window.room.link('build', x, y); if (a.matches('.ask--lead')) window.room.strike(x, y); } catch (q) { /* the page never waits for the room */ }
+  }
+  function door(e) {
+    var a = e.target.closest && e.target.closest('.ask'); if (!a || a === askOn || (e.type === 'pointerover' && e.pointerType !== 'mouse') || (e.type === 'focusin' && !a.matches(':focus-visible'))) return;
+    askOn = a; clearTimeout(askT); askT = setTimeout(function () { send(a); }, e.type === 'pointerdown' ? 0 : 70);
+  }
+  function shut(e) { if (!askOn || (e.relatedTarget && askOn.contains(e.relatedTarget))) return; askOn = null; clearTimeout(askT); if (!came) askT = setTimeout(function () { delete root.dataset.ask; }, 120); }
+  function comes() {
+    var c = document.getElementById('contact'), a = c && c.querySelector('.ask--lead'), idle = 0, seenOnce = false; if (!a) return;
+    function rest() { var r = a.getBoundingClientRect(); if (seenOnce || root.dataset.scene !== 'contact' || r.top < 60 || r.bottom > innerHeight - 8) return; seenOnce = came = true; send(a); }
+    addEventListener('scroll', function () {
+      if (came && root.dataset.scene !== 'contact') { came = false; delete root.dataset.ask; }
+      if (!seenOnce) { clearTimeout(idle); idle = setTimeout(rest, 650); }
+    }, { passive: true });
+    setTimeout(rest, 2500);      // came by a link straight to the last scene
+  }
+
   function leave(e) { if (last && !(e.relatedTarget && last.contains(e.relatedTarget))) { last = null; clearTimeout(wait); } }
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     document.addEventListener('pointerover', ask); document.addEventListener('focusin', ask);
     document.addEventListener('pointerout', leave); document.addEventListener('focusout', leave);
+    ['pointerover', 'focusin', 'pointerdown'].forEach(function (k) { document.addEventListener(k, door, { passive: true }); });
+    ['pointerout', 'focusout'].forEach(function (k) { document.addEventListener(k, shut); });
+    if (matchMedia('(hover:none)').matches) comes();
   }
 
   // a page of this site that is pointed at or touched: its words, its styles and its one picture are fetched before the click

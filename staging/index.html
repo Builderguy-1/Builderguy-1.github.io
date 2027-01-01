@@ -252,13 +252,27 @@ main{position:relative;z-index:1;overflow-x:clip}
 .go a,.acts a{display:inline-flex;align-items:center;min-height:44px;font:500 var(--t-body)/1.3 var(--sans)}
 /* the invitation: shown only while the room waits (html[data-lit="0"]); gone, without moving anything, once it is lit or where no script runs.
    It stands under the ring, on the tear, clear of both texts; on a phone it is the last line of the stack, under the thumb */
-.light{appearance:none;border:0;margin:0;cursor:pointer;position:absolute;z-index:2;left:50%;bottom:clamp(40px,11svh,112px);transform:translateX(-50%);
+.light{appearance:none;border:0;margin:0;cursor:pointer;position:absolute;z-index:2;left:50%;top:71svh;transform:translateX(-50%);
   display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 20px 0 16px;border-radius:24px;white-space:nowrap;
   font:500 var(--t-label)/1 var(--sans);letter-spacing:.01em;color:var(--ink);
   background:rgba(var(--shade),.62);box-shadow:inset 0 0 0 1px rgba(243,241,238,.22),0 0 28px 10px rgba(var(--shade),.5);
   opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s,box-shadow .2s linear}
 [data-lit="0"] .light{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s,box-shadow .2s linear}
 .light:hover,.light:focus-visible{box-shadow:inset 0 0 0 1px rgba(243,241,238,.6),0 0 28px 10px rgba(var(--shade),.5)}
+/* THE WORDS CATCH THE LIGHT. While the room waits its words stand at ember level (4.5:1 and more) and the invitation is the brightest of them. At the
+   touch the cold line rises over .9 s, as its side does; the hot one cuts to full in one step .12 s later, as its side does; the rest follow. Colour only,
+   so nothing moves. Full at once: no script, reduced motion, paused motion, forced colours, more contrast */
+@media (prefers-reduced-motion:no-preference) and (prefers-contrast:no-preference) and (forced-colors:none){
+  html.js:not([data-still="1"]){--ember:#8e8b88}
+  html.js:not([data-still="1"])[data-lit="0"] :is(.scene--top .voice,.scene--top .play,.scene--top .who,.scene--top .go a,.bar .name,.nav a){color:var(--ember);transition:none}
+  html.js:not([data-still="1"])[data-lit="0"] .scene--top .go a{text-decoration-color:rgba(243,241,238,.28)}
+  html.js:not([data-still="1"])[data-lit="0"] :is(.scene--top .go a,.bar a):is(:hover,:focus-visible){color:var(--ink)}
+  /* html.catching: the second and a bit in which the light arrives (flow.js); afterwards every answer is quick again */
+  .catching .scene--top .voice{transition:color .9s cubic-bezier(.3,0,.3,1)}
+  .catching .scene--top .play{transition:color 0s .12s}
+  .catching .scene--top .who{transition:color .6s ease-out .3s}
+  .catching :is(.scene--top .go a,.bar .name,.nav a){transition:color .6s ease-out .45s,text-decoration-color .6s ease-out .45s}
+}
 /* its sign: the ring itself, small. Half frost, half ember, breathing */
 .light i{flex:none;width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--hot) 0 50%,var(--cold) 0);
   -webkit-mask:radial-gradient(circle,transparent 4px,#000 4.6px);mask:radial-gradient(circle,transparent 4px,#000 4.6px);animation:breathe 3.2s ease-in-out infinite}
@@ -298,10 +312,12 @@ main{position:relative;z-index:1;overflow-x:clip}
 /* ---------- the glimpses: each picture is light added to the room (screen), never a framed image. One layer per picture, inside the fixed picture.
    A line names its picture with data-place; pointing at it, focusing it, or (small windows) carrying it past the middle (.mid) lights the layer.
    The files are fetched after the room is up (html.warm) or at once by the first line that asks ---------- */
-.glimpse{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden;background:center / cover no-repeat;mix-blend-mode:screen;filter:brightness(1.7);
+.glimpse{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden;background:center / cover no-repeat;mix-blend-mode:screen;filter:brightness(2.2);
   transition:opacity .5s ease,visibility 0s linear .5s;
   -webkit-mask-image:radial-gradient(ellipse 46% 56% at 50% 50%,#000 30%,rgba(0,0,0,.55) 62%,transparent 100%);mask-image:radial-gradient(ellipse 46% 56% at 50% 50%,#000 30%,rgba(0,0,0,.55) 62%,transparent 100%)}
-.glimpse:not(.g-work){-webkit-mask-image:radial-gradient(ellipse 58% 44% at 50% 28%,#000 30%,rgba(0,0,0,.5) 64%,transparent 100%);mask-image:radial-gradient(ellipse 58% 44% at 50% 28%,#000 30%,rgba(0,0,0,.5) 64%,transparent 100%)}
+.glimpse:not(.g-work){-webkit-mask-image:radial-gradient(ellipse 72% 56% at 50% 28%,#000 34%,rgba(0,0,0,.55) 66%,transparent 100%);mask-image:radial-gradient(ellipse 72% 56% at 50% 28%,#000 34%,rgba(0,0,0,.55) 66%,transparent 100%)}
+/* each as bright as it can be before its lights burn out */
+.g-stair{filter:brightness(2.9)}.g-steps{filter:brightness(2.4)}.g-slit,.g-frame{filter:brightness(1.75)}.g-hall{filter:brightness(1.25)}
 .g-work{right:42vw;-webkit-mask-image:radial-gradient(ellipse 62% 58% at 46% 52%,#000 28%,rgba(0,0,0,.6) 58%,transparent 100%);mask-image:radial-gradient(ellipse 62% 58% at 46% 52%,#000 28%,rgba(0,0,0,.6) 58%,transparent 100%)}
 .warm .g-work,html:has([data-place="work"]:is(:focus-visible,:focus-within,.mid)) .g-work,html:has([data-place="work"]:hover) .g-work{background-image:url(places/torqwars.webp)}
 .warm .g-arena,html:has([data-place="arena"]:is(:focus-visible,:focus-within,.mid)) .g-arena,html:has([data-place="arena"]:hover) .g-arena{background-image:url(places/torqwars.webp)}
@@ -474,7 +490,7 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
   .scene--top .split{row-gap:var(--s2)}
   .notes{margin-top:var(--s2)}
   /* the invitation is the last line of the first screen; the thread takes its place */
-  .light{position:relative;left:auto;bottom:auto;transform:none;align-self:flex-start;min-height:44px;margin-top:var(--s2)}
+  .light{position:relative;left:auto;top:auto;transform:none;align-self:flex-start;min-height:44px;margin-top:var(--s2)}
   .scene--top{padding-top:calc(var(--bar) + 3.5rem);padding-bottom:max(14px,env(safe-area-inset-bottom))!important}      /* rem: with large text the header is two rows, and the line starts under it */
   .cue{display:none}
   /* the darkening runs from edge to edge: no seam beside the words */
