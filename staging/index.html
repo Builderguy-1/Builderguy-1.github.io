@@ -24,12 +24,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://builderguy.xyz/#person", "name": "Chander Kant Sharma", "url": "https://builderguy.xyz/", "alternateName": "builderguy", "jobTitle": "Co-founder", "worksFor": {"@type": "Organization", "name": "TorqWars"}, "sameAs": ["https://www.linkedin.com/in/chanderkantsharma/", "https://www.instagram.com/ck.builderguy/", "https://x.com/ck_builderguy"]}, {"@type": "WebSite", "@id": "https://builderguy.xyz/#website", "name": "builderguy", "url": "https://builderguy.xyz/", "description": "Chander Kant Sharma, co-founder of TorqWars in Mumbai, is building RC racing into a sport. Essays on growth, fear and luck.", "inLanguage": "en", "publisher": {"@id": "https://builderguy.xyz/#person"}}]}</script>
-<link rel="modulepreload" href="hero.js" media="(min-width:43.75em) and (min-height:32.51em)">
-<link rel="preload" as="fetch" href="plates/room/plates.json" crossorigin media="(prefers-reduced-motion: no-preference) and (min-width: 700px) and (min-height: 521px)">
 <link rel="preload" as="font" type="font/woff2" href="fonts/schibsted-grotesk.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/newsreader-display.woff2" crossorigin>
-<!-- world and still setup, before the first paint: the room (hero.js) reads both -->
-<script>document.documentElement.classList.add("js");document.documentElement.dataset.lit="1";try{sessionStorage.setItem("builderguy.lit","1")}catch(e){}try{if(localStorage.getItem("builderguy.still")==="1")document.documentElement.dataset.still="1"}catch(e){}</script>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="modulepreload" href="spiral.js">
 <style>
 /* FONTS option B. A sharp serif and a grotesque: Newsreader (display cut for the cold voice, text cut for reading), Schibsted Grotesk, Spline Sans Mono.
    A drop-in for src/type/type.css. Fonts: SIL Open Font License 1.1, from Google Fonts, cut to the characters the site uses (licences/). 180 KB. */
@@ -86,217 +84,197 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 @media (max-height:32.5em) and (min-width:30em){html{font-size:calc(50% + 1vw)}}
 html{font-synthesis:none;font-kerning:normal;font-optical-sizing:auto}
 
-/* The home page: five screens, one answer each. PC: words beside the live room. Phone: a picture, then its words, one plain scroll.
-   Sizes and faces: type.css. What was here before: docs/hidden/before-five/ */
-:root{--soft:#d2d0d6;--shade:5,5,8;--rule:rgba(243,241,238,.22);--bar:3.75rem}
+/* THE SPIRAL: the words over one live space. Plain page first; html.gl is set by spiral.js when the space is drawn. */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:0}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{overflow-x:clip}
-h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
-[tabindex="-1"]:focus{outline:none}
-:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:2px}
-::selection{background:var(--ink);color:var(--ground)}
-.skip{position:fixed;z-index:9;left:var(--edge);top:8px;display:inline-flex;align-items:center;padding:10px 16px;min-height:44px;background:var(--ground);transform:translateY(-200%)}
-.skip:focus{transform:none}.skip--2{left:calc(var(--edge) + 12rem)}
+html{background:#050508;color:#f3f1ee;-webkit-text-size-adjust:100%;scroll-behavior:auto;--heat:.5;--ink:#f3f1ee;--warm:#ff9a5c;--cold:#8fd6ff;--mono:"Spline Sans Mono","B Mono Fallback",ui-monospace,monospace;--serif:"Newsreader Display","B Serif Fallback",Georgia,serif;--sans:"Schibsted Grotesk","B Sans Fallback",system-ui,sans-serif;--tone:color-mix(in oklab,var(--warm) calc(var(--heat)*100%),var(--cold))}
+body{margin:0;font:400 1.125rem/1.5 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+:focus-visible{outline:2px solid var(--tone);outline-offset:4px}h1:focus,h2:focus{outline:0}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:30;padding:.7rem 1rem;background:#f3f1ee;color:#050508;font:600 1rem var(--sans)}.skip:focus{top:1rem}
+#space{position:fixed;inset:0;width:100%;height:100%;display:none;z-index:0}.gl #space{display:block}.over #space{cursor:pointer}.grab #space{cursor:grabbing}
+#loader{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:#030305;transition:opacity .8s ease .1s}.js #loader{display:grid}.nogl #loader{display:none}.up #loader{opacity:0;pointer-events:none}
+#loader p{font:400 .8125rem var(--mono);letter-spacing:.18em;color:#8fd6ff}#loader b{font-weight:400;color:#f3f1ee}#loader i{font-style:normal;margin-left:.6em;opacity:.55}
 
-/* the picture */
-.hero{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--ground)}
-.hero__poster{position:absolute;inset:0;background:center / cover no-repeat;opacity:0;transition:opacity .3s linear}
-@media (min-width:43.75em) and (min-height:32.51em){
-  [data-world="both"] .hero__poster.both{opacity:1;background-image:url("poster-both-d.webp")}
-  [data-world="piano"] .hero__poster.piano{opacity:1;background-image:url("poster-piano-d.webp")}
-  [data-world="metal"] .hero__poster.metal{opacity:1;background-image:url("poster-metal-d.webp")}
+.bar{position:fixed;z-index:10;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:max(1.1rem,env(safe-area-inset-top)) clamp(1rem,2.6vw,2.6rem) 0;pointer-events:none}
+.bar a{pointer-events:auto;text-decoration:none}
+.mark{font:500 .875rem var(--mono);letter-spacing:.2em;padding:.9rem .4rem}
+.pill{display:flex;align-items:center;gap:.9rem;padding:0 1.3rem;min-height:2.9rem;border:1px solid color-mix(in oklab,var(--tone) 45%,transparent);border-radius:99rem;background:rgba(8,10,16,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 .6rem 2.4rem -.8rem color-mix(in oklab,var(--tone) 55%,transparent)}
+.pill a{font:400 .8125rem var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:1rem .3rem;opacity:.8;transition:opacity .2s}.pill a:hover,[data-zone=work] .pill a:first-child,[data-zone=end] .pill a:last-child{opacity:1}
+.pill i{width:2.6rem;height:1px;background:linear-gradient(90deg,transparent,var(--tone),transparent)}
+.find{position:fixed;z-index:9;left:clamp(1rem,2.6vw,2.6rem);bottom:clamp(1.2rem,4vh,2.6rem);display:none;flex-direction:column;font:400 .8125rem var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:0;transform:translateY(.6rem);transition:opacity .5s,transform .5s;pointer-events:none}
+.gl .find{display:flex}[data-zone=work] .find{opacity:1;transform:none;pointer-events:auto}
+.find p{margin-bottom:.5rem;opacity:.95}.find a{text-decoration:none;color:var(--tone);padding:.42rem 0;opacity:.75;transition:opacity .2s,padding .25s}.find a::before{content:"\2192\00a0\00a0"}.find a:hover{opacity:1;padding-left:.4rem}
+[data-kind=torqwars] .find a:nth-of-type(1),[data-kind=essay] .find a:nth-of-type(2),[data-kind=background] .find a:nth-of-type(3){opacity:1;color:var(--ink)}
+
+main{position:relative;z-index:2}
+/* a soft dark behind the words, so they read over anything */
+.gl body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(90deg,rgba(3,3,6,.78),rgba(3,3,6,.35) 38%,transparent 58%)}
+[data-zone=work] body::before{opacity:1}[data-zone=end] body::before{opacity:1;background:radial-gradient(ellipse 60% 55% at 50% 52%,rgba(3,3,6,.82),rgba(3,3,6,.4) 60%,transparent)}
+section{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:6rem clamp(1.25rem,7vw,8rem)}
+.gl main{pointer-events:none}.gl main a,.gl main button{pointer-events:auto}
+.gl section{height:100svh;min-height:0}.gl .say{opacity:var(--o,0);transform:translate3d(0,var(--y,0),0);will-change:opacity,transform}.gl section:not(.here) .say{visibility:hidden}
+.lab{display:flex;align-items:baseline;gap:.7rem;font:400 .875rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tone)}.lab b{font-weight:400;color:var(--ink)}.lab i{font-style:normal;opacity:.55;margin-right:.6rem}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:.98;text-wrap:balance;text-shadow:0 0 2.5rem rgba(3,3,6,.75)}
+h1{font-size:clamp(3.2rem,8.4vw,9.5rem)}h2{font-size:clamp(2.6rem,5.6vw,6.2rem);margin-top:1.1rem}
+.p{margin-top:1.2rem;max-width:26rem;font-size:1.125rem;line-height:1.5;color:rgba(243,241,238,.86);text-shadow:0 0 1.4rem rgba(3,3,6,.9)}
+.open{display:inline-flex;align-items:center;gap:.8rem;margin-top:1.7rem;min-height:max(2.9rem,44px);padding:0 1.4rem;border:1px solid color-mix(in oklab,var(--tone) 60%,transparent);border-radius:99rem;background:rgba(8,10,16,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:400 .75rem var(--mono);letter-spacing:.16em;font-size:.8125rem;text-transform:uppercase;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s}
+.open::after{content:"\2192";transition:transform .25s}.open:hover{background:var(--ink);color:#050508;border-color:var(--ink)}.open:hover::after{transform:translateX(.3rem)}
+.open--big{min-height:3.4rem;padding:0 1.9rem;background:var(--ink);color:#050508;border-color:var(--ink);font-weight:500}.open--big:hover{background:var(--tone);border-color:var(--tone)}
+.plain{display:block;width:100%;max-width:34rem;height:auto;margin-top:2rem;border-radius:.6rem}.gl .plain{display:none}
+
+.intro{justify-content:center;align-items:stretch;padding:0}.intro .say{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:13svh 0 clamp(1.6rem,5vh,3rem)}
+.cue{font:400 .8125rem var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--cold);animation:cue 2.6s ease-in-out infinite}@keyframes cue{50%{opacity:.35;transform:translateY(.35rem)}}
+.sig{display:flex;align-items:center;gap:.8rem;font:400 .6875rem var(--mono);letter-spacing:.2em;text-transform:uppercase;opacity:.6}.sig i{width:1.4rem;height:1px;background:currentColor;opacity:.6}
+html:not(.gl) .intro{display:none}
+.about .say{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(15rem,.6fr);gap:clamp(2rem,5vw,6rem);align-items:end;width:100%}
+.col{display:grid;gap:1rem;padding-bottom:.9rem;font-size:1rem;line-height:1.5;color:rgba(243,241,238,.85)}.col p{max-width:21rem}
+.work .say{max-width:min(46vw,40rem)}
+.end{justify-content:center;text-align:center}.end .say{display:grid;justify-items:center}.end h2{font-size:clamp(3.4rem,9vw,10rem);margin:0}
+.who{margin-top:1rem;font:400 .8125rem var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--tone)}.end .p{max-width:30rem}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.6rem;margin-top:2rem;font:400 .75rem var(--mono);letter-spacing:.16em;text-transform:uppercase}.social a{display:inline-block;padding:.8rem .2rem;text-underline-offset:.35em;text-decoration-color:color-mix(in oklab,var(--tone) 70%,transparent)}
+.credit{margin-top:1.2rem;max-width:30rem;font:400 .6875rem/1.5 var(--mono);letter-spacing:.04em;opacity:.6}
+
+@media (max-width:43.74em),(orientation:portrait){
+  section{padding:5rem 1.35rem;align-items:flex-end}.gl section{padding-bottom:calc(5.2rem + env(safe-area-inset-bottom))}
+  .find{display:none!important}
+  .gl body::before{background:linear-gradient(0deg,rgba(3,3,6,.92),rgba(3,3,6,.72) 40%,transparent 66%)}[data-zone=top][data-at=about] body::before{opacity:1}
+  .about .say{grid-template-columns:1fr;gap:1.4rem}h1{font-size:clamp(3.3rem,15.5vw,6rem)}h2{font-size:clamp(2.5rem,11.5vw,4.6rem)}
+  .work .say{max-width:none}.p{font-size:1.0625rem}
+  .end{align-items:center}.pill{min-height:2.75rem;padding:0 1rem;gap:.6rem}.pill i{width:1.4rem}
+  html.gl{scroll-snap-type:y proximity}.gl section{scroll-snap-align:start}
 }
-#hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s ease}
-.hero-live #hero-canvas{opacity:1}.hero-still #hero-canvas{display:none}
-.hero__grain{position:absolute;inset:0;pointer-events:none}
-.stage,.brief{display:none}
-
-/* the top row */
-.bar{position:fixed;z-index:5;inset:0 0 auto 0;min-height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:max(4px,env(safe-area-inset-top)) calc(var(--edge) - 8px) 4px;pointer-events:none}
-.bar::before{content:"";position:absolute;z-index:-1;inset:0 0 -36px;pointer-events:none;background:linear-gradient(to bottom,rgba(var(--shade),.86),rgba(var(--shade),.6) 55%,rgba(var(--shade),0))}
-.bar a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 8px;font:500 var(--t-label)/1.4 var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
-.bar a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}
-.nav{display:flex;gap:0 var(--s2)}.nav .wide{font-weight:400;color:var(--soft)}
-#bg-sound{pointer-events:auto}#music-slot{position:absolute}
-
-/* a screen */
-main{position:relative;z-index:1}
-.scene{position:relative;min-height:100svh;display:flex;align-items:center;padding:calc(var(--bar) + 24px) var(--edge) 48px}
-.scene + .scene{margin-top:28svh}
-/* the ground under the words: it starts beyond the ring and has no edge of its own */
-.scene::before{content:"";position:absolute;z-index:-1;inset:-14svh 0;pointer-events:none;background:linear-gradient(to right,rgba(var(--shade),0) 34%,rgba(var(--shade),.62) 54%,rgba(var(--shade),.88) 74%);
-  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent)}
-.scene--left::before{background:linear-gradient(to left,rgba(var(--shade),0) 34%,rgba(var(--shade),.62) 54%,rgba(var(--shade),.88) 74%)}
-.say{width:min(37rem,42vw);margin-left:auto;margin-right:max(0px,calc(50vw - 52rem))}
-.scene--left .say{margin-left:max(0px,calc(50vw - 52rem));margin-right:auto}
-.say h1,.say h2{font-family:var(--serif);font-weight:380;letter-spacing:-.025em;text-wrap:balance}
-.say h1{font-size:5.75rem;line-height:1}
-.say h2{font-size:4rem;line-height:1.04}
-.p{margin-top:1.1em;font-size:1.375rem;line-height:1.5;max-width:27em;text-wrap:pretty}
-.who{margin-top:.6rem;font:600 1.1875rem/1.3 var(--sans);color:#ff9a5c}
-.p--soft{margin-top:.9em;color:var(--soft)}
-.do{margin-top:2.25rem}
-.btn{display:inline-flex;align-items:center;min-height:max(3.5rem,48px);padding:0 1.9rem;background:var(--ink);color:#0a0a0d;font:600 1.1875rem/1.2 var(--sans);text-decoration:none;transition:background-color .16s ease-out}
-.btn:hover,.btn:focus-visible{background:var(--hot)}
-.sub{margin-top:2.25rem;font:600 1.1875rem/1.3 var(--sans);color:#ff9a5c}
-.rows{margin-top:.5rem}
-.scene h2 + .rows{margin-top:1.5rem}
-.rows li{border-bottom:1px solid var(--rule);font-size:1.3125rem;line-height:1.35;padding:.72em 0}
-.rows--read{margin-top:1.25rem}.rows--read li{padding:0}
-.rows--read a{display:flex;align-items:center;min-height:4rem;font:400 2rem/1.15 var(--serif);letter-spacing:-.014em;text-decoration:none;transition:color .16s ease-out}
-.rows--read a:hover,.rows--read a:focus-visible{color:var(--cold)}
-.more{margin-top:1.25rem}.more a{display:inline-flex;align-items:center;min-height:44px;font-size:1.0625rem;text-decoration-color:rgba(243,241,238,.5)}
-.more a:hover{text-decoration-color:currentColor}
-.good{margin-top:1.25rem}.good > div{padding:1.05rem 0;border-bottom:1px solid var(--rule)}
-.good dt{font:700 1.75rem/1.15 var(--sans);letter-spacing:-.02em}.good dd{margin-top:.3rem;font-size:1.3125rem;line-height:1.4;color:#e4e2e6}
-.social{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:1.5rem}.social a{display:inline-flex;align-items:center;min-height:44px}
-.tail{margin-top:1rem;color:var(--soft)}.credit{font-size:var(--t-small);line-height:1.5}
-.still-btn{appearance:none;background:none;border:0;cursor:pointer;min-height:44px;font:400 var(--t-small)/1.4 var(--sans);color:var(--soft)}
-.still-btn.skip{color:var(--ink);font-size:var(--t-label);background:var(--ground)}.still-btn.quiet{padding:0;text-decoration:underline;text-underline-offset:.22em}
-.still-btn[hidden],.phone .still-btn,html:not(.js) .still-btn{display:none}
-
-/* PHONE: the room fills the screen and stays, as on a PC. One swipe, one screen: the light and the ring change, a few words stand below the ring */
-@media (max-width:43.74em),(max-height:32.5em){
-  html{scroll-behavior:auto;scroll-snap-type:y mandatory}
-  html,body{background:#050508}
-  .hero,.full{display:none!important}.brief{display:block}
-  .stage{display:block;position:fixed;z-index:0;top:0;left:0;right:0;height:100vh;height:100lvh;overflow:hidden;background:#050508}
-  .film{position:absolute;inset:0;opacity:0;transition:opacity .8s cubic-bezier(.4,0,.3,1)}.film.on{opacity:1}
-  .film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
-  .film video{opacity:0;transition:opacity .5s linear}.film video.on{opacity:1}
-  /* the ground under the words belongs to the screen, not to a section: nothing slides, nothing has an edge */
-  .stage::after{content:"";position:absolute;z-index:9999;inset:0;background:linear-gradient(to bottom,rgba(5,5,8,.5),rgba(5,5,8,0) 13%,rgba(5,5,8,0) 30%,rgba(5,5,8,.66) 52%,rgba(5,5,8,.88) 70%,rgba(5,5,8,.94))}
-  /* the room takes a breath of light as it changes */
-  .stage::before{content:"";position:absolute;z-index:9998;inset:0;opacity:0;background:radial-gradient(70% 34% at 50% 28%,rgba(255,226,196,.34),rgba(255,226,196,0))}
-  .stage.turned::before{animation:breath .9s ease-out}
-  @keyframes breath{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
-  .bar{padding-inline:14px}.bar::before{content:none}.nav .wide{display:none}
-  .scene{display:flex;align-items:flex-end;min-height:100vh;min-height:100svh;padding:40svh 24px calc(78px + env(safe-area-inset-bottom));scroll-snap-align:start;scroll-snap-stop:always}
-  .scene + .scene{margin-top:0}.scene::before{content:none}
-  .say,.scene--left .say{width:100%;margin:0}
-  .staged .say{opacity:0;transform:translateY(14px);transition:opacity .22s linear,transform .5s cubic-bezier(.2,.7,.2,1)}
-  .staged .here .say{opacity:1;transform:none;transition:opacity .5s linear .12s,transform .6s cubic-bezier(.2,.7,.2,1) .08s}
-  .staged .here.away .say{opacity:0;transform:none;transition:opacity .2s linear}
-  .say h1{font-size:3.5rem}.say h2{font-size:2.875rem}
-  .p{font-size:1.1875rem;line-height:1.48;margin-top:1rem}
-  .do{margin-top:1.5rem}.btn{min-height:3.5rem;padding:0 1.8rem}
-  .more{margin-top:.75rem}.rows--read{margin-top:.75rem}.rows--read a{font-size:1.6875rem;min-height:3.7rem}
-  .good{margin-top:.5rem}.good > div{padding:.8rem 0}.good dt{font-size:1.4375rem}.good dd{font-size:1.125rem;margin-top:.15rem}
-  .social{margin-top:.6rem}.tail{margin-top:.1rem;padding-right:0}.credit{font-size:max(.8125rem,13px);color:#b9b7bf}
-  #bg-sound{background:rgba(12,12,17,.72)!important;border-radius:50%;box-shadow:0 0 0 1px rgba(243,241,238,.28)}
-}
-@media (max-width:43.74em) and (max-height:38em){.scene{padding-top:30svh}.say h1{font-size:3.25rem}.say h2{font-size:2.625rem}}
-@media (max-height:32.5em) and (min-width:30em){
-  .stage{right:44%}.stage::after{background:linear-gradient(to right,rgba(5,5,8,0) 55%,#050508)}.film img,.film video{object-position:50% 26%}
-  .scene{align-items:center;padding:56px 76px 24px 52vw}.say h1{font-size:3rem}.say h2{font-size:2.375rem}
-}
-@media (max-width:43.74em) and (prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
-/* reading needs */
-@media (prefers-contrast:more){.scene::before{background:rgba(var(--shade),.94)}:root{--soft:#f3f1ee}}
-@media (forced-colors:active){.hero,.stage,.scene::before{display:none}.btn{border:1px solid ButtonText}}
-@media print{@page{margin:18mm}.hero,.stage,.bar .nav,#music-slot,#bg-sound,.still-btn,.skip,.scene::before,.bar::before,.credit{display:none!important}html,body{background:#fff!important}*{color:#000!important}.bar{position:static;padding:0}.scene,.scene + .scene{display:block;min-height:0;margin:0 0 10mm;padding:0;break-inside:avoid}.say,.scene--left .say{width:auto;margin:0}.say h1,.say h2{font-size:28pt}}
-@media (min-width:43.76em) and (orientation:portrait){.say h1{font-size:4.5rem}.say{width:46vw}}
-
+@media (prefers-reduced-motion:reduce){.cue{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
-  <a class="skip" href="#torqwars">Skip to TorqWars</a>
-  <button class="still-btn skip skip--2" type="button">Pause motion</button>
-
-  <!-- PC and tablet: the live room (hero.js). A phone never loads it: each screen carries its own still picture of the same room -->
-  <div class="hero" aria-hidden="true">
-    <div class="hero__poster both"></div><div class="hero__poster piano"></div><div class="hero__poster metal"></div>
-    <canvas id="hero-canvas"></canvas><div class="hero__grain"></div>
-  </div>
-
-  <!-- PHONE: the same room, as five silent films that lie exactly over each other (home.js). Swiping changes the light and the ring, never the place -->
-  <div class="stage" aria-hidden="true"><picture class="film on" data-n="top"><source media="(max-width:43.74em),(max-height:32.5em)" srcset="room/full/top-s.webp 720w, room/full/top.webp 1080w" sizes="100vw"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1080" height="2340" fetchpriority="high" decoding="async"></picture></div>
+  <a class="skip" href="#about">Skip to the page</a>
+  <canvas id="space" aria-hidden="true"></canvas>
+  <div id="loader" aria-hidden="true"><p><b>00</b><i>/ 100</i></p></div>
 
   <header class="bar">
-    <a class="name" href="#top">CK</a>
-    <nav class="nav" aria-label="Main">
-      <a class="wide" href="#torqwars">TorqWars</a>
-      <a class="wide" href="#notes">Essays</a>
-      <a class="wide" href="#skills">Background</a>
-      <a href="#contact">Write to me</a>
-    </nav>
-    <span id="music-slot"></span>
+    <a class="mark" href="#top" aria-label="CK, to the top">CK</a>
+    <nav class="pill" aria-label="Main"><a href="#torqwars">Work</a><i aria-hidden="true"></i><a href="#contact">Contact</a></nav>
   </header>
+  <nav class="find" aria-label="Find"><p>What are you looking for?</p><a href="#torqwars">TorqWars</a><a href="#growth">Essays</a><a href="#play">Background</a><a href="#contact">A conversation</a></nav>
 
-  <!-- ONE OUTCOME (docs/LEDGER.md): a talented person understands him in ten seconds and writes to him. Five questions, five screens, one answer each -->
-  <main id="main">
-    <!-- 1 Who is this? -->
-    <section class="scene" id="top" data-scene="top" data-seam="0.34" data-fx="0.34" data-zoom="1.3" data-light="open" aria-labelledby="top-h">
+  <main>
+    <section class="intro" id="top" aria-label="Start">
+      <div class="say"><p class="cue">Scroll down</p><p class="sig">CK<i></i>Builderguy<i></i>Mumbai</p></div>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-h">
       <div class="say">
-        <h1 id="top-h">I’m building a&nbsp;sport.</h1>
-        <p class="p">I’m CK, co-founder of TorqWars in Mumbai. We are turning RC racing into a sport people can compete in, and come back to.</p>
-        <p class="do"><a class="btn" href="#torqwars">See what we’re building</a></p>
+        <h1 id="about-h" tabindex="-1">I’m building a&nbsp;sport.</h1>
+        <div class="col">
+          <p class="lab"><span>CK · Co-founder, TorqWars · Mumbai</span></p>
+          <p>We are turning RC racing into a sport people can compete in, and come back to.</p>
+          <p>Below: what we are building, what I write, and what I learned by doing.</p>
+        </div>
       </div>
     </section>
-
-    <!-- 2 What is he building? -->
-    <section class="scene" id="torqwars" data-scene="torqwars" data-seam="0.1" data-fx="0.3" data-fy="0.5" data-zoom="1.6" data-light="forge" aria-labelledby="torqwars-h">
+    <section class="work" id="torqwars" data-cover="spiral/torqwars.webp" data-heat=".9" data-kind="torqwars" aria-labelledby="torqwars-h">
       <div class="say">
+        <p class="lab"><b>01</b><i>/ 10</i><span>TorqWars</span></p>
         <h2 id="torqwars-h" tabindex="-1">TorqWars</h2>
-        <p class="p brief">People already race RC cars in parking lots and cafés. We are building what makes it a sport: fair machines, rules people trust, and a reason to come back.</p>
-        <p class="p full">People already race RC cars in parking lots and cafés. What is missing is everything that makes it a sport. That is what we are building, starting with our first Game Day on 17&nbsp;October&nbsp;2026, in&nbsp;Bandra.</p>
-        <h3 class="sub full">What we are working on</h3>
-        <ul role="list" class="rows full">
-          <li>Fair machines, so the driver decides the race</li>
-          <li>Rules people trust, even when they lose</li>
-          <li>A reason to come back, week after week</li>
-        </ul>
-        <p class="more"><a href="reads/work-torqwars.html">What an early game taught us</a></p>
+        <p class="p">To make battling with machines a real sport. People already race RC cars in parking lots and cafés. We are building what makes it a sport.</p>
+        <a class="open" href="reads/work-torqwars.html">See what we’re building</a>
+        <img class="plain" src="spiral/torqwars.webp" width="1024" height="640" alt="" loading="lazy" decoding="async">
       </div>
     </section>
-
-    <!-- 3 How does he think? -->
-    <section class="scene scene--left" id="notes" data-scene="notes" data-seam="0.9" data-fx="0.72" data-zoom="1.32" data-light="night" aria-labelledby="notes-h">
+    <section class="work" id="game" data-cover="spiral/game.webp" data-heat=".82" data-kind="torqwars" aria-labelledby="game-h">
       <div class="say">
-        <h2 id="notes-h" tabindex="-1">How I think</h2>
-        <p class="p full">I write about things you may be living through too: growing something, how much is luck, and the fear before you begin.</p>
-        <ul role="list" class="rows rows--read">
-          <li><a href="reads/growth.html">Growth is a design choice</a></li>
-          <li><a href="reads/self-made.html">The myth of the self-made</a></li>
-          <li><a href="reads/on-fear.html">On fear</a></li>
-        </ul>
-        <p class="more"><a href="reads/">All five essays</a></p>
+        <p class="lab"><b>02</b><i>/ 10</i><span>TorqWars · 27 Sep 2026</span></p>
+        <h2 id="game-h" tabindex="-1">What an early game taught&nbsp;us</h2>
+        <p class="p">A ball game with RC cars, and guests to play it. We came home with more than thirty notes.</p>
+        <a class="open" href="reads/work-torqwars.html">Read the notes</a>
+        <img class="plain" src="spiral/game.webp" width="1024" height="640" alt="" loading="lazy" decoding="async">
       </div>
     </section>
-
-    <!-- 4 What is he good at? -->
-    <section class="scene" id="skills" data-scene="skills" data-seam="0.32" data-fx="0.32" data-fy="0.5" data-zoom="1.35" data-light="open" aria-labelledby="skills-h">
+    <section class="work" id="growth" data-cover="spiral/growth.webp" data-heat=".12" data-kind="essay" aria-labelledby="growth-h">
       <div class="say">
-        <h2 id="skills-h" tabindex="-1">What I learned by&nbsp;doing</h2>
-        <p class="p full">Three things I did before TorqWars. You may know them from your own work.</p>
-        <dl class="good">
-          <div><dt>Play</dt><dd>I turned an activity into a league.</dd></div>
-          <div><dt>People</dt><dd>I built communities, and stayed to run them.</dd></div>
-          <div><dt>Selling</dt><dd>I sold face to face, against targets.</dd></div>
-        </dl>
+        <p class="lab"><b>03</b><i>/ 10</i><span>Essay · 10 Jun 2026</span></p>
+        <h2 id="growth-h" tabindex="-1">Growth is a design&nbsp;choice</h2>
+        <p class="p">Most founders talk about growth as if it is an outcome.</p>
+        <a class="open" href="reads/growth.html">Read</a>
+        <img class="plain" src="spiral/growth.webp" width="1024" height="640" alt="" loading="lazy" decoding="async">
       </div>
     </section>
-
-    <!-- 5 How do I reach him? -->
-    <section class="scene" id="contact" data-scene="contact" data-seam="0.32" data-fx="0.32" data-zoom="1.3" data-light="calm" aria-labelledby="contact-h">
+    <section class="work" id="self-made" data-cover="spiral/self-made.webp" data-heat=".08" data-kind="essay" aria-labelledby="self-made-h">
+      <div class="say">
+        <p class="lab"><b>04</b><i>/ 10</i><span>Essay · 2 Jun 2026</span></p>
+        <h2 id="self-made-h" tabindex="-1">The myth of the self&#8209;made</h2>
+        <p class="p">None of us chose the conditions of our arrival.</p>
+        <a class="open" href="reads/self-made.html">Read</a>
+        <img class="plain" src="spiral/self-made.webp" width="1024" height="640" alt="" loading="lazy" decoding="async">
+      </div>
+    </section>
+    <section class="work" id="on-fear" data-cover="spiral/on-fear.webp" data-heat=".05" data-kind="essay" aria-labelledby="on-fear-h">
+      <div class="say">
+        <p class="lab"><b>05</b><i>/ 10</i><span>Essay · 17 May 2026</span></p>
+        <h2 id="on-fear-h" tabindex="-1">On fear</h2>
+        <p class="p">We often mistake fear for a signal to retreat.</p>
+        <a class="open" href="reads/on-fear.html">Read</a>
+        <img class="plain" src="spiral/on-fear.webp" width="1024" height="640" alt="" loading="lazy" decoding="async">
+      </div>
+    </section>
+    <section class="work" id="on-love" data-cover="spiral/on-love.webp" data-heat=".1" data-kind="essay" aria-labelledby="on-love-h">
+      <div class="say">
+        <p class="lab"><b>06</b><i>/ 10</i><span>Essay · 24 May 2026</span></p>
+        <h2 id="on-love-h" tabindex="-1">On love</h2>
+        <p class="p">We often speak of love as though it arrives to rescue us from loss.</p>
+        <a class="open" href="reads/on-love.html">Read</a>
+        <img class="plain" src="spiral/on-love.webp" width="1024" height="640" alt="" loading="lazy" decoding="async">
+      </div>
+    </section>
+    <section class="work" id="inversion" data-cover="spiral/inversion.webp" data-heat=".18" data-kind="essay" aria-labelledby="inversion-h">
+      <div class="say">
+        <p class="lab"><b>07</b><i>/ 10</i><span>Essay · A mental model</span></p>
+        <h2 id="inversion-h" tabindex="-1">Solve it backwards</h2>
+        <p class="p">Most plans begin with the win and work towards it. Inversion begins at the wreck.</p>
+        <a class="open" href="reads/inversion.html">Read</a>
+        <img class="plain" src="spiral/inversion.webp" width="1024" height="640" alt="" loading="lazy" decoding="async">
+      </div>
+    </section>
+    <section class="work" id="play" data-cover="spiral/play.webp" data-heat=".45" data-kind="background" aria-labelledby="play-h">
+      <div class="say">
+        <p class="lab"><b>08</b><i>/ 10</i><span>Background</span></p>
+        <h2 id="play-h" tabindex="-1">Play</h2>
+        <p class="p">I turned an activity into a league.</p>
+        <img class="plain" src="spiral/play.webp" width="1024" height="640" alt="" loading="lazy" decoding="async">
+      </div>
+    </section>
+    <section class="work" id="people" data-cover="spiral/people.webp" data-heat=".5" data-kind="background" aria-labelledby="people-h">
+      <div class="say">
+        <p class="lab"><b>09</b><i>/ 10</i><span>Background</span></p>
+        <h2 id="people-h" tabindex="-1">People</h2>
+        <p class="p">I built communities, and stayed to run them.</p>
+        <img class="plain" src="spiral/people.webp" width="1024" height="640" alt="" loading="lazy" decoding="async">
+      </div>
+    </section>
+    <section class="work" id="selling" data-cover="spiral/selling.webp" data-heat=".55" data-kind="background" aria-labelledby="selling-h">
+      <div class="say">
+        <p class="lab"><b>10</b><i>/ 10</i><span>Background</span></p>
+        <h2 id="selling-h" tabindex="-1">Selling</h2>
+        <p class="p">I sold face to face, against targets.</p>
+        <img class="plain" src="spiral/selling.webp" width="1024" height="640" alt="" loading="lazy" decoding="async">
+      </div>
+    </section>
+    <section class="end" id="contact" aria-labelledby="contact-h">
       <div class="say">
         <h2 id="contact-h" tabindex="-1">Let’s talk.</h2>
         <p class="who">Chander Kant Sharma</p>
-        <p class="p">If you build things, invest in new ones, or simply love machines, I would be glad to hear from you.</p>
-        <p class="p p--soft full">It can be early, unfinished, or only an idea. A few lines are enough.</p>
-        <p class="do"><a class="btn" href="mailto:ck@torqwars.com?subject=Hello" data-contact="mail">Write to me</a></p>
+        <p class="p">If you build things, invest in new ones, or simply love machines, I would be glad to hear from you. It can be early, unfinished, or only an idea.</p>
+        <a class="open open--big" href="mailto:ck@torqwars.com?subject=Hello" data-contact="mail">Write to me</a>
         <ul role="list" class="social" aria-label="Elsewhere">
           <li><a href="https://www.linkedin.com/in/chanderkantsharma/" rel="me noopener">LinkedIn</a></li>
           <li><a href="https://www.instagram.com/ck.builderguy/" rel="me noopener">Instagram</a></li>
           <li><a href="https://x.com/ck_builderguy" rel="me noopener">X</a></li>
+          <li><a href="reads/">All essays</a></li>
         </ul>
-        <div class="tail"><p id="music-credit" class="credit" data-music-credit hidden></p><button class="still-btn quiet" type="button">Pause motion</button></div>
+        <p id="music-credit" class="credit" data-music-credit hidden></p>
       </div>
     </section>
   </main>
-
-  <script src="home.js"></script>
+  <div id="music-slot"></div>
+  <script type="module" src="spiral.js"></script>
 </body>
 </html>
