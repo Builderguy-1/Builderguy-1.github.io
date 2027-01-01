@@ -190,3 +190,8 @@ html:not(.paged) .body{max-width:37rem}
 }
 @media (max-width:379px){.back{font-size:.9375rem}.ends .partner a{white-space:nowrap;gap:8px}.ends{column-gap:12px!important}:root{--edge:16px}.list li{flex-wrap:wrap;gap:0 8px}.list li .date{display:none}.list .sample{margin-top:-8px}.list{padding-top:0}.list section{margin-bottom:var(--s1)}.bar{font-size:.875rem;padding:0 12px;gap:0 4px}.bar a{min-width:0}.bar nav{gap:7px}.list{padding-bottom:0}.list h1{font-size:2rem;margin-bottom:var(--s1)}.list .foot{margin:0}}
 @media (forced-colors:active){.scene,.sliver{display:none}}
+/* phones: the name and four links share one row, as on the front page */
+@media (max-width:43.74em){.bar{flex-wrap:nowrap;gap:0;padding:0 12px}.bar nav{gap:0}.bar nav a{padding:0 6px}.bar .name{padding-right:4px}}
+@media (max-width:27em){.bar{font-size:.9375rem}.bar nav a{padding:0 3px;font-size:.875rem}.bar .name{padding-right:10px}}
+@media (max-width:23.25em){.bar{font-size:.875rem!important;padding:0 12px!important}.bar nav a{padding:0 3px}.bar .name{white-space:normal;max-width:6.4em;line-height:1.15;justify-content:flex-start}}
+@media (max-width:21.25em){.bar nav a{padding:0 1px}.bar{padding:0 8px!important}}
