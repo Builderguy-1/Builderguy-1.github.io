@@ -77,3 +77,5 @@ html[data-side=cold] .body{font-family:var(--read-face);font-size:calc(var(--rea
 html .count{text-transform:none;letter-spacing:0}
 /* the turn on a wide screen: two lines, as with the last face */
 @media (min-width:64em){html .turn__b{font-size:calc(var(--t-title)*.76)}}
+/* the smallest phones: the headline in three lines, as on the others */
+@media (max-width:22.5em) and (orientation:portrait){html .scene--top .voice{font-size:min(calc(var(--voice)*var(--k-voice)),9.6vw)}}

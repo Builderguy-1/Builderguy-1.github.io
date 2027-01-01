@@ -110,6 +110,8 @@ html[data-side=cold] .body{font-family:var(--read-face);font-size:calc(var(--rea
 html .count{text-transform:none;letter-spacing:0}
 /* the turn on a wide screen: two lines, as with the last face */
 @media (min-width:64em){html .turn__b{font-size:calc(var(--t-title)*.76)}}
+/* the smallest phones: the headline in three lines, as on the others */
+@media (max-width:22.5em) and (orientation:portrait){html .scene--top .voice{font-size:min(calc(var(--voice)*var(--k-voice)),9.6vw)}}
 
 /* The front page: six scenes (top, torqwars, turn, notes, skills, contact) in one native scroll over one fixed picture. FRONT owns this file.
    Sizes, faces and spacing steps come from type.css (lead). Loaded after it. */
@@ -395,6 +397,9 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
 .ask{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:52px;min-width:min(20rem,100%);
   font:600 var(--t-row)/1.25 var(--sans);letter-spacing:-.015em;text-decoration:none}
 .ask--lead{min-height:64px;font-size:clamp(1.75rem,1.4rem + 1vw,2.25rem);letter-spacing:-.02em;line-height:1.1}
+/* the other two doors stay open, quietly */
+.ask:not(.ask--lead){font-weight:400;font-size:var(--t-body);letter-spacing:0;color:var(--soft)}
+.ask:not(.ask--lead):is(:hover,:focus-visible){color:var(--ink)}
 .ask::after{content:"\2192";content:"\2192" / "";font-weight:400;color:var(--soft);transition:transform .15s ease,color .15s linear}
 .asks li:hover,.asks li:focus-within{border-top-color:var(--hot)}
 .ask:hover::after,.ask:focus-visible::after{color:var(--hot);transform:translateX(4px)}
@@ -423,7 +428,7 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
   /* no veil over the list: each line carries its own soft ground, and steps back when it rises into the ring's third */
   .col::before{content:none}
   .line{position:relative;transition:opacity .25s linear}
-  .line::after{content:"";position:absolute;z-index:-1;inset:-18px -48px;pointer-events:none;background:rgba(var(--shade),.82);
+  .line::after{content:"";position:absolute;z-index:-1;inset:-18px -100vw;pointer-events:none;background:rgba(var(--shade),.82);
     -webkit-mask-image:linear-gradient(to bottom,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
   .part.line::after{content:none}
   html:not(.js) .col::before{content:"";inset:calc(var(--f)*-1) -40px;background:rgba(var(--shade),.82)}
@@ -460,8 +465,18 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
   .light{position:relative;left:auto;bottom:auto;transform:none;align-self:flex-start;min-height:44px;margin-top:var(--s2)}
   .scene--top{padding-top:calc(var(--bar) + 3.5rem);padding-bottom:max(14px,env(safe-area-inset-bottom))!important}      /* rem: with large text the header is two rows, and the line starts under it */
   .cue{display:none}
+  /* the darkening runs from edge to edge: no seam beside the words */
+  .shade--l{left:calc(var(--edge)*-1);right:calc(var(--edge)*-1);opacity:.82;
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 var(--f),#000);mask-image:linear-gradient(to bottom,transparent,#000 var(--f),#000)}
+  .still-btn.quiet{background:none;box-shadow:none}
+  /* nothing to read or press ever passes under the sound sign */
+  .who,.ask-h,.reach,.tail{margin-right:calc(60px - var(--edge))}
+  /* scenes follow each other closer; a jump from the menu still lands with the title under the ring */
+  .scene--build,.scene--think,.scene--skills,.scene--contact{padding-top:24svh;scroll-margin-top:calc(14svh + var(--s2))}
+  .scene--turn{padding-bottom:0}.hold{padding-bottom:var(--s4)}
+  .scene--contact{min-height:0}
   /* what I bring: one column under the ring, like the other lists; each voice keeps its face */
-  .scene--skills{justify-content:center;padding-top:38svh;padding-bottom:var(--s4)}
+  .scene--skills{justify-content:center;padding-bottom:var(--s4)}
   .bring{display:block;margin-right:52px;width:auto}
   .bring::before{content:none}
   .bring__h{font-size:var(--t-title);line-height:1.06;margin-bottom:var(--s2)}
@@ -488,19 +503,30 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
   .bar .name{white-space:normal;max-width:6.4em;line-height:1.15;padding:0}
   .nav a{padding:0 3px}
   .scene--build .col{margin-left:0}
+  .scene--top .split,.scene--top .split__line{grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
+  .scene--top .split{margin-right:calc(60px - var(--edge))}.scene--top .shade--l{right:-60px}.scene--top .who{margin-right:0}
+  .scene--top{--voice:min(2rem,10vw)}.scene--top .go a{font-size:1rem;white-space:nowrap}
 }
 @media (max-width:21.25em){
   .nav a{padding:0 1px}
   .bar{padding-inline:8px}
   .play{font-size:min(1.3125rem,6.6vw)}
 }
-}
 /* short windows (a phone on its side): nothing is pinned to a screen it cannot fit */
 @media (max-height:32.5em){
   .scene{min-height:0;padding-top:var(--s5);padding-bottom:var(--s5)}
   .scene--both,.hold{min-height:100svh}
-  .scene--turn{min-height:130svh;padding:0 var(--edge)}
+  .scene--turn{min-height:100svh;padding:0 var(--edge)}
+  .hold{padding:var(--s5) 0 var(--s4)}
   .split{row-gap:var(--s1)}
+}
+/* a phone on its side: the right 60px belong to the sound sign */
+@media (max-height:32.5em) and (min-width:43.75em){
+  .who,.under .go,.reach,.tail,.skill__l,.bring .next{margin-right:calc(64px - var(--edge))}
+  .scene--build .col{margin-right:calc(64px - var(--edge))}
+  .scene--turn,.scene--turn .hold{min-height:70svh}
+  .ask{min-width:0}.ask--lead{font-size:1.5rem;min-height:52px;white-space:nowrap}.social{column-gap:var(--s2)}
+  .scene--build .part{grid-template-columns:7rem minmax(0,1fr);column-gap:var(--s2)}
 }
 /* ...and the invitation stays inside the first screen */
 @media (max-height:32.5em) and (min-width:43.75em){.light{bottom:auto;top:calc(100svh - 60px)}.cue{display:none}}
@@ -518,6 +544,80 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
   .bar{position:static}
   .nav{display:none}
 }
+
+/* ---------- FLOW: the front page and the reading pages are one place. The title that is followed travels to the next page (names are lent by
+   flow.js), the header stays, the rest cross-fades. Below it: one quick answer, the same for a pointer and for the keyboard. Moves are transforms only ---------- */
+.note:target .note__t,#torqwars:target #torqwars-h{view-transition-name:piece}
+.bar{view-transition-name:bar}
+#torqwars-h{width:fit-content}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-old(bar){animation-duration:.18s;animation-timing-function:linear}      /* the words left behind go first, so two texts hardly meet; the light never drops out */
+  ::view-transition-new(root),::view-transition-new(bar){animation-duration:.28s;animation-delay:.04s;animation-timing-function:ease-out}
+  ::view-transition-group(piece),::view-transition-group(bar){animation-duration:.36s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
+  ::view-transition-old(piece),::view-transition-new(piece){animation-duration:.24s;width:auto;height:100%}
+  ::view-transition-group(piece){z-index:2}
+}
+.scene a,.acts li,.asks li,.part,.part__l,.skill__l{transition:none}
+.note__t,.skill__n{position:relative;background:none;transition:none}
+.note__t::after,.skill__n::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--cold);transform:scaleX(0);transform-origin:0 50%;transition:transform .16s ease-out;pointer-events:none}
+.skill__n::after{background:currentColor;transform-origin:100% 50%}
+.note__t:focus-visible::after,.skill:focus-visible .skill__n::after,.skill.mid .skill__n::after{transform:none}
+.acts a::after,.ask::after{transition:transform .16s ease-out}
+.skill{transition:opacity .16s linear}
+.bar a:focus-visible,.social a:focus-visible,.next a:focus-visible{color:var(--ink)}
+.half--l:focus-visible{text-decoration-color:var(--cold)}.half--r:focus-visible{text-decoration-color:var(--hot)}
+@media (hover:hover){.note__t:hover::after,.skill:hover .skill__n::after{transform:none}}
+@media (max-width:43.74em){.skill__n::after{transform-origin:0 50%}}
+@media (prefers-reduced-motion:reduce){.note__t::after,.skill__n::after,.acts a::after,.ask::after,.skill{transition:none}}
+/* ---------- reading needs: paper, forced colours, more contrast, less motion. Keep this block last ---------- */
+/* the ring round a note's title stays clear of the line under it */
+.note__t:focus-visible{outline-offset:0;box-shadow:none}
+/* the dark round the pause button was drawn over the last line of the credit */
+.credit{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.cue::before,.light i{animation:none!important}}
+@media (prefers-contrast:more){
+  :root{--soft:#f3f1ee;--rule:rgba(243,241,238,.7)}
+  .shade,.col::before,.bring::before,.line::after{background:rgb(var(--shade))}
+  .shade--l{opacity:1}
+  .skill__l{color:var(--ink)}
+  .skills .skill{opacity:1!important}
+  .scene a,.still-btn.quiet{text-decoration-color:currentColor}
+  .light{background:rgb(var(--shade));box-shadow:inset 0 0 0 2px var(--ink)}
+  #music-slot:not(:empty)::before{background:rgb(var(--shade));box-shadow:inset 0 0 0 1px var(--ink)}
+}
+@media (forced-colors:active){
+  :focus-visible,.bar a:focus-visible{outline-color:Highlight}
+  .skip{border:1px solid ButtonText}
+  .skills .skill{opacity:1!important}
+  #music-slot::before{content:none!important}
+}
+@media print{
+  @page{margin:16mm}
+  *,*::before,*::after{color:#000!important;animation:none!important;transition:none!important}
+  main{overflow:visible}
+  .scene,.hold,.split,.split__line{display:block!important}
+  .scene,.hold{padding-left:0!important;padding-right:0!important}
+  .bar{padding-left:0;padding-right:0}
+  .col,.scene--think .col{width:auto!important;margin:0!important}
+  .split__l,.split__r,.ask-h,.scene--contact .title-think{justify-self:start!important;text-align:left;max-width:none;margin-left:0}
+  .split__line span{display:block}
+  .split__line{break-inside:avoid}
+  .go,.next{display:none}
+  .under{display:block;margin-top:var(--s2)}
+  .line.risen{opacity:1!important}
+  .acts li,.part,.asks li,.needs{border-color:#999!important}
+  .part,.note,.skill,.asks li,.needs{break-inside:avoid}
+  h1,h2,h3{break-after:avoid}
+  /* a link on paper is only useful with its address */
+  .ask::after{content:none!important}
+  .social a::after{content:" " attr(href);font:400 9pt/1.4 var(--sans);letter-spacing:0;word-break:break-all}
+  .ask{display:block;min-height:0;padding:6px 0;font-size:13pt}
+  .social{display:block;margin-top:var(--s2)}
+  .social a{display:block;min-height:0}
+}
+/* phones: the room's own black under the words is 0,0,0; a shade of any other black ends in a line */
+@media (max-width:43.74em){:root{--shade:0,0,0}}
 
 </style>
 </head>
@@ -572,14 +672,14 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
         <p class="lead">To make battling with machines a real sport.</p>
         <p class="text">The first Game Day was 17 October 2026, in Bandra.</p>
         <p class="open-q">Not solved yet.</p>
-        <ol class="parts" aria-label="The problem, in four parts">
+        <ol role="list" class="parts" aria-label="The problem, in four parts">
           <li class="part"><h3 class="part__n">The rules</h3><p class="part__l">They have to feel fair to the person who just lost.</p></li>
           <li class="part"><h3 class="part__n">The machines</h3><p class="part__l">Close enough that the driver decides the race.</p></li>
           <li class="part"><h3 class="part__n">The room</h3><p class="part__l">Worth standing in, even when you are not racing.</p></li>
           <li class="part"><h3 class="part__n">The return</h3><p class="part__l">People have to come back without being asked.</p></li>
         </ol>
         <p class="text needs">It needs people who can make two machines fair to each other, write a rule that holds, run a room on race day, or film something small and fast.</p>
-        <ul class="acts">
+        <ul role="list" class="acts">
           <li><a href="reads/work-torqwars.html">Open TorqWars</a></li>
         </ul>
       </div>
@@ -599,7 +699,7 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
     <section class="scene scene--think" id="notes" data-scene="notes" data-side="think" data-seam="0.9" data-fx="0.76" data-zoom="1.32" data-light="night" aria-labelledby="notes-h">
       <div class="col">
         <h2 class="title-think" id="notes-h" tabindex="-1">Notes</h2>
-        <ol class="notes">
+        <ol role="list" class="notes">
           <li class="note" id="note-self-made"><a class="note__t" href="reads/self-made.html">The myth of the <span class="nb">self-made</span></a>
             <p class="note__l">You owe your start. You answer for the rest.</p></li>
           <li class="note" id="note-growth"><a class="note__t" href="reads/growth.html">Growth is a design choice</a>
@@ -619,7 +719,7 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
     <section class="scene scene--both scene--skills" id="skills" data-scene="skills" data-side="both" data-seam="0.5" data-fx="0.5" data-fy="0.2" data-zoom="1.25" data-light="calm" aria-labelledby="skills-h">
       <div class="bring">
         <h2 class="title-think bring__h" id="skills-h" tabindex="-1">What I bring</h2>
-        <ol class="skills">
+        <ol role="list" class="skills">
           <li class="skill skill--cold" data-place="arena" tabindex="0"><h3 class="skill__n">Play</h3><p class="skill__l">Turned an activity into a league.</p></li>
           <li class="skill skill--hot" data-place="hall" tabindex="0"><h3 class="skill__n">People</h3><p class="skill__l">Built communities, then stayed to run them.</p></li>
           <li class="skill skill--hot" data-place="stair" tabindex="0"><h3 class="skill__n">Selling</h3><p class="skill__l">Sold face to face, against targets.</p></li>
@@ -640,12 +740,12 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
           <p class="ask-l">A few lines are enough.</p>
         </div>
         <div class="split__r reach">
-          <ul class="asks">
+          <ul role="list" class="asks">
             <li><a class="ask ask--lead" href="mailto:ck@torqwars.com?subject=Something%20I%20made" data-contact="work">Work with me</a></li>
             <li><a class="ask" href="mailto:ck@torqwars.com?subject=Meeting%20request" data-contact="meet">Ask for a meeting</a></li>
             <li><a class="ask" href="mailto:ck@torqwars.com?subject=Hello" data-contact="mail">Send a mail</a></li>
           </ul>
-          <ul class="social" aria-label="Elsewhere">
+          <ul role="list" class="social" aria-label="Elsewhere">
             <li><a href="https://www.linkedin.com/in/chanderkantsharma/" rel="me noopener">LinkedIn</a></li>
             <li><a href="https://www.instagram.com/ck.builderguy/" rel="me noopener">Instagram</a></li>
             <li><a href="https://x.com/ck_builderguy" rel="me noopener">X</a></li>
@@ -687,6 +787,7 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
     if(window.ResizeObserver)new ResizeObserver(again).observe(document.getElementById('main'));
     measure();
   })();</script>
+  <script src="flow.js"></script>
   <script type="module" src="hero.js" onerror="document.documentElement.dataset.lit='1'"></script>
 </body>
 </html>

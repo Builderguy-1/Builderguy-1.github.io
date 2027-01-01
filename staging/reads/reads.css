@@ -1,9 +1,8 @@
 /* Inner pages: one still of the room behind, one calm block of text, a torn strip of the other side at the edge.
    Tokens come from ../type.css. Without JavaScript this is an ordinary page that scrolls; .paged fits it to the screen. */
-/* page to page: the picture and the words cross-fade; nothing travels. Browsers without it simply open the page */
+/* page to page: the picture and the words cross-fade, the title travels (see FLOW at the end). Browsers without it simply open the page */
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
-  ::view-transition-old(root),::view-transition-new(root){animation-duration:.6s;animation-timing-function:cubic-bezier(.4,0,.3,1)}
   .crossed .scene img,.crossed .body{animation:none!important}
 }
 :root{--ice:#bcd1f5;--slate:#b7c3da;--amber:#ffae5e;--sand:#cdbbaa}
@@ -195,3 +194,76 @@ html:not(.paged) .body{max-width:37rem}
 @media (max-width:27em){.bar{font-size:.9375rem}.bar nav a{padding:0 3px;font-size:.875rem}.bar .name{padding-right:10px}}
 @media (max-width:23.25em){.bar{font-size:.875rem!important;padding:0 12px!important}.bar nav a{padding:0 3px}.bar .name{white-space:normal;max-width:6.4em;line-height:1.15;justify-content:flex-start}}
 @media (max-width:21.25em){.bar nav a{padding:0 1px}.bar{padding:0 8px!important}}
+
+/* ---------- FLOW: one title travels from page to page (names are lent by reads.js); one quick answer to a pointer and to the keyboard ---------- */
+.bar{view-transition-name:bar}
+article h1{view-transition-name:piece;width:fit-content}
+.crossed.js:not(.ready) article h1{visibility:visible}      /* there to be travelled to, while the text is still being fitted */
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root),::view-transition-old(bar){animation-duration:.18s;animation-timing-function:linear}      /* the words left behind go first, so two texts hardly meet; the light never drops out */
+  ::view-transition-new(root),::view-transition-new(bar){animation-duration:.28s;animation-delay:.04s;animation-timing-function:ease-out}
+  ::view-transition-group(piece),::view-transition-group(bar){animation-duration:.36s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
+  ::view-transition-old(piece),::view-transition-new(piece){animation-duration:.24s;width:auto;height:100%}
+  ::view-transition-group(piece){z-index:2}
+}
+.sliver{transition:transform .16s ease-out;transform-origin:100% 50%}[data-side=hot] .sliver{transform-origin:0 50%}
+.partner svg,.pager svg{transition:transform .16s ease-out}
+.partner a:focus-visible{background-size:100% 2px}
+.partner a:focus-visible svg,.next:not([aria-disabled=true]):focus-visible svg{transform:translateX(5px)}
+.prev:not([aria-disabled=true]):focus-visible svg{transform:scaleX(-1) translateX(5px)}
+.back:focus-visible,.bar a:focus-visible{color:var(--ink)}
+.list li a:focus-visible{text-decoration-color:var(--side)}
+@media (hover:hover){
+  a.sliver:hover{width:var(--strip);transform:scaleX(1.25)}
+  .next:not([aria-disabled=true]):hover svg{transform:translateX(5px)}
+  .prev:not([aria-disabled=true]):hover svg{transform:scaleX(-1) translateX(5px)}
+}
+@media (prefers-reduced-motion:reduce){.sliver,.partner svg,.pager svg{transition:none}}
+/* phones: every link in the top row is 44px wide to press */
+@media (max-width:43.74em){.bar nav a{min-width:44px}}
+/* a phone on its side: the foot is one row that ends before the sound sign */
+@media (min-width:700px) and (max-height:520px){
+  .partner>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .ends .partner a{font-size:1.375rem}
+}
+/* the line to the original: small to read, 44px to press */
+@media (max-width:699px),(max-height:520px){.credit a,.top a{padding-block:14px}}
+/* phones: the torn strip is too thin to read as another room; the page runs to both edges (the way there is in the foot) */
+@media (max-width:699px){.sliver{display:none}}
+@media (max-width:21.25em){.bar nav a{min-width:0;padding:0 4px}}
+/* ---------- reading needs: large text, paper, forced colours, more contrast. Keep this block last ---------- */
+/* the soft dark behind the list may be wider than the window when the text is large: it never makes the page slide sideways */
+html:not(.paged),html:not(.paged) body{overflow-x:clip}
+@media (prefers-contrast:more){
+  :root{--soft:#f3f1ee;--dark:.94}
+  .list{--dark:.94}
+  .scene img{opacity:.55;animation:none}
+  .pager [aria-disabled=true]{opacity:.6}
+  .list li a{text-decoration-color:var(--side)}
+}
+@media (forced-colors:active){
+  :focus-visible{outline-color:Highlight}
+  article::before,.list::before{display:none}
+  .pager [aria-disabled=true]{opacity:1;color:GrayText}
+  .pager svg,.partner svg{color:currentColor}
+  .partner a{text-decoration:underline}
+  .skip{border:1px solid ButtonText}
+}
+/* on paper a note is one plain column with every word in it, whatever page of it was on the screen */
+@media print{
+  @page{margin:18mm}
+  .scene,.sliver,.sound,#bg-sound,.skip,.pager,.fill,.bar nav,.foot,article::before,.list::before{display:none!important}
+  html,body{background:#fff!important}
+  *,*::before,*::after{color:#000!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  html,body,.paged,.paged body{display:block!important;height:auto!important;min-height:0!important;overflow:visible!important}
+  main,.paged main,article,.paged article,.list{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+  .js:not(.ready) article{visibility:visible}
+  .stage,.paged .stage{overflow:visible!important;height:auto!important}
+  .body{height:auto!important;columns:auto!important;column-count:auto!important;max-width:36rem!important}
+  .bar{padding:0;min-height:0}
+  .top{padding:var(--s3) 0!important}
+  body{font-size:12pt}
+  .body p,.body li{orphans:3;widows:3}
+  .body h2{break-after:avoid}
+  .credit a::after{content:" (" attr(href) ")";word-break:break-all}
+}
