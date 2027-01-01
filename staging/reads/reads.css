@@ -1,8 +1,8 @@
 /* Inner pages: one still of the room behind, one calm block of text, a torn strip of the other side at the edge.
    Tokens come from ../type.css. Without JavaScript this is an ordinary page that scrolls; .paged fits it to the screen. */
-/* page to page: the picture and the words cross-fade, the title travels (see FLOW at the end). Browsers without it simply open the page */
+/* page to page: the picture and the words cross-fade, the title travels (see FLOW at the end). Browsers without it simply open the page.
+   The switch itself (@view-transition) stands in the head of each page: it has to be known before this file has arrived */
 @media (prefers-reduced-motion:no-preference){
-  @view-transition{navigation:auto}
   .crossed .scene img,.crossed .body{animation:none!important}
 }
 :root{--ice:#bcd1f5;--slate:#b7c3da;--amber:#ffae5e;--sand:#cdbbaa}
@@ -18,7 +18,7 @@ h1,h2,p,ul,ol{margin:0}
 [data-side=hot] .scene img{animation:strike .7s steps(1)}
 @keyframes lit{from{opacity:.15}}
 @keyframes strike{0%{opacity:.1}45%{opacity:.6}70%{opacity:.35}}
-.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,5,8,.5),rgba(5,5,8,0) 120px),linear-gradient(to top,rgba(5,5,8,.72),rgba(5,5,8,0) 170px)}
+.scene::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(to bottom,rgba(5,5,8,.5),rgba(5,5,8,0) 120px),linear-gradient(to top,rgba(5,5,8,.72),rgba(5,5,8,0) 170px)}
 /* the picture stands clear of the words: to the right of a note, to the left of a build, going to black under the text */
 @media (min-width:1000px){
   [data-side=cold] .scene img{left:7vw;-webkit-mask-image:linear-gradient(to right,transparent,#000 16%);mask-image:linear-gradient(to right,transparent,#000 16%)}
@@ -63,7 +63,7 @@ article{max-width:var(--wide);display:flex;flex-direction:column}
 .title-think+.date{margin-top:var(--s2)}
 .title-build{margin-top:var(--s1)}
 .lead{margin-top:var(--s2)}
-.body>*{break-inside:avoid;margin-bottom:.7em}
+.body>*{break-inside:avoid;margin-bottom:var(--air,.7em)}
 .body>[data-keep]{break-after:avoid}
 .body h2{font:600 1em/1.55 var(--sans);color:var(--side);padding-top:.35em;margin-bottom:.35em}
 .body blockquote{margin-left:0;margin-right:0;font:400 1.75rem/1.2 var(--serif)}
@@ -73,7 +73,8 @@ article{max-width:var(--wide);display:flex;flex-direction:column}
 .nb{white-space:nowrap}
 .credit{font-size:var(--t-small);line-height:1.5;color:var(--soft);padding-top:var(--s1)}
 .credit .nb{white-space:normal}
-.parts section{display:grid;grid-template-columns:10rem 1fr;column-gap:var(--s3);margin-bottom:var(--s3)}
+.parts section{display:grid;grid-template-columns:8.5rem 1fr;column-gap:var(--s3);margin-bottom:max(var(--s3),var(--air,0em))}
+.split .parts section:nth-child(3){break-before:column}
 .parts h2{padding:0;margin:0}
 
 /* the end of every page */
@@ -231,6 +232,40 @@ article h1{view-transition-name:piece;width:fit-content}
 /* phones: the torn strip is too thin to read as another room; the page runs to both edges (the way there is in the foot) */
 @media (max-width:699px){.sliver{display:none}}
 @media (max-width:21.25em){.bar nav a{min-width:0;padding:0 4px}}
+/* ---------- THE LIGHT GOES WITH THE READING: --p is 0 on the first page and 1 on the last (reads.js). The picture slides towards the words, a veil
+   over it thins, and on the last page the other room opens wider and the way to it lights. Only translate and opacity move ---------- */
+:root{--p:0;--way:-1;--lift:1.55;--veil:.36;--open:1.2;--dark:.72}
+[data-side=hot]{--way:1;--lift:1.5;--veil:.4}
+.scene img{filter:brightness(var(--lift));translate:calc((var(--p) - .5)*6vw*var(--way)) 0}
+.scene::before{content:"";position:absolute;z-index:1;inset:0;background:var(--ground);opacity:calc(var(--veil)*(1 - var(--p)))}
+@media (max-width:999px){:root{--dark:.68;--veil:.45}[data-page=inversion]{--lift:1.15}.scene img{left:-4vw;width:108vw}}
+@media (min-width:1240px){:root{--open:3}}
+/* the strip is drawn at its full width and stands mostly outside the window until the last page */
+.sliver{width:calc(var(--strip)*var(--open));transform:translateX(calc(var(--strip)*(var(--open) - 1)));
+  clip-path:polygon(calc(var(--strip)*.38) 0,calc(var(--strip)*.24) 9%,calc(var(--strip)*.46) 17%,calc(var(--strip)*.3) 28%,calc(var(--strip)*.52) 37%,calc(var(--strip)*.34) 46%,calc(var(--strip)*.2) 55%,calc(var(--strip)*.44) 66%,calc(var(--strip)*.28) 74%,calc(var(--strip)*.5) 85%,calc(var(--strip)*.36) 100%,100% 100%,100% 0)}
+[data-side=hot] .sliver{transform:translateX(calc(var(--strip)*(1 - var(--open))));
+  clip-path:polygon(calc(100% - var(--strip)*.38) 0,calc(100% - var(--strip)*.24) 9%,calc(100% - var(--strip)*.46) 17%,calc(100% - var(--strip)*.3) 28%,calc(100% - var(--strip)*.52) 37%,calc(100% - var(--strip)*.34) 46%,calc(100% - var(--strip)*.2) 55%,calc(100% - var(--strip)*.44) 66%,calc(100% - var(--strip)*.28) 74%,calc(100% - var(--strip)*.5) 85%,calc(100% - var(--strip)*.36) 100%,0 100%,0 0)}
+@media (hover:hover){a.sliver:hover{width:calc(var(--strip)*var(--open));transform:translateX(calc(var(--strip)*(var(--open) - 1)*.8))}[data-side=hot] a.sliver:hover{transform:translateX(calc(var(--strip)*(1 - var(--open))*.8))}}
+html[data-side].last .sliver,html[data-side].last a.sliver:hover{transform:none}
+.last .partner a{color:var(--c);background-size:100% 2px;text-shadow:0 0 26px color-mix(in srgb,var(--c) 25%,transparent),0 0 14px rgba(5,5,8,.75)}
+.last .partner svg{transform:translateX(5px)}
+@media (prefers-reduced-motion:no-preference){
+  .lights .scene img{transition:translate .6s cubic-bezier(.3,0,.2,1)}
+  .lights .scene::before{transition:opacity .6s cubic-bezier(.3,0,.2,1)}
+  .lights .sliver{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .lights .partner a{transition:color .6s,text-shadow .6s}
+  .rise .scene img,.rise .scene::before,.rise .sliver{transition-duration:2.4s}
+}
+@media (prefers-reduced-motion:reduce){.scene img{translate:none}}
+/* wide screens: reads.js picks the size that fills the page */
+@media screen and (min-width:700px) and (min-height:521px){html[data-side].paged .body{font-size:var(--fit,1.25rem)}[data-side=hot]{--wide:43rem}}
+@media (min-width:1000px) and (min-height:840px){[data-side=hot] .top{padding-top:7vh}}
+/* phones: the old words are gone before the new ones come */
+@media (max-width:699px) and (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root),::view-transition-old(bar),::view-transition-old(piece){animation-duration:.1s}
+  ::view-transition-new(root),::view-transition-new(bar),::view-transition-new(piece){animation-duration:.24s;animation-delay:.1s}
+  ::view-transition-group(piece){animation-duration:.2s}      /* the title is in its place before the text below it can be read */
+}
 /* ---------- reading needs: large text, paper, forced colours, more contrast. Keep this block last ---------- */
 /* the soft dark behind the list may be wider than the window when the text is large: it never makes the page slide sideways */
 html:not(.paged),html:not(.paged) body{overflow-x:clip}

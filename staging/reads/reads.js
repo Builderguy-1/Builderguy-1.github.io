@@ -87,13 +87,23 @@
     fill.remove(); body.style.height = body.style.columnCount = ''; pager.hidden = true;
     root.classList.add('paged'); root.classList.remove('one', 'short'); stage.scrollLeft = 0;
     var W = window.innerWidth, H = stage.clientHeight, low = window.innerHeight <= 520;
-    if (H < 150) { root.classList.remove('paged'); pages = 1; at = 0; return done(); }
+    root.style.removeProperty('--fit'); root.style.removeProperty('--air'); root.classList.remove('split');
+    if (H < 150) { root.classList.remove('paged', 'last'); pages = 1; at = 0; root.style.setProperty('--p', .5); return done(); }
     var most = W >= 1000 || (low && W >= 700) ? (low ? 2 : +read.getAttribute('data-cols')) : 1;
-        var fit = function (c) { cols = c; body.style.columnCount = c; return Math.ceil(used(H) / c); };
+    var fit = function (c) { cols = c; body.style.columnCount = c; return Math.ceil(used(H) / c); };
+    var wide = W >= 700 && !low, parts = body.classList.contains('parts'), sizes = !wide ? [] : parts ? [1.3125, 1.25, 1.1875, 1.125] : W >= 1000 ? [1.4375, 1.375, 1.3125, 1.25, 1.1875] : [1.4375, 1.375, 1.3125, 1.25];
+    if (wide) root.style.setProperty('--fit', sizes[sizes.length - 1] + 'rem');
     if (most > 1 && !low) { root.classList.add('one'); H = stage.clientHeight; }          // a short note keeps one column and more of the picture
     pages = fit(1);
     if (pages > 1 || low) { root.classList.remove('one'); H = stage.clientHeight; pages = fit(most); if (pages > 1) { pager.hidden = false; H = stage.clientHeight; pages = fit(most); } }
-    var hi = H, lo = body.classList.contains('parts') ? H : 40, target = pages * cols;          // a build page fills its first screen: what is hard and who it needs belong together
+    // on a wide screen the text then grows, and after it the space between the lines of thought, as far as the same number of pages allows
+    var holds = function (name, list) {
+      for (var i = 0; i < list.length; i++) { root.style.setProperty(name, list[i]); if (Math.ceil(used(H) / cols) <= pages && fits(H)) return; }
+    };
+    if (wide) holds('--fit', sizes.map(function (x) { return x + 'rem'; }));
+    if (!low) holds('--air', ['1.3em', '1.15em', '1em', '.85em', '.7em']);
+    if (parts && pages === 2) { root.classList.add('split'); if (used(H) > 2) root.classList.remove('split'); }          // what is hard and who it needs on the first page, the facts on the second
+    var hi = H, lo = parts ? H : 40, target = pages * cols;
     while (hi - lo > 3) { var mid = (lo + hi) >> 1; if (used(mid) <= target && fits(mid)) hi = mid; else lo = mid; }
     var n = used(hi);
     if (n < target && pages > 1) body.appendChild(fill);          // the last page keeps its empty column, so it lines up
@@ -103,7 +113,7 @@
     done();
   }
   function fits(h) { for (var i = 0; i < body.children.length; i++) if (body.children[i].offsetHeight > h) return false; return true; }
-  function done() { root.classList.add('ready'); }
+  function done() { root.classList.add('ready'); if (pages < 2 && root.classList.contains('paged')) light(); }
   function pageOf(el) { var r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(); return stride ? Math.floor((r.left - s.left + stage.scrollLeft + 2) / stride) : 0; }
   function firstOnPage() { if (!at) return null; for (var i = 0; i < body.children.length; i++) if (pageOf(body.children[i]) === at) return body.children[i]; return null; }
   function go(i, quiet) {
@@ -111,7 +121,18 @@
     var moved = i !== at; at = i; stage.scrollLeft = i * stride;
     count.textContent = pages > 1 ? (i + 1) + ' of ' + pages : '';
     prev.setAttribute('aria-disabled', i === 0); next.setAttribute('aria-disabled', i === pages - 1);
-    if (moved && !quiet) { root.classList.remove('turned'); void body.offsetWidth; root.classList.add('turned'); }
+    if (moved && !quiet) { root.classList.remove('turned'); void body.offsetWidth; root.classList.add('turned', 'lights'); }
+    light();
+  }
+  // the light goes with the reading: --p runs from 0 on the first page to 1 on the last (reads.css moves the picture with it).
+  // a text of one page has no turn to carry it, so there the light comes up once, when the text is there
+  var risen = false;
+  function light() {
+    if (pages < 2 && !risen) {
+      root.style.setProperty('--p', 0); if (!root.classList.contains('ready')) return;
+      void root.offsetWidth; root.classList.add('lights', 'rise'); risen = true;
+    }
+    root.style.setProperty('--p', pages > 1 ? at / (pages - 1) : 1); root.classList.toggle('last', at === pages - 1);
   }
   prev.addEventListener('click', function () { go(at - 1); });
   next.addEventListener('click', function () { go(at + 1); });

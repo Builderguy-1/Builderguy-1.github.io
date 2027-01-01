@@ -647,6 +647,72 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
 /* phones: the room's own black under the words is 0,0,0; a shade of any other black ends in a line */
 @media (max-width:43.74em){:root{--shade:0,0,0}}
 
+/* ---------- MAKE IT FAIR (src/play): the ring lies down and is a track; the words keep their place while the section passes ---------- */
+.scene--fair{min-height:175svh;display:block;padding-top:0;padding-bottom:0}
+.fair{position:sticky;top:0;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--bar) + var(--s3)) 0 var(--s3)}
+.fair__col{margin-left:auto}
+.fair .lead{margin-top:var(--s3);font-weight:500;max-width:24ch}
+.fair__ui{margin-top:var(--s4)}
+html:not(.js) .fair__ui,.no-play .fair__ui{display:none}
+/* a hundred races as a hundred marks in two heaps. One machine's are full, the other's are rings: told apart without colour */
+.fair__heaps{display:grid;grid-template-columns:1fr 1fr;row-gap:var(--s1)}
+.fair__marks{grid-column:1 / -1;position:relative;height:47px}
+.fair__marks i{position:absolute;left:0;top:0;box-sizing:border-box;width:7px;height:7px;border-radius:50%;background:var(--hot);border:1.5px solid var(--hot);
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),background-color .3s linear,border-color .3s linear;will-change:transform}
+.fair__marks i.b{background:transparent;border-color:var(--cold)}
+.fair__side{margin:0;display:flex;flex-direction:column;font-size:var(--t-small);line-height:1.4;color:var(--soft);letter-spacing:var(--ls-small)}
+.fair__side span{display:inline-flex;align-items:baseline;gap:var(--s1)}
+.fair__side i{font-style:normal;color:var(--ink);min-height:1.4em}
+.fair__side--b{text-align:right;align-items:flex-end}
+.fair__side .count{font-size:var(--t-lead);line-height:1.1;color:var(--ink)}
+.fair__label{display:block;margin-top:var(--s3);font-size:var(--t-label);font-weight:var(--w-ui);letter-spacing:var(--ls-label)}
+/* the one control: a native slider, 44px high, a line and a ring. Up and down on it is still the page's */
+.fair__range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;padding:0;background:none;cursor:ew-resize;touch-action:pan-y;color:var(--ink);font-size:16px}
+.fair__range::-webkit-slider-runnable-track{height:2px;background:var(--rule)}
+.fair__range::-moz-range-track{height:2px;background:var(--rule)}
+.fair__range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-11px;border-radius:50%;background:rgb(var(--shade));border:2px solid var(--ink);box-shadow:0 0 0 10px transparent;transition:border-color .15s linear,transform .15s ease}
+.fair__range::-moz-range-thumb{box-sizing:border-box;width:24px;height:24px;border-radius:50%;background:rgb(var(--shade));border:2px solid var(--ink)}
+.fair__range:hover::-webkit-slider-thumb,.fair__range:active::-webkit-slider-thumb{border-color:var(--hot);transform:scale(1.12)}
+.fair__range:focus-visible{outline:none;box-shadow:none}
+.fair__range:focus-visible::-webkit-slider-thumb{outline:3px solid var(--ink);outline-offset:3px}
+.fair__range:focus-visible::-moz-range-thumb{outline:3px solid var(--ink);outline-offset:3px}
+.fair__say{margin:var(--s1) 0 0;min-height:3.1em;font-size:var(--t-part);line-height:1.45;text-wrap:pretty}
+.fair__swap{appearance:none;margin:var(--s2) 0 0;padding:0 var(--s3);min-height:48px;display:inline-flex;align-items:center;cursor:pointer;background:rgba(var(--shade),.5);color:var(--ink);
+  border:1px solid rgba(243,241,238,.55);border-radius:2px;font:var(--w-ui) var(--t-body)/1.3 var(--sans);letter-spacing:var(--ls-label);transition:border-color .15s linear,background-color .15s linear}
+.fair__swap:hover{border-color:var(--hot)}
+.fair__swap[aria-pressed=true]{background:rgba(243,241,238,.12);border-color:var(--ink)}
+.fair__done{margin-top:var(--s3);padding-top:var(--s2);border-top:1px solid var(--rule)}
+.fair__done p{margin:0;font-size:var(--t-part);line-height:1.45;text-wrap:pretty}
+.fair__done .fair__won{font-weight:var(--w-strong)}
+.fair__done .fair__won.is-undone{text-decoration:line-through;text-decoration-thickness:1px;color:var(--soft)}
+.fair__done .fair__won + p{margin-top:var(--s1);color:var(--soft)}
+.fair__done .go{margin-top:var(--s1)}
+.fair__done a::after{content:"\2192";content:"\2192" / "";margin-left:var(--s2);color:var(--soft)}
+.fair__toy{margin:var(--s3) 0 0;font-size:var(--t-small);line-height:1.4;color:var(--soft);letter-spacing:var(--ls-small)}
+@media (prefers-reduced-motion:reduce){.fair__marks i{transition:none}}
+@media (max-width:43.74em){
+  /* the track keeps the top third; the words and the control stand under it on their own ground */
+  .scene--fair{min-height:165svh;padding-top:0}
+  .fair{justify-content:flex-end;padding:33svh 0 var(--s2)}
+  .fair__col{margin:0 calc(60px - var(--edge)) 0 0}
+  .fair__col::before{content:"";inset:-48px -100vw -40px;background:rgba(var(--shade),.86);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 48px);mask-image:linear-gradient(to bottom,transparent,#000 48px);-webkit-mask-composite:source-over;mask-composite:add}
+  .fair .lead{margin-top:var(--s1)}
+  .fair__ui{margin-top:var(--s2)}
+  .fair__label{margin-top:var(--s2)}
+  .fair__say{min-height:2.9em}
+  .fair__swap{margin-top:var(--s1)}
+  .fair__done{margin-top:var(--s1);padding-top:var(--s1)}
+  .fair__toy{margin-top:var(--s1)}
+  .fair__done p{font-size:var(--t-body)}
+  .has-end .fair__say{min-height:0}
+  .has-end .lead,.has-end .fair__label{display:none}      /* solved: the ending needs the room */
+  .fair__done .go a{min-height:44px}
+}
+/* a window too low to hold it all: the words scroll like any others */
+@media (max-height:40em){.scene--fair{min-height:0}.fair{position:static;min-height:0}}
+@media (forced-colors:active){.fair__marks i{background:CanvasText;border-color:CanvasText}.fair__marks i.b{background:Canvas}}
+@media print{.fair__ui,.fair__toy{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -713,7 +779,36 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
       </div>
     </section>
 
-    <!-- 3 TURN -->
+    <!-- 3 FAIR. The problem, small enough to hold: the ring lies down and is the track, two machines of light race on it (src/play).
+         The section is tall and its words stay in place while it passes, so the track has time; nothing here takes the scroll -->
+    <section class="scene scene--fair" id="fair" data-scene="play" data-side="build" data-seam="0.1" data-fx="0.3" data-fy="0.5" data-zoom="1.5" data-light="forge" aria-labelledby="fair-h">
+      <div class="fair">
+        <div class="col fair__col">
+          <h2 class="title-build" id="fair-h" tabindex="-1">Make it fair.</h2>
+          <p class="lead">One of them is faster. The other has the better driver.</p>
+          <div class="fair__ui">
+            <div class="fair__heaps" aria-hidden="true">
+              <div class="fair__marks"></div>
+              <p class="fair__side fair__side--a"><span><b class="count">93</b> Faster machine</span><i></i></p>
+              <p class="fair__side fair__side--b"><span>Other machine <b class="count">7</b></span><i>better driver</i></p>
+            </div>
+            <label class="fair__label" for="fair-w">Weight on the faster one</label>
+            <input class="fair__range" id="fair-w" type="range" min="0" max="100" step="1" value="15">
+            <p class="fair__say">A hundred races. The faster machine won 93.</p>
+            <button class="fair__swap" type="button" aria-pressed="false">Swap the drivers</button>
+          </div>
+          <div class="fair__done" hidden>
+            <p class="fair__won">The driver decides now.</p>
+            <p>On 27 September we set every car to half speed. Some people turned theirs back up.</p>
+            <p class="go"><a href="mailto:ck@torqwars.com?subject=The%20dial" data-contact="fair">Who should hold the dial?</a></p>
+          </div>
+          <p class="fair__toy">A toy. The numbers are made up. The problem is not.</p>
+          <p class="sr" id="fair-live" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 TURN -->
     <section class="scene scene--both scene--turn" id="turn" data-scene="turn" data-side="both" data-seam="0.1" data-seam-to="0.9" data-fx="0.5" data-zoom="1.12" data-light="turn" aria-label="From building to writing">
       <div class="hold">
         <div class="split">
@@ -815,6 +910,9 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
     if(window.ResizeObserver)new ResizeObserver(again).observe(document.getElementById('main'));
     measure();
   })();</script>
+  <!-- the game is fetched after the first picture, or at once when the page arrives at it -->
+  <script>(function(){var el=document.getElementById('fair'),got=0;if(!el)return;function get(){if(got)return;got=1;import('./play.js').catch(function(){document.documentElement.classList.add('no-play')})}
+    addEventListener('load',function(){setTimeout(get,1800)});if(window.IntersectionObserver)new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting})){o.disconnect();get()}},{rootMargin:'60% 0px'}).observe(el)})();</script>
   <script src="flow.js"></script>
   <script type="module" src="hero.js" onerror="document.documentElement.dataset.lit='1'"></script>
 </body>
