@@ -166,28 +166,28 @@
    "halfBytes": 34806
   },
   "mirror_light1": {
-   "file": "mirror_light1_half.webp",
-   "bytes": 0,
+   "file": "mirror_light1.webp",
+   "bytes": 40032,
    "half": "mirror_light1_half.webp",
-   "halfBytes": 40032
+   "halfBytes": 14072
   },
   "mirror_light2": {
-   "file": "mirror_light2_half.webp",
-   "bytes": 0,
+   "file": "mirror_light2.webp",
+   "bytes": 20134,
    "half": "mirror_light2_half.webp",
-   "halfBytes": 20134
+   "halfBytes": 6848
   },
   "mirror_light3": {
-   "file": "mirror_light3_half.webp",
-   "bytes": 0,
+   "file": "mirror_light3.webp",
+   "bytes": 31738,
    "half": "mirror_light3_half.webp",
-   "halfBytes": 31738
+   "halfBytes": 10806
   },
   "mirror_light4": {
-   "file": "mirror_light4_half.webp",
-   "bytes": 0,
+   "file": "mirror_light4.webp",
+   "bytes": 23116,
    "half": "mirror_light4_half.webp",
-   "halfBytes": 23116
+   "halfBytes": 7884
   },
   "blade0_light1": {
    "file": "blade0_light1.webp",
@@ -359,8 +359,8 @@
   }
  },
  "packed": {
-  "firstBytes": 386292,
-  "fullBytes": 1394716
+  "firstBytes": 310882,
+  "fullBytes": 1509736
  },
  "mixes": {
   "still": {

@@ -126,6 +126,8 @@ h1,h2,h3{font-weight:inherit;font-size:inherit}
 .bar .name{font-weight:500}
 .nav{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:0 var(--s1)}
 .nav a{justify-content:center;color:var(--soft)}
+.bar a:focus-visible{outline-offset:-3px;box-shadow:none}      /* the ring stays inside the bar: nothing of it is cut at the top */
+.bar #bg-sound{pointer-events:auto}
 .bar a:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}
 /* the sound: one small sign, alone in the bottom right corner, on a small dark disc */
 #music-slot{position:fixed;z-index:5;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));pointer-events:auto;
@@ -208,17 +210,21 @@ main{position:relative;z-index:1;overflow-x:clip}
 .acts{margin-top:var(--s4)}
 .acts li{border-top:1px solid var(--rule);transition:border-color .15s linear}
 .acts a{width:100%;min-height:56px;text-decoration:none;justify-content:space-between;gap:var(--s2)}
-.acts a::after{content:"\2192";font-weight:400;color:var(--soft);transition:transform .15s ease,color .15s linear}
+.acts a::after{content:"\2192";content:"\2192" / "";font-weight:400;color:var(--soft);transition:transform .15s ease,color .15s linear}
 .acts li:hover,.acts li:focus-within{border-top-color:var(--hot)}
 .acts a:hover::after,.acts a:focus-visible::after{color:var(--hot);transform:translateX(4px)}
 /* the problem, in four parts: a ruled sheet, the name of the part and what it has to do. Nothing to click: they are there to be thought about */
 .parts{margin-top:var(--s4)}
-.part{display:grid;grid-template-columns:9.5rem minmax(0,1fr);column-gap:var(--s3);align-items:baseline;padding:14px 0;border-top:1px solid var(--rule);transition:border-color .2s linear}
+.part{display:grid;grid-template-columns:9.5rem minmax(0,1fr);column-gap:var(--s3);align-items:baseline;padding:7px 0;border-top:1px solid var(--rule);transition:border-color .2s linear}
 .part{font-size:var(--t-part)}
 .part__n{font:600 var(--t-part)/1.35 var(--sans);letter-spacing:-.01em}
 .part__l{color:var(--soft);text-wrap:pretty;transition:color .2s linear}
 @media (hover:hover){.part:hover{border-top-color:var(--hot)}.part:hover .part__l{color:var(--ink)}}
-.parts + .acts{margin-top:0}
+.needs + .acts{margin-top:12px}
+.open-q{margin-top:var(--s2);font:600 var(--t-part)/1.35 var(--sans);color:var(--hot)}
+.open-q + .parts{margin-top:8px}
+@media (min-width:43.75em){#torqwars{padding-top:calc(var(--bar) + 24px);padding-bottom:24px}#torqwars .acts a{min-height:48px}}
+.needs{margin-top:0;padding-top:10px;border-top:1px solid var(--rule);font-size:var(--t-part);line-height:1.5;color:var(--ink);max-width:none}
 
 /* ---------- the glimpses: each picture is light added to the room (screen), never a framed image. One layer per picture, inside the fixed picture.
    A line names its picture with data-place; pointing at it, focusing it, or (small windows) carrying it past the middle (.mid) lights the layer.
@@ -298,8 +304,8 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
 .scene--skills{justify-content:flex-end;padding-top:calc(var(--bar) + var(--s4));padding-bottom:clamp(36px,6svh,72px)}
 .bring{position:relative;width:100%;max-width:92rem;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3.4vw,64px)}
 /* its ground: dark from the first row to the foot of the screen, so no line ever stands on the lit water */
-.bring::before{content:"";position:absolute;z-index:-1;inset:-64px calc(var(--edge)*-1) -120px;pointer-events:none;background:rgba(var(--shade),.86);
-  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 110px),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 110px),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
+.bring::before{content:"";position:absolute;z-index:-1;inset:-64px calc(var(--edge)*-1) -220px;pointer-events:none;background:rgba(var(--shade),.86);
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 110px,#000 calc(100% - 220px),transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 110px,#000 calc(100% - 220px),transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
   -webkit-mask-composite:source-in;mask-composite:intersect}
 .bring__h{grid-column:1;grid-row:1;justify-self:start;align-self:start;font-size:min(var(--t-title),4.4vw)}
 .skills{display:contents}
@@ -308,18 +314,18 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
 .skill__n{grid-column:1;justify-self:end;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 100% 100% / 0 1px no-repeat;transition:background-size .35s ease,color .3s ease}
 .skill--cold .skill__n{font:400 clamp(2.75rem,1.5rem + 2.9vw,4.75rem)/1.05 var(--serif);letter-spacing:-.01em}
 .skill--hot .skill__n{font:600 clamp(2rem,1rem + 2.1vw,3.5rem)/1.1 var(--sans);letter-spacing:-.025em}
-.skill__l{grid-column:2;color:var(--soft);text-wrap:balance;transition:color .3s ease}
+.skill__l{grid-column:2;color:#e4e2e6;text-wrap:balance;transition:color .3s ease}
 .skill--cold .skill__l{font:400 clamp(1.5rem,1rem + 1.1vw,2.25rem)/1.2 var(--serif)}
 .skill--hot .skill__l{font:400 clamp(1.125rem,.8rem + .75vw,1.625rem)/1.35 var(--sans)}
 .skill:focus-visible .skill__n,.skill.mid .skill__n{background-size:100% 1px}
 .skill:focus-visible .skill__l,.skill.mid .skill__l{color:var(--ink)}
 .skill--cold:is(:focus-visible,.mid) .skill__n{color:var(--cold)}.skill--hot:is(:focus-visible,.mid) .skill__n{color:var(--hot)}
-.skills:has(.skill:focus-visible) .skill:not(:focus-visible){opacity:.5}
+.skills:has(.skill:focus-visible) .skill:not(:focus-visible){opacity:.78}      /* they step back, and stay readable (4.5:1 and more) */
 .skill:focus-visible{outline-offset:2px}
 @media (hover:hover){
   .skill:hover .skill__n{background-size:100% 1px}.skill:hover .skill__l{color:var(--ink)}
   .skill--cold:hover .skill__n{color:var(--cold)}.skill--hot:hover .skill__n{color:var(--hot)}
-  .skills:has(.skill:hover) .skill:not(:hover){opacity:.5}
+  .skills:has(.skill:hover) .skill:not(:hover){opacity:.78}
 }
 .bring .next{grid-column:2;margin-top:var(--s1)}
 
@@ -334,7 +340,7 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
 .ask{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:52px;min-width:min(20rem,100%);
   font:600 var(--t-row)/1.25 var(--sans);letter-spacing:-.015em;text-decoration:none}
 .ask--lead{min-height:64px;font-size:clamp(1.75rem,1.4rem + 1vw,2.25rem);letter-spacing:-.02em;line-height:1.1}
-.ask::after{content:"\2192";font-weight:400;color:var(--soft);transition:transform .15s ease,color .15s linear}
+.ask::after{content:"\2192";content:"\2192" / "";font-weight:400;color:var(--soft);transition:transform .15s ease,color .15s linear}
 .asks li:hover,.asks li:focus-within{border-top-color:var(--hot)}
 .ask:hover::after,.ask:focus-visible::after{color:var(--hot);transform:translateX(4px)}
 .social{display:flex;flex-wrap:wrap;gap:0 var(--s3);margin-top:var(--s1)}
@@ -374,7 +380,8 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
   html:has([data-place="work"]) .g-work{opacity:0}
   .scene--both,.hold{justify-content:flex-end;padding-bottom:calc(var(--s5) + var(--s2))}
   .scene--turn{padding-top:0;min-height:0}
-  .hold{position:static;min-height:0;padding-top:38svh}
+  .hold{position:static;min-height:0;padding-top:20svh}
+  .scene--think{padding-bottom:0}
   .split,.split__line{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s3)}
   .split__r,.under .go{grid-column:2}
   .who{grid-column:1 / -1;justify-self:start}
@@ -443,9 +450,19 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
 /* ...and the invitation stays inside the first screen */
 @media (max-height:32.5em) and (min-width:43.75em){.light{bottom:auto;top:calc(100svh - 60px)}.cue{display:none}}
 @media (forced-colors:active){
-  .hero,.shade,.col::before,.line::after,.glimpse{display:none}
+  .hero,.shade,.col::before,.line::after,.glimpse,.bring::before,.cue{display:none}
+  .bar,.bar::before{background:Canvas}
+  .light{border:1px solid ButtonText;background:ButtonFace;color:ButtonText}
+  .light i{forced-color-adjust:none}
 }
-@media print{.hero,#music-slot,.still-btn,.glimpse,.light,.cue,.shade,.col::before,.bring::before{display:none}.scene{min-height:0}.bar{position:static}}
+@media print{
+  .hero,#music-slot,#bg-sound,.still-btn,.skip,.glimpse,.light,.cue,.shade,.col::before,.bring::before,.line::after,.bar::before{display:none!important}
+  html,body{background:#fff!important}
+  *{color:#000!important;text-shadow:none!important;opacity:1!important;text-decoration-color:#000!important}
+  .scene,.hold{min-height:0!important;padding-top:var(--s3)!important;padding-bottom:var(--s3)!important;position:static}
+  .bar{position:static}
+  .nav{display:none}
+}
 
 </style>
 </head>
@@ -499,16 +516,17 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
         <h2 class="title-build" id="torqwars-h" tabindex="-1">TorqWars</h2>
         <p class="lead">To make battling with machines a real sport.</p>
         <p class="text">The first Game Day was 17 October 2026, in Bandra.</p>
+        <p class="open-q">Not solved yet.</p>
         <ol class="parts" aria-label="The problem, in four parts">
           <li class="part"><h3 class="part__n">The rules</h3><p class="part__l">They have to feel fair to the person who just lost.</p></li>
           <li class="part"><h3 class="part__n">The machines</h3><p class="part__l">Close enough that the driver decides the race.</p></li>
           <li class="part"><h3 class="part__n">The room</h3><p class="part__l">Worth standing in, even when you are not racing.</p></li>
           <li class="part"><h3 class="part__n">The return</h3><p class="part__l">People have to come back without being asked.</p></li>
         </ol>
+        <p class="text needs">It needs people who can make two machines fair to each other, write a rule that holds, run a room on race day, or film something small and fast.</p>
         <ul class="acts">
           <li><a href="reads/work-torqwars.html">Open TorqWars</a></li>
         </ul>
-        <p class="pair pair--note"><span class="pair__k">The note behind it:</span> <a class="pair__v" href="#note-growth">Growth is a design choice</a></p>
       </div>
     </section>
 
@@ -530,8 +548,7 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
           <li class="note" id="note-self-made"><a class="note__t" href="reads/self-made.html">The myth of the <span class="nb">self-made</span></a>
             <p class="note__l">You owe your start. You answer for the rest.</p></li>
           <li class="note" id="note-growth"><a class="note__t" href="reads/growth.html">Growth is a design choice</a>
-            <p class="note__l">Most founders chase it. It can be built in.</p>
-            <p class="pair pair--build"><span class="pair__k">Used in:</span> <a class="pair__v" href="#torqwars">TorqWars</a></p></li>
+            <p class="note__l">Most founders chase it. It can be built in.</p></li>
           <li class="note" id="note-on-fear"><a class="note__t" href="reads/on-fear.html">On fear</a>
             <p class="note__l">Ask what is worth being afraid of.</p></li>
           <li class="note" id="note-on-love"><a class="note__t" href="reads/on-love.html">On love</a>
@@ -597,6 +614,8 @@ html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;tra
     addEventListener('scrollend',landed);
     function tell(e){var a=e.target.closest&&e.target.closest('.pair__v');if(!a||!window.room||typeof window.room.link!=='function')return;var r=a.getBoundingClientRect(),s=a.closest('.scene');try{window.room.link(s?s.dataset.side:'both',(r.left+r.width/2)/innerWidth,(r.top+r.height/2)/innerHeight)}catch(err){}}
     document.addEventListener('pointerover',tell);document.addEventListener('focusin',tell);document.addEventListener('click',tell);
+    /* the sound control is made at the end of the page (music-mount.js): it goes right after the menu in the order of the keyboard, and stays where it is on screen */
+    if(window.MutationObserver){var mo=new MutationObserver(function(){var b=document.getElementById('bg-sound'),n=document.querySelector('.bar .nav');if(b&&n){if(b.previousElementSibling!==n)n.after(b);mo.disconnect()}});mo.observe(document.body,{childList:true})}
     /* the glimpses are fetched after the room is up (html.warm), or at once by the line that is pointed at */
     addEventListener('load',function(){setTimeout(function(){root.classList.add('warm')},2500)});
     /* small windows: the top third belongs to the ring. Lines that rise into it step back; the line with a picture that passes the middle lights it (.mid).

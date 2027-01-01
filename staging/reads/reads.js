@@ -58,7 +58,7 @@
     if (most > 1 && !low) { root.classList.add('one'); H = stage.clientHeight; }          // a short note keeps one column and more of the picture
     pages = fit(1);
     if (pages > 1 || low) { root.classList.remove('one'); H = stage.clientHeight; pages = fit(most); if (pages > 1) { pager.hidden = false; H = stage.clientHeight; pages = fit(most); } }
-    var lo = 40, hi = H, target = pages * cols;
+    var hi = H, lo = body.classList.contains('parts') ? H : 40, target = pages * cols;          // a build page fills its first screen: what is hard and who it needs belong together
     while (hi - lo > 3) { var mid = (lo + hi) >> 1; if (used(mid) <= target && fits(mid)) hi = mid; else lo = mid; }
     var n = used(hi);
     if (n < target && pages > 1) body.appendChild(fill);          // the last page keeps its empty column, so it lines up
