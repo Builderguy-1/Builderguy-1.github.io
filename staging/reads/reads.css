@@ -74,7 +74,7 @@ article{max-width:var(--wide);display:flex;flex-direction:column}
 .credit{font-size:var(--t-small);line-height:1.5;color:var(--soft);padding-top:var(--s1)}
 .credit .nb{white-space:normal}
 .parts section{display:grid;grid-template-columns:8.5rem 1fr;column-gap:var(--s3);margin-bottom:max(var(--s3),var(--air,0em))}
-.split .parts section:nth-child(3){break-before:column}
+.split .parts .needs{break-before:column}
 .parts h2{padding:0;margin:0}
 
 /* the end of every page */
@@ -260,6 +260,39 @@ html[data-side].last .sliver,html[data-side].last a.sliver:hover{transform:none}
 /* wide screens: reads.js picks the size that fills the page */
 @media screen and (min-width:700px) and (min-height:521px){html[data-side].paged .body{font-size:var(--fit,1.25rem)}[data-side=hot]{--wide:43rem}}
 @media (min-width:1000px) and (min-height:840px){[data-side=hot] .top{padding-top:7vh}}
+/* ---------- THE LOG (TorqWars): one ruled row an entry. What happened stands hot on the left, the question it leaves cold on the right ---------- */
+.body .wrote{display:grid;grid-template-columns:1fr auto;align-items:baseline;margin-bottom:calc(var(--air,.7em)*.7)}
+.wrote .intro{grid-column:1/-1;margin-top:.3em}
+.body .log{list-style:none;padding:0;margin:0 0 var(--s3);break-inside:auto}
+.body .log li{--on:0;position:relative;break-inside:avoid;margin:0;padding:calc(var(--air,.7em)*.62) 0;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s4);align-items:center}
+/* the rule runs from heat to cold; the whole of it lights with the question */
+.log li::before,.log li::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(to right,var(--amber),#8a5a3c 42%,#5d7299 58%,var(--ice));opacity:.5}
+.log li::after{height:2px;opacity:0;transition:opacity .3s}
+.log strong{font-weight:600;line-height:1.35;color:#ffd9b8;text-wrap:pretty}
+.log a{display:flex;align-items:center;min-height:44px;font:400 1.26em/1.16 var(--serif);letter-spacing:var(--ls-note);color:#a9bcdf;text-decoration:underline;text-decoration-color:rgba(188,209,245,.35);transition:color .3s,text-shadow .3s;text-wrap:balance}
+.log a:hover,.log a:focus-visible,.log .lit a{color:#e4eeff;text-decoration-color:var(--ice);text-shadow:0 0 28px rgba(143,180,255,.55),0 0 10px rgba(5,5,8,.7)}
+.log li:hover::after,.log li:focus-within::after,.log .lit::after{opacity:1}
+.stage .log a:focus-visible{outline-offset:-2px}
+@media (min-width:1000px) and (min-height:521px){
+  html[data-page=work-torqwars]{--wide:56rem}
+  html[data-page=work-torqwars] .partner{flex:0 1 auto}
+  .split .needs{margin-top:var(--s2)}
+  .split .needs p{font-size:1.5em;line-height:1.3;font-weight:500;letter-spacing:-.018em}
+  .split .body section+section{margin-bottom:var(--s4)}
+}
+@media (min-width:1000px) and (min-height:521px) and (max-height:820px){[data-page=work-torqwars] .top{display:flex;align-items:baseline;column-gap:var(--s3)}[data-page=work-torqwars] .lead{margin:0}}
+@media (min-width:700px) and (max-width:999px){html[data-page=work-torqwars]{--dark:.76}}
+/* phones: one entry a page, large */
+@media (max-width:699px){
+  .body .wrote{display:block;margin-bottom:var(--s2)}
+  .body .log li{display:block;padding:var(--s2) 0 var(--s1)}
+  .paged .log li+li,.paged .needs{break-before:column}
+  .log strong{display:block;font-size:1.625rem;line-height:1.25;letter-spacing:-.02em}
+  .log a{font-size:2.25rem;line-height:1.1;padding:var(--s2) 0}
+  html[data-page=work-torqwars]{--dark:.64;--lift:1.7;--veil:.3}
+}
+@media (max-width:699px) and (max-height:740px){.log strong{font-size:1.25rem}.log a{font-size:1.75rem;padding:var(--s1) 0}}
+@media (min-width:700px) and (max-height:520px){.body .log li{display:block}.log strong{display:block}}
 /* phones: the old words are gone before the new ones come */
 @media (max-width:699px) and (prefers-reduced-motion:no-preference){
   ::view-transition-old(root),::view-transition-old(bar),::view-transition-old(piece){animation-duration:.1s}
@@ -300,5 +333,12 @@ html:not(.paged),html:not(.paged) body{overflow-x:clip}
   body{font-size:12pt}
   .body p,.body li{orphans:3;widows:3}
   .body h2{break-after:avoid}
+  .log li{border-top:1px solid #999}.log li::before,.log li::after{display:none}
   .credit a::after{content:" (" attr(href) ")";word-break:break-all}
+}
+/* the log on a phone: one scroll */
+@media (max-width:699px){
+  html:not(.paged) .log{margin-top:var(--s3)}html:not(.paged) .log li{padding:var(--s3) 0 var(--s2)}
+  html:not(.paged) .log strong{font-size:1.25rem}html:not(.paged) .log a{font-size:1.875rem;padding:var(--s1) 0}
+  html:not(.paged) .log a{transition:color .3s,text-shadow .3s}
 }

@@ -76,6 +76,8 @@
   var pager = document.querySelector('.pager'), prev = pager.querySelector('.prev'), next = pager.querySelector('.next'), count = pager.querySelector('.count');
   var fill = document.createElement('i'); fill.className = 'fill'; fill.setAttribute('aria-hidden', 'true');
   var pages = 1, at = 0, stride = 0, cols = 1;
+  var log = [].slice.call(body.querySelectorAll('.log li'));
+  function blocks() { return [].concat.apply([], [].map.call(body.children, function (c) { return c.matches('.log') ? [].slice.call(c.children) : [c]; })); }          // a log flows entry by entry
 
   function used(h) {                                            // columns the text takes at this height
     body.style.height = h + 'px';
@@ -88,21 +90,22 @@
     root.classList.add('paged'); root.classList.remove('one', 'short'); stage.scrollLeft = 0;
     var W = window.innerWidth, H = stage.clientHeight, low = window.innerHeight <= 520;
     root.style.removeProperty('--fit'); root.style.removeProperty('--air'); root.classList.remove('split');
-    if (H < 150) { root.classList.remove('paged', 'last'); pages = 1; at = 0; root.style.setProperty('--p', .5); return done(); }
+    if (H < 150 || (innerWidth < 700 && stage.querySelector('.log'))) {      // the log is one scroll on a phone, never six taps
+       root.classList.remove('paged', 'last'); pages = 1; at = 0; root.style.setProperty('--p', .5); return done(); }
     var most = W >= 1000 || (low && W >= 700) ? (low ? 2 : +read.getAttribute('data-cols')) : 1;
     var fit = function (c) { cols = c; body.style.columnCount = c; return Math.ceil(used(H) / c); };
-    var wide = W >= 700 && !low, parts = body.classList.contains('parts'), sizes = !wide ? [] : parts ? [1.3125, 1.25, 1.1875, 1.125] : W >= 1000 ? [1.4375, 1.375, 1.3125, 1.25, 1.1875] : [1.4375, 1.375, 1.3125, 1.25];
+    var wide = W >= 700 && !low && window.innerHeight > 520, parts = body.classList.contains('parts'), sizes = !wide ? [] : parts ? [1.375, 1.3125, 1.25, 1.1875, 1.125] : W >= 1000 ? [1.4375, 1.375, 1.3125, 1.25, 1.1875] : [1.4375, 1.375, 1.3125, 1.25];
     if (wide) root.style.setProperty('--fit', sizes[sizes.length - 1] + 'rem');
     if (most > 1 && !low) { root.classList.add('one'); H = stage.clientHeight; }          // a short note keeps one column and more of the picture
     pages = fit(1);
     if (pages > 1 || low) { root.classList.remove('one'); H = stage.clientHeight; pages = fit(most); if (pages > 1) { pager.hidden = false; H = stage.clientHeight; pages = fit(most); } }
+    if (wide && parts && pages > 1) { root.classList.add('split'); pages = fit(most); }          // the whole log on the first page, who it needs and the facts on the second
     // on a wide screen the text then grows, and after it the space between the lines of thought, as far as the same number of pages allows
     var holds = function (name, list) {
       for (var i = 0; i < list.length; i++) { root.style.setProperty(name, list[i]); if (Math.ceil(used(H) / cols) <= pages && fits(H)) return; }
     };
     if (wide) holds('--fit', sizes.map(function (x) { return x + 'rem'; }));
     if (!low) holds('--air', ['1.3em', '1.15em', '1em', '.85em', '.7em']);
-    if (parts && pages === 2) { root.classList.add('split'); if (used(H) > 2) root.classList.remove('split'); }          // what is hard and who it needs on the first page, the facts on the second
     var hi = H, lo = parts ? H : 40, target = pages * cols;
     while (hi - lo > 3) { var mid = (lo + hi) >> 1; if (used(mid) <= target && fits(mid)) hi = mid; else lo = mid; }
     var n = used(hi);
@@ -112,10 +115,10 @@
     at = 0; go(first ? pageOf(first) : 0, true);
     done();
   }
-  function fits(h) { for (var i = 0; i < body.children.length; i++) if (body.children[i].offsetHeight > h) return false; return true; }
+  function fits(h) { return blocks().every(function (b) { return b.offsetHeight <= h; }); }
   function done() { root.classList.add('ready'); if (pages < 2 && root.classList.contains('paged')) light(); }
   function pageOf(el) { var r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(); return stride ? Math.floor((r.left - s.left + stage.scrollLeft + 2) / stride) : 0; }
-  function firstOnPage() { if (!at) return null; for (var i = 0; i < body.children.length; i++) if (pageOf(body.children[i]) === at) return body.children[i]; return null; }
+  function firstOnPage() { return at ? blocks().filter(function (b) { return pageOf(b) === at; })[0] || null : null; }
   function go(i, quiet) {
     i = Math.max(0, Math.min(pages - 1, i));
     var moved = i !== at; at = i; stage.scrollLeft = i * stride;
@@ -124,6 +127,14 @@
     if (moved && !quiet) { root.classList.remove('turned'); void body.offsetWidth; root.classList.add('turned', 'lights'); }
     light();
   }
+  // on a phone the entry that is being read has its question lit: the one on this page, or the one in the middle of a page that scrolls
+  function lit() {
+    if (!log.length) return; var on = null, small = window.innerWidth < 700, mid = window.innerHeight * .45;
+    if (small && root.classList.contains('paged')) on = log.filter(function (l) { return pageOf(l) === at; })[0];
+    else if (small) log.forEach(function (l) { var r = l.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) on = l; });
+    log.forEach(function (l) { l.classList.toggle('lit', l === on); });
+  }
+  if (log.length) window.addEventListener('scroll', function () { if (!root.classList.contains('paged')) lit(); }, { passive: true });
   // the light goes with the reading: --p runs from 0 on the first page to 1 on the last (reads.css moves the picture with it).
   // a text of one page has no turn to carry it, so there the light comes up once, when the text is there
   var risen = false;
@@ -132,7 +143,7 @@
       root.style.setProperty('--p', 0); if (!root.classList.contains('ready')) return;
       void root.offsetWidth; root.classList.add('lights', 'rise'); risen = true;
     }
-    root.style.setProperty('--p', pages > 1 ? at / (pages - 1) : 1); root.classList.toggle('last', at === pages - 1);
+    root.style.setProperty('--p', pages > 1 ? at / (pages - 1) : 1); root.classList.toggle('last', at === pages - 1); lit();
   }
   prev.addEventListener('click', function () { go(at - 1); });
   next.addEventListener('click', function () { go(at + 1); });
@@ -163,11 +174,11 @@
 
   // again when the window, the fonts or the reader's own text settings change
   var timer = 0, seen = '';
-  function sign() { return [window.innerWidth, window.innerHeight].concat(Array.prototype.map.call(body.children, function (c) { return c.classList.contains('fill') ? '' : c.offsetHeight; })).join(); }
+  function sign() { return [window.innerWidth, window.innerHeight].concat(blocks().map(function (c) { return c.classList.contains('fill') ? '' : c.offsetHeight; })).join(); }
   function again() { clearTimeout(timer); timer = setTimeout(function () { if (sign() === seen) return; layout(); seen = sign(); }, 80); }
   layout(); seen = sign();
   if (document.fonts && document.fonts.status !== 'loaded' && !root.classList.contains('crossed')) root.classList.remove('ready');   // first visit: wait for the letters
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { layout(); seen = sign(); });
   window.addEventListener('resize', again); window.addEventListener('load', again);
-  if (window.ResizeObserver) { var ro = new ResizeObserver(again); Array.prototype.forEach.call(body.children, function (c) { ro.observe(c); }); }
+  if (window.ResizeObserver) { var ro = new ResizeObserver(again); blocks().forEach(function (c) { ro.observe(c); }); }
 })();
