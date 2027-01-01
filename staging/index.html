@@ -111,7 +111,7 @@ h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
 #hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s ease}
 .hero-live #hero-canvas{opacity:1}.hero-still #hero-canvas{display:none}
 .hero__grain{position:absolute;inset:0;pointer-events:none}
-.shot{display:none}
+.stage,.brief{display:none}
 
 /* the top row */
 .bar{position:fixed;z-index:5;inset:0 0 auto 0;min-height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:max(4px,env(safe-area-inset-top)) calc(var(--edge) - 8px) 4px;pointer-events:none}
@@ -156,45 +156,46 @@ main{position:relative;z-index:1}
 .still-btn.skip{color:var(--ink);font-size:var(--t-label);background:var(--ground)}.still-btn.quiet{padding:0;text-decoration:underline;text-underline-offset:.22em}
 .still-btn[hidden],.phone .still-btn,html:not(.js) .still-btn{display:none}
 
-/* PHONE: a picture, then its words. One plain scroll; nothing pinned, faded, drawn or listened to */
+/* PHONE: the room fills the screen and stays, as on a PC. One swipe, one screen: the light and the ring change, a few words stand below the ring */
 @media (max-width:43.74em),(max-height:32.5em){
-  html{scroll-behavior:auto}
-  html,body{background:#000}
-  .hero{display:none}
-  .bar{position:absolute;padding-inline:12px}.bar::before{background:linear-gradient(to bottom,rgba(0,0,0,.7),rgba(0,0,0,0))}
-  .nav .wide{display:none}
-  .scene{display:block;min-height:100svh;padding:0 22px 56px;overflow:clip;background:#000}
-  .scene + .scene{margin-top:0}
-  .scene::before{content:none}
-  .shot{display:block;position:relative;margin:0 -22px;height:min(61svh,146vw);overflow:hidden}
-  .shot img,.shot video{display:block;width:100%;height:112%;object-fit:cover;object-position:50% 20%}
-  .shot video{position:absolute;inset:0 0 auto;opacity:0;transition:opacity .6s linear;pointer-events:none}.shot video.on{opacity:1}
-  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0) 16%,rgba(0,0,0,0) 56%,rgba(0,0,0,.72) 84%,#000)}
-  #top .shot::after{background:linear-gradient(to bottom,rgba(0,0,0,0) 56%,rgba(0,0,0,.72) 84%,#000)}
-  .say,.scene--left .say{position:relative;width:auto;margin:-9svh 0 0}
-  .say h1{font-size:3.6rem}.say h2{font-size:2.875rem}
-  .p{font-size:1.1875rem;margin-top:1rem}
-  .do{margin-top:1.75rem}.btn{min-height:3.6rem;padding:0 1.9rem}
-  .sub{margin-top:1.75rem}.rows li{font-size:1.1875rem}.rows--read a{font-size:1.75rem;min-height:4.1rem}
-  
-  #bg-sound{background:#0c0c11!important;border-radius:50%;box-shadow:0 0 0 1px rgba(243,241,238,.28)}
+  html{scroll-behavior:auto;scroll-snap-type:y mandatory}
+  html,body{background:#050508}
+  .hero,.full{display:none!important}.brief{display:block}
+  .stage{display:block;position:fixed;z-index:0;top:0;left:0;right:0;height:100vh;height:100lvh;overflow:hidden;background:#050508}
+  .film{position:absolute;inset:0;opacity:0;transition:opacity .8s cubic-bezier(.4,0,.3,1)}.film.on{opacity:1}
+  .film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+  .film video{opacity:0;transition:opacity .5s linear}.film video.on{opacity:1}
+  /* the ground under the words belongs to the screen, not to a section: nothing slides, nothing has an edge */
+  .stage::after{content:"";position:absolute;z-index:9999;inset:0;background:linear-gradient(to bottom,rgba(5,5,8,.5),rgba(5,5,8,0) 13%,rgba(5,5,8,0) 30%,rgba(5,5,8,.66) 52%,rgba(5,5,8,.88) 70%,rgba(5,5,8,.94))}
+  /* the room takes a breath of light as it changes */
+  .stage::before{content:"";position:absolute;z-index:9998;inset:0;opacity:0;background:radial-gradient(70% 34% at 50% 28%,rgba(255,226,196,.34),rgba(255,226,196,0))}
+  .stage.turned::before{animation:breath .9s ease-out}
+  @keyframes breath{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
+  .bar{padding-inline:14px}.bar::before{content:none}.nav .wide{display:none}
+  .scene{display:flex;align-items:flex-end;min-height:100vh;min-height:100svh;padding:40svh 24px calc(78px + env(safe-area-inset-bottom));scroll-snap-align:start;scroll-snap-stop:always}
+  .scene + .scene{margin-top:0}.scene::before{content:none}
+  .say,.scene--left .say{width:100%;margin:0}
+  .staged .say{opacity:0;transform:translateY(14px);transition:opacity .22s linear,transform .5s cubic-bezier(.2,.7,.2,1)}
+  .staged .here .say{opacity:1;transform:none;transition:opacity .5s linear .12s,transform .6s cubic-bezier(.2,.7,.2,1) .08s}
+  .staged .here.away .say{opacity:0;transform:none;transition:opacity .2s linear}
+  .say h1{font-size:3.5rem}.say h2{font-size:2.875rem}
+  .p{font-size:1.1875rem;line-height:1.48;margin-top:1rem}
+  .do{margin-top:1.5rem}.btn{min-height:3.5rem;padding:0 1.8rem}
+  .more{margin-top:.75rem}.rows--read{margin-top:.75rem}.rows--read a{font-size:1.6875rem;min-height:3.7rem}
+  .good{margin-top:.5rem}.good > div{padding:.8rem 0}.good dt{font-size:1.4375rem}.good dd{font-size:1.125rem;margin-top:.15rem}
+  .social{margin-top:.6rem}.tail{margin-top:.1rem;padding-right:0}.credit{font-size:max(.8125rem,13px);color:#b9b7bf}
+  #bg-sound{background:rgba(12,12,17,.72)!important;border-radius:50%;box-shadow:0 0 0 1px rgba(243,241,238,.28)}
 }
-/* the picture drifts a little under the words, by the phone's own scrolling, where it knows how: no script */
-@media (max-width:43.74em) and (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.shot img,.shot video{animation:drift linear both;animation-timeline:view();will-change:transform}@keyframes drift{from{transform:translateY(-9%)}to{transform:translateY(0)}}}}
-/* a phone on its side: the picture on the left, the words on the right */
+@media (max-width:43.74em) and (max-height:38em){.scene{padding-top:30svh}.say h1{font-size:3.25rem}.say h2{font-size:2.625rem}}
 @media (max-height:32.5em) and (min-width:30em){
-  .scene{display:grid;grid-template-columns:46% 1fr;gap:28px;padding:0 max(24px,env(safe-area-inset-right)) 0 0;align-items:start}
-  .shot{margin:0;height:100svh;position:sticky;top:0}.shot::after,#top .shot::after{background:linear-gradient(to right,rgba(0,0,0,0) 62%,#000),linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,0) 20%)}
-  .say,.scene--left .say{margin:0;padding:64px 40px 40px 0}.say h1{font-size:3.25rem}.say h2{font-size:2.625rem}
+  .stage{right:44%}.stage::after{background:linear-gradient(to right,rgba(5,5,8,0) 55%,#050508)}.film img,.film video{object-position:50% 26%}
+  .scene{align-items:center;padding:56px 76px 24px 52vw}.say h1{font-size:3rem}.say h2{font-size:2.375rem}
 }
-@media (max-width:22em){.scene{padding-inline:18px}.shot{margin-inline:-18px}.btn{padding:0 24px}}
+@media (max-width:43.74em) and (prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
 /* reading needs */
 @media (prefers-contrast:more){.scene::before{background:rgba(var(--shade),.94)}:root{--soft:#f3f1ee}}
-@media (forced-colors:active){.hero,.shot,.scene::before{display:none}.btn{border:1px solid ButtonText}}
-@media print{@page{margin:18mm}.hero,.shot,.bar .nav,#music-slot,#bg-sound,.still-btn,.skip,.scene::before,.bar::before,.credit{display:none!important}html,body{background:#fff!important}*{color:#000!important}.bar{position:static;padding:0}.scene,.scene + .scene{display:block;min-height:0;margin:0 0 10mm;padding:0;break-inside:avoid}.say,.scene--left .say{width:auto;margin:0}.say h1,.say h2{font-size:28pt}}
-/* short phones: the button belongs to the first screen */
-@media (max-width:43.74em) and (max-height:44em) and (min-height:32.51em){.shot{height:48svh}.say h1{font-size:3.25rem}.p{margin-top:.75rem}.do{margin-top:1.25rem}}
-@media (max-height:32.5em) and (min-width:30em){#contact .shot{height:100svh}}
+@media (forced-colors:active){.hero,.stage,.scene::before{display:none}.btn{border:1px solid ButtonText}}
+@media print{@page{margin:18mm}.hero,.stage,.bar .nav,#music-slot,#bg-sound,.still-btn,.skip,.scene::before,.bar::before,.credit{display:none!important}html,body{background:#fff!important}*{color:#000!important}.bar{position:static;padding:0}.scene,.scene + .scene{display:block;min-height:0;margin:0 0 10mm;padding:0;break-inside:avoid}.say,.scene--left .say{width:auto;margin:0}.say h1,.say h2{font-size:28pt}}
 @media (min-width:43.76em) and (orientation:portrait){.say h1{font-size:4.5rem}.say{width:46vw}}
 
 </style>
@@ -208,6 +209,9 @@ main{position:relative;z-index:1}
     <div class="hero__poster both"></div><div class="hero__poster piano"></div><div class="hero__poster metal"></div>
     <canvas id="hero-canvas"></canvas><div class="hero__grain"></div>
   </div>
+
+  <!-- PHONE: the same room, as five silent films that lie exactly over each other (home.js). Swiping changes the light and the ring, never the place -->
+  <div class="stage" aria-hidden="true"><picture class="film on" data-n="top"><source media="(max-width:43.74em),(max-height:32.5em)" srcset="room/full/top-s.webp 720w, room/full/top.webp 1080w" sizes="100vw"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1080" height="2340" fetchpriority="high" decoding="async"></picture></div>
 
   <header class="bar">
     <a class="name" href="#top">Chander Kant Sharma</a>
@@ -224,7 +228,6 @@ main{position:relative;z-index:1}
   <main id="main">
     <!-- 1 Who is this? -->
     <section class="scene" id="top" data-scene="top" data-seam="0.34" data-fx="0.34" data-zoom="1.3" data-light="open" aria-labelledby="top-h">
-      <picture class="shot" aria-hidden="true"><source media="(max-width:43.74em),(max-height:32.5em)" srcset="room/top-2x.webp 780w, room/top.webp 1170w" sizes="(max-height:32.5em) 50vw, 100vw"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="390" height="570" decoding="async" fetchpriority="high"></picture>
       <div class="say">
         <h1 id="top-h">I’m building a&nbsp;sport.</h1>
         <p class="p">I’m Chander Kant Sharma, co-founder of TorqWars in Mumbai. We are turning RC racing into a sport people can compete in, and come back to.</p>
@@ -234,12 +237,12 @@ main{position:relative;z-index:1}
 
     <!-- 2 What is he building? -->
     <section class="scene" id="torqwars" data-scene="torqwars" data-seam="0.1" data-fx="0.3" data-fy="0.5" data-zoom="1.6" data-light="forge" aria-labelledby="torqwars-h">
-      <picture class="shot" aria-hidden="true"><source media="(max-width:43.74em),(max-height:32.5em)" srcset="room/torqwars-2x.webp 780w, room/torqwars.webp 1170w" sizes="(max-height:32.5em) 50vw, 100vw"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="390" height="570" decoding="async" loading="lazy"></picture>
       <div class="say">
         <h2 id="torqwars-h" tabindex="-1">TorqWars</h2>
-        <p class="p">People already race RC cars in parking lots and cafés. What is missing is everything that makes it a sport. That is what we are building, starting with our first Game Day on 17&nbsp;October&nbsp;2026, in&nbsp;Bandra.</p>
-        <h3 class="sub">What we are working on</h3>
-        <ul role="list" class="rows">
+        <p class="p brief">People already race RC cars in parking lots and cafés. We are building what makes it a sport: fair machines, rules people trust, and a reason to come back.</p>
+        <p class="p full">People already race RC cars in parking lots and cafés. What is missing is everything that makes it a sport. That is what we are building, starting with our first Game Day on 17&nbsp;October&nbsp;2026, in&nbsp;Bandra.</p>
+        <h3 class="sub full">What we are working on</h3>
+        <ul role="list" class="rows full">
           <li>Fair machines, so the driver decides the race</li>
           <li>Rules people trust, even when they lose</li>
           <li>A reason to come back, week after week</li>
@@ -250,10 +253,9 @@ main{position:relative;z-index:1}
 
     <!-- 3 How does he think? -->
     <section class="scene scene--left" id="notes" data-scene="notes" data-seam="0.9" data-fx="0.72" data-zoom="1.32" data-light="night" aria-labelledby="notes-h">
-      <picture class="shot" aria-hidden="true"><source media="(max-width:43.74em),(max-height:32.5em)" srcset="room/notes-2x.webp 780w, room/notes.webp 1170w" sizes="(max-height:32.5em) 50vw, 100vw"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="390" height="570" decoding="async" loading="lazy"></picture>
       <div class="say">
         <h2 id="notes-h" tabindex="-1">How I think</h2>
-        <p class="p">I write to think clearly. Short essays, a few minutes each.</p>
+        <p class="p full">I write to think clearly. Short essays, a few minutes each.</p>
         <ul role="list" class="rows rows--read">
           <li><a href="reads/growth.html">Growth is a design choice</a></li>
           <li><a href="reads/self-made.html">The myth of the self-made</a></li>
@@ -265,10 +267,9 @@ main{position:relative;z-index:1}
 
     <!-- 4 What is he good at? -->
     <section class="scene" id="skills" data-scene="skills" data-seam="0.32" data-fx="0.32" data-fy="0.5" data-zoom="1.35" data-light="open" aria-labelledby="skills-h">
-      <picture class="shot" aria-hidden="true"><source media="(max-width:43.74em),(max-height:32.5em)" srcset="room/skills-2x.webp 780w, room/skills.webp 1170w" sizes="(max-height:32.5em) 50vw, 100vw"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="390" height="570" decoding="async" loading="lazy"></picture>
       <div class="say">
         <h2 id="skills-h" tabindex="-1">What I learned by&nbsp;doing</h2>
-        <p class="p">Three things I did before TorqWars, and lean on now.</p>
+        <p class="p full">Three things I did before TorqWars, and lean on now.</p>
         <dl class="good">
           <div><dt>Play</dt><dd>I turned an activity into a league.</dd></div>
           <div><dt>People</dt><dd>I built communities, and stayed to run them.</dd></div>
@@ -279,11 +280,10 @@ main{position:relative;z-index:1}
 
     <!-- 5 How do I reach him? -->
     <section class="scene" id="contact" data-scene="contact" data-seam="0.32" data-fx="0.32" data-zoom="1.3" data-light="calm" aria-labelledby="contact-h">
-      <picture class="shot" aria-hidden="true"><source media="(max-width:43.74em),(max-height:32.5em)" srcset="room/contact-2x.webp 780w, room/contact.webp 1170w" sizes="(max-height:32.5em) 50vw, 100vw"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="390" height="570" decoding="async" loading="lazy"></picture>
       <div class="say">
         <h2 id="contact-h" tabindex="-1">Let’s talk.</h2>
         <p class="p">If you build things, invest in new ones, or simply love machines, I would be glad to hear from you.</p>
-        <p class="p p--soft">Tell me what you are working on, or ask me anything about TorqWars. A few lines are enough.</p>
+        <p class="p p--soft full">Tell me what you are working on, or ask me anything about TorqWars. A few lines are enough.</p>
         <p class="do"><a class="btn" href="mailto:ck@torqwars.com?subject=Hello" data-contact="mail">Write to me</a></p>
         <ul role="list" class="social" aria-label="Elsewhere">
           <li><a href="https://www.linkedin.com/in/chanderkantsharma/" rel="me noopener">LinkedIn</a></li>
