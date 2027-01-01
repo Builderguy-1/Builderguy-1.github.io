@@ -120,6 +120,12 @@ h1{font-size:clamp(3.2rem,8.4vw,9.5rem)}h2{font-size:clamp(2.6rem,5.6vw,6.2rem);
 .open{display:inline-flex;align-items:center;gap:.8rem;margin-top:1.7rem;min-height:max(2.9rem,44px);padding:0 1.4rem;border:1px solid color-mix(in oklab,var(--tone) 60%,transparent);border-radius:99rem;background:rgba(8,10,16,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:400 .75rem var(--mono);letter-spacing:.16em;font-size:.8125rem;text-transform:uppercase;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s}
 .open::after{content:"\2192";transition:transform .25s}.open:hover{background:var(--ink);color:#050508;border-color:var(--ink)}.open:hover::after{transform:translateX(.3rem)}
 .open--big{min-height:3.4rem;padding:0 1.9rem;background:var(--ink);color:#050508;border-color:var(--ink);font-weight:500}.open--big:hover{background:var(--tone);border-color:var(--tone)}
+/* arrival: the title letter by letter, the rest after it */
+.w{display:inline-block;white-space:nowrap}.ch{display:inline-block}
+.gl .ch{opacity:0;transform:translate3d(0,.42em,0) rotate(4deg);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.gl .here .ch{opacity:1;transform:none;transition-delay:calc(var(--i)*22ms + 60ms)}
+.gl .lab,.gl .p,.gl .open,.gl .col,.gl .who,.gl .social,.gl .credit{opacity:0;transform:translate3d(0,.8rem,0);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.gl .here .lab{opacity:1;transform:none;transition-delay:0s}.gl .here :is(.p,.col,.who){opacity:1;transform:none;transition-delay:.32s}.gl .here :is(.open,.social,.credit){opacity:1;transform:none;transition-delay:.46s}
 .plain{display:block;width:100%;max-width:34rem;height:auto;margin-top:2rem;border-radius:.6rem}.gl .plain{display:none}
 
 .intro{justify-content:center;align-items:stretch;padding:0}.intro .say{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:13svh 0 clamp(1.6rem,5vh,3rem)}
@@ -143,7 +149,7 @@ html:not(.gl) .intro{display:none}
   .end{align-items:center}.pill{min-height:2.75rem;padding:0 1rem;gap:.6rem}.pill i{width:1.4rem}
   html.gl{scroll-snap-type:y proximity}.gl section{scroll-snap-align:start}
 }
-@media (prefers-reduced-motion:reduce){.cue{animation:none}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.cue{animation:none}*{transition:none!important}.gl .ch{opacity:1;transform:none}}
 </style>
 </head>
 <body>
