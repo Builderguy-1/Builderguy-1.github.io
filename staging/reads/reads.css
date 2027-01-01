@@ -81,7 +81,7 @@ article{max-width:var(--wide);display:flex;flex-direction:column}
 .foot{flex:none;box-sizing:border-box;width:100%;max-width:calc(var(--wide) + 2*var(--edge));min-height:var(--foot);padding:var(--s1) var(--edge);display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s3);font-size:var(--t-label);line-height:1.4}
 .ends{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--s4)}
 .ends a{display:inline-flex;align-items:center;min-height:44px}
-/* the partner: a note is named in serif, a build in Inter, each in the other side's colour */
+/* the partner: a note is named in serif, a build in the sans, each in the other side's colour */
 .partner{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px}
 .partner>span{color:var(--soft)}
 .ends .partner a{gap:12px;text-decoration:none;line-height:1.2}
