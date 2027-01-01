@@ -793,6 +793,37 @@ html:not(.js) .fair__ui,.no-play .fair__ui{display:none}
 }
 @keyframes go-out{to{opacity:0}}
 
+/* ---------- PHONE (one owner; overrides what stands above for small windows). The page is the thumb's: nothing is pinned, nothing overlaps,
+   nothing fades or lights while it moves, and no script listens to the scroll. Each screen has one thing: the picture, then the words on a ground
+   of their own. The game is not on a phone (a sideways dial inside an upright scroll needed the page held still); the turn is a short passage ---------- */
+@media (max-width:43.74em){
+  html{scroll-behavior:auto}
+  .glimpse{display:none}
+  .scene--fair{display:none}
+  .line{transition:none}.line::after{content:none}
+  /* picture first: the ring has the top of each scene to itself; then the words, on one ground */
+  .scene--build,.scene--think,.scene--skills,.scene--contact,.scene--turn{min-height:0;display:block;margin-top:0;padding-top:42svh;padding-bottom:0;scroll-margin-top:0}
+  .scene--build .col,.scene--think .col,.bring,.hold{position:relative}
+  /* a ground is a plain gradient, as wide as the window and no wider: a mask would make the phone paint a layer many screens large for every list */
+  .scene--build .col::before,.scene--think .col::before,.bring::before,.hold::before{content:"";display:block;position:absolute;z-index:-1;inset:-96px calc(var(--edge)*-1) -80px;right:-60px;pointer-events:none;
+    -webkit-mask-image:none;mask-image:none;background:linear-gradient(to bottom,rgba(var(--shade),0),rgba(var(--shade),.5) 40px,rgba(var(--shade),.9) 96px,rgba(var(--shade),.9) calc(100% - 80px),rgba(var(--shade),.5) calc(100% - 34px),rgba(var(--shade),0))}
+  .scene--top .shade--l,.scene--contact .shade--l{opacity:1;-webkit-mask-image:none;mask-image:none;background:linear-gradient(to bottom,rgba(var(--shade),0),rgba(var(--shade),.42) calc(var(--f)*.45),rgba(var(--shade),.82) var(--f),rgba(var(--shade),.82))}
+  .scene--build .col,.scene--think .col,.bring{margin-left:0;margin-right:calc(60px - var(--edge))}
+  /* the turn: two lines that pass like any others */
+  .scene--turn{view-timeline:none;pointer-events:auto}
+  .hold{position:relative;top:auto;min-height:0;display:block;padding:0}
+  .scene--turn .shade{display:none}
+  .turn{animation:none!important}
+  .scene--turn .split,.scene--turn .split__line{display:block}
+  /* lists: even air, and every row a full target */
+  .note{padding:var(--s1) 0}
+  .skill{opacity:1!important}
+  .note__l,.part__l,.skill__l,.needs{text-wrap:pretty}
+  /* the next scene is one stroke of the thumb away: the links that jumped to it are not needed here */
+  .scene--think .next,.bring > .next{display:none}
+  .scene--contact{padding-bottom:calc(var(--s5) + var(--s1))}
+}
+
 </style>
 </head>
 <body>
@@ -984,22 +1015,11 @@ html:not(.js) .fair__ui,.no-play .fair__ui{display:none}
     if(window.MutationObserver){var mo=new MutationObserver(function(){var b=document.getElementById('bg-sound'),n=document.querySelector('.bar .nav');if(b&&n){if(b.previousElementSibling!==n)n.after(b);mo.disconnect()}});mo.observe(document.body,{childList:true})}
     /* the glimpses are fetched after the room is up (html.warm), or at once by the line that is pointed at */
     addEventListener('load',function(){setTimeout(function(){root.classList.add('warm')},2500)});
-    /* small windows: the top third belongs to the ring. Lines that rise into it step back; the line with a picture that passes the middle lights it (.mid).
-       Places are measured once (and again when the layout changes), so a scroll reads nothing from the page: it compares numbers */
-    var lines=[].slice.call(document.querySelectorAll('.scene--build .col > *, .part, .scene--think .col > h2, .note, .scene--think .next, .bring > h2, .skill, .bring > .next')),tick=0,box=[],was=[],mid=null,vh=0,on=false;
-    lines.forEach(function(el){el.classList.add('line')});
-    function measure(){on=small.matches;vh=innerHeight;var y=scrollY;box=on?lines.map(function(el){var r=el.getBoundingClientRect();return [r.top+y+r.height/2,el.classList.contains('skill')]}):[];rise()}
-    function rise(){tick=0;var y=scrollY,at=y+vh*.44,m=y+vh*.62,best=null,d=vh*.16,i,c,q,r;
-      for(i=0;i<lines.length;i++){c=on&&box[i]?box[i][0]:0;r=on&&c>y-vh&&c<y+2*vh&&c<at;if(r!==!!was[i]){was[i]=r;lines[i].classList.toggle('risen',r)}if(on&&box[i]&&box[i][1]){q=Math.abs(c-m);if(q<d){d=q;best=lines[i]}}}
-      if(best!==mid){if(mid)mid.classList.remove('mid');if(best){best.classList.add('mid');root.classList.add('warm')}mid=best}}
-    addEventListener('scroll',function(){if(on&&!tick)tick=requestAnimationFrame(rise)},{passive:true});
-    var mt=0;function again(){clearTimeout(mt);mt=setTimeout(measure,120)}
-    addEventListener('resize',again);addEventListener('load',measure);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
-    if(window.ResizeObserver)new ResizeObserver(again).observe(document.getElementById('main'));
-    measure();
+    /* phones: the page is the thumb's. Nothing here listens to the scroll, fades a line or lights a picture while it moves (site.css, PHONE) */
+    [].forEach.call(document.querySelectorAll('.scene--build .col > *, .part, .scene--think .col > h2, .note, .scene--think .next, .bring > h2, .skill, .bring > .next'),function(el){el.classList.add('line')});
   })();</script>
   <!-- the game is fetched after the first picture, or at once when the page arrives at it -->
-  <script>(function(){var el=document.getElementById('fair'),got=0;if(!el)return;function get(){if(got)return;got=1;import('./play.js').catch(function(){document.documentElement.classList.add('no-play')})}
+  <script>(function(){var el=document.getElementById('fair'),got=0;if(!el)return;function get(){if(got||!el.getClientRects().length)return;got=1;import('./play.js').catch(function(){document.documentElement.classList.add('no-play')})}
     addEventListener('load',function(){setTimeout(get,1800)});if(window.IntersectionObserver)new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting})){o.disconnect();get()}},{rootMargin:'60% 0px'}).observe(el)})();</script>
   <script src="flow.js"></script>
   <script type="module" src="hero.js" onerror="document.documentElement.dataset.lit='1'"></script>
