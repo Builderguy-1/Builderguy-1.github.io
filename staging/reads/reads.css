@@ -271,8 +271,8 @@ html[data-side].last .sliver,html[data-side].last a.sliver:hover{transform:none}
 .log li::after{height:2px;opacity:0;transition:opacity .3s}
 .log strong{font-weight:600;line-height:1.35;color:#ffd9b8;text-wrap:pretty}
 .log a{display:flex;align-items:center;min-height:44px;font:400 1.26em/1.16 var(--serif);letter-spacing:var(--ls-note);color:#a9bcdf;text-decoration:underline;text-decoration-color:rgba(188,209,245,.35);transition:color .3s,text-shadow .3s;text-wrap:balance}
-.log a:hover,.log a:focus-visible,.log .lit a{color:#e4eeff;text-decoration-color:var(--ice);text-shadow:0 0 28px rgba(143,180,255,.55),0 0 10px rgba(5,5,8,.7)}
-.log li:hover::after,.log li:focus-within::after,.log .lit::after{opacity:1}
+.log a:hover,.log a:focus-visible{color:#e4eeff;text-decoration-color:var(--ice);text-shadow:0 0 28px rgba(143,180,255,.55),0 0 10px rgba(5,5,8,.7)}
+.log li:hover::after,.log li:focus-within::after{opacity:1}
 .stage .log a:focus-visible{outline-offset:-2px}
 @media (min-width:1000px) and (min-height:521px){
   html[data-page=work-torqwars]{--wide:56rem}
@@ -337,9 +337,63 @@ html:not(.paged),html:not(.paged) body{overflow-x:clip}
   .log li{border-top:1px solid #999}.log li::before,.log li::after{display:none}
   .credit a::after{content:" (" attr(href) ")";word-break:break-all}
 }
-/* the log on a phone: one scroll */
-@media (max-width:699px){
-  html:not(.paged) .log{margin-top:var(--s3)}html:not(.paged) .log li{padding:var(--s3) 0 var(--s2)}
-  html:not(.paged) .log strong{font-size:1.25rem}html:not(.paged) .log a{font-size:1.875rem;padding:var(--s1) 0}
-  html:not(.paged) .log a{transition:color .3s,text-shadow .3s}
+/* ---------- PHONES: ONE ORDINARY SCROLL (.flow, set by reads.js; its switch is PHONE_SCROLL). The picture is the head of the page and leaves with it, the
+   words stand on plain dark, and nothing is fixed, clipped, faded or moved while they are read ---------- */
+@media screen{
+  html.flow{--edge:clamp(20px,6.2vw,28px);--measure:21.5rem;--head:60vh;--start:33vh}
+  @supports (height:1svh){html.flow{--head:60svh;--start:33svh}}      /* svh: the address bar may come and go */
+  html.flow body{min-height:0}
+  html.flow main{flex:none}
+  html.flow .scene{position:absolute;inset:0 0 auto;height:var(--head)}
+  html.flow .scene img{left:0;width:100%;translate:none}
+  html.flow .scene::before{display:none}
+  html.flow .scene::after{background:linear-gradient(to bottom,rgba(5,5,8,.84),rgba(5,5,8,.6) 56px,rgba(5,5,8,.2) 130px,rgba(5,5,8,.28) 36%,rgba(5,5,8,.78) 56%,rgba(5,5,8,.95) 74%,var(--ground) 88%)}
+  html.flow .sliver,html.flow article::before,html.flow .list::before{display:none}
+  html.flow article,html.flow .list,html.flow .foot{text-shadow:none}
+  html.flow .top,html.flow .bar{text-shadow:0 0 14px rgba(5,5,8,.75),0 0 2px rgba(5,5,8,.6)}
+  html.flow article,html.flow .foot{margin:0;max-width:none}
+  html.flow .top{display:block;padding:calc(var(--start) - var(--bar)) 0 var(--s4)}
+  html.flow .title-think+.date,html.flow .lead{margin-top:12px}
+  html.flow[data-side] .body{max-width:var(--measure);font-size:clamp(1.0625rem,.63rem + 2.15vw,1.1875rem);line-height:1.5;text-wrap:pretty}
+  html.flow[data-side] .body>*{margin-bottom:1em}
+  html.flow[data-side] .body h2{margin:1.4em 0 .5em;padding:0}
+  html.flow[data-side] .body blockquote{margin:1.6em 0;font-size:1.5rem;line-height:1.25}
+  html.flow .credit{padding-top:var(--s2)}
+  html.flow.wait article{visibility:hidden}
+  html.flow.js:not(.ready) .foot{visibility:visible}
+  html.late:root{--serif:"B Serif Fallback",Georgia,serif;--sans:"B Sans Fallback",system-ui,Arial,sans-serif;--mono:"B Mono Fallback",ui-monospace,Menlo,monospace;--read-face:"B Read Fallback",Georgia,serif;--hot-face:var(--sans);--lead-face:var(--sans)}
+  /* the end: what to read next, then the ways back */
+  html.flow .foot{display:block;min-height:0;padding:var(--s4) var(--edge) calc(var(--s5) + env(safe-area-inset-bottom,0px))}
+  html.flow .ends{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);white-space:normal}
+  html.flow .partner{display:block;flex:1 1 100%;margin:0 0 var(--s2)}
+  html.flow .partner>span:first-child{position:static;display:block;width:auto;height:auto;clip-path:none;font-size:var(--t-label)}
+  html.flow .ends .partner a{font-size:clamp(1.5rem,7vw,1.875rem);white-space:normal}
+  /* the sound sign stands on the picture, under the top row, and leaves with it: never over a word or a link */
+  html.flow #bg-sound,html.flow .sound{position:absolute;top:calc(var(--bar) + 4px);right:calc(4px + env(safe-area-inset-right,0px));bottom:auto!important}
+  /* the log */
+  html.flow .body .wrote{margin-bottom:var(--s3)}
+  html.flow .body .log{margin:0 0 var(--s4)}
+  html.flow .body .log li{display:block;margin:0;padding:var(--s3) 0 var(--s2)}
+  html.flow .log strong{font-size:1.25rem;line-height:1.35;letter-spacing:-.01em}
+  html.flow .log a{font-size:1.75rem;line-height:1.14;padding:var(--s1) 0;color:#cfdef8;transition:none}
+  html.flow .parts section{display:block}
+  html.flow .parts section h2{margin-top:0}
+  /* the list */
+  html.flow .list{max-width:none;padding:calc(var(--start) - var(--bar)) 0 0;white-space:normal}
+  html.flow .list h1{margin-bottom:var(--s3)}
+  html.flow .list ol{display:block}
+  html.flow .list li{display:block;border-top:1px solid rgba(188,209,245,.2)}
+  html.flow .list li a{display:flex;align-items:center;min-height:60px;padding:8px 0}
+  html.flow .list li a .nb{margin-left:.24em}
+  html.flow .list .date{padding-bottom:14px}
+  html.flow .whole{white-space:nowrap}
+}
+/* a phone on its side: the words keep their measure on the left, the picture stands beside the first of them */
+@media screen and (min-width:700px){
+  html.flow{--measure:21.5rem;--head:100vh;--start:88px}
+  @supports (height:1svh){html.flow{--head:100svh}}
+  html.flow .scene{left:38vw}
+  html.flow .scene::after{background:linear-gradient(to right,var(--ground),rgba(5,5,8,.55) 24%,rgba(5,5,8,0) 55%),linear-gradient(to bottom,rgba(5,5,8,.8),rgba(5,5,8,0) 90px,rgba(5,5,8,0) 60%,var(--ground))}
+  html.flow article,html.flow .list,html.flow .foot{max-width:calc(var(--measure) + 2*var(--edge))}
+  html.flow article,html.flow .list{max-width:var(--measure)}
 }

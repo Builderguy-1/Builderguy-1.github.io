@@ -823,6 +823,13 @@ html:not(.js) .fair__ui,.no-play .fair__ui{display:none}
   .scene--think .next,.bring > .next{display:none}
   .scene--contact{padding-bottom:calc(var(--s5) + var(--s1))}
 }
+/* ---- PC, 1 Jan evening: one clear line. Each rule stands alone; deleting it gives back what was there.
+   1 TorqWars says the problem once: the four parts. The paragraph that said it again is not shown on a wide window.
+   2 The turn comes up under the leaving game, so no empty room is scrolled through between them; it holds no links, so it takes no clicks. */
+@media (min-width:43.75em) and (min-height:40.01em){
+  #torqwars .needs{display:none}
+  .scene--turn{margin-top:-22svh;pointer-events:none}
+}
 
 </style>
 </head>

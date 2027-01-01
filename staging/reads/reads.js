@@ -3,8 +3,16 @@
       height that keeps the same number of pages (so columns end level) and turns pages. Every word stays in the page, in order.
       When the window is too small for that (or the text is zoomed a long way) the page simply scrolls.
    2. Mount the site's one sound button in its place, on this page's side. */
+var PHONE_SCROLL = true;      // phones: true = a note is one ordinary scroll; false = pages to tap through, as on a PC
 (function () {
   var root = document.documentElement, side = root.getAttribute('data-side') === 'hot' ? 1 : 0;
+
+  // ---------- phones: one ordinary scroll ----------
+  // .flow is all there is to it (the end of reads.css does the rest): the browser scrolls, nothing here listens to it or measures anything while it does
+  var phone = window.matchMedia('(max-width: 699px), (max-width: 999px) and (max-height: 520px)');
+  function flows() { return phone.matches && (PHONE_SCROLL || (window.innerWidth < 700 && !!document.querySelector('.log'))); }
+  function flow() { root.classList.toggle('flow', flows()); }
+  flow(); if (phone.addEventListener) phone.addEventListener('change', flow);
 
   // ---------- flow (the front page's half is src/ui/flow.js) ----------
   // one title travels: from the link that was followed to the title of the page it opens, and back. The title of the page carries the name by
@@ -76,7 +84,6 @@
   var pager = document.querySelector('.pager'), prev = pager.querySelector('.prev'), next = pager.querySelector('.next'), count = pager.querySelector('.count');
   var fill = document.createElement('i'); fill.className = 'fill'; fill.setAttribute('aria-hidden', 'true');
   var pages = 1, at = 0, stride = 0, cols = 1;
-  var log = [].slice.call(body.querySelectorAll('.log li'));
   function blocks() { return [].concat.apply([], [].map.call(body.children, function (c) { return c.matches('.log') ? [].slice.call(c.children) : [c]; })); }          // a log flows entry by entry
 
   function used(h) {                                            // columns the text takes at this height
@@ -84,13 +91,21 @@
     var w = stage.getBoundingClientRect().width, g = parseFloat(getComputedStyle(body).columnGap) || 0, cw = (w - g * (cols - 1)) / cols;
     return Math.round((stage.scrollWidth + g) / (cw + g));
   }
+  function unpaged() {                                         // the plain page; once it is plain, a moving address bar changes nothing
+    if (stride || root.classList.contains('paged')) {
+      fill.remove(); body.style.height = body.style.columnCount = ''; stage.scrollLeft = 0; pager.hidden = true;
+      root.classList.remove('paged', 'one', 'short', 'split', 'last', 'turned'); ['--fit', '--air'].forEach(function (k) { root.style.removeProperty(k); });
+    }
+    pages = 1; at = stride = 0; root.classList.add('ready');
+  }
   function layout() {
+    flow(); if (root.classList.contains('flow')) return unpaged();
     var first = firstOnPage();
     fill.remove(); body.style.height = body.style.columnCount = ''; pager.hidden = true;
     root.classList.add('paged'); root.classList.remove('one', 'short'); stage.scrollLeft = 0;
     var W = window.innerWidth, H = stage.clientHeight, low = window.innerHeight <= 520;
     root.style.removeProperty('--fit'); root.style.removeProperty('--air'); root.classList.remove('split');
-    if (H < 150 || (innerWidth < 700 && stage.querySelector('.log'))) {      // the log is one scroll on a phone, never six taps
+    if (H < 150) {
        root.classList.remove('paged', 'last'); pages = 1; at = 0; root.style.setProperty('--p', .5); return done(); }
     var most = W >= 1000 || (low && W >= 700) ? (low ? 2 : +read.getAttribute('data-cols')) : 1;
     var fit = function (c) { cols = c; body.style.columnCount = c; return Math.ceil(used(H) / c); };
@@ -127,14 +142,6 @@
     if (moved && !quiet) { root.classList.remove('turned'); void body.offsetWidth; root.classList.add('turned', 'lights'); }
     light();
   }
-  // on a phone the entry that is being read has its question lit: the one on this page, or the one in the middle of a page that scrolls
-  function lit() {
-    if (!log.length) return; var on = null, small = window.innerWidth < 700, mid = window.innerHeight * .45;
-    if (small && root.classList.contains('paged')) on = log.filter(function (l) { return pageOf(l) === at; })[0];
-    else if (small) log.forEach(function (l) { var r = l.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) on = l; });
-    log.forEach(function (l) { l.classList.toggle('lit', l === on); });
-  }
-  if (log.length) window.addEventListener('scroll', function () { if (!root.classList.contains('paged')) lit(); }, { passive: true });
   // the light goes with the reading: --p runs from 0 on the first page to 1 on the last (reads.css moves the picture with it).
   // a text of one page has no turn to carry it, so there the light comes up once, when the text is there
   var risen = false;
@@ -143,7 +150,7 @@
       root.style.setProperty('--p', 0); if (!root.classList.contains('ready')) return;
       void root.offsetWidth; root.classList.add('lights', 'rise'); risen = true;
     }
-    root.style.setProperty('--p', pages > 1 ? at / (pages - 1) : 1); root.classList.toggle('last', at === pages - 1); lit();
+    root.style.setProperty('--p', pages > 1 ? at / (pages - 1) : 1); root.classList.toggle('last', at === pages - 1);
   }
   prev.addEventListener('click', function () { go(at - 1); });
   next.addEventListener('click', function () { go(at + 1); });
@@ -177,7 +184,14 @@
   function sign() { return [window.innerWidth, window.innerHeight].concat(blocks().map(function (c) { return c.classList.contains('fill') ? '' : c.offsetHeight; })).join(); }
   function again() { clearTimeout(timer); timer = setTimeout(function () { if (sign() === seen) return; layout(); seen = sign(); }, 80); }
   layout(); seen = sign();
-  if (document.fonts && document.fonts.status !== 'loaded' && !root.classList.contains('crossed')) root.classList.remove('ready');   // first visit: wait for the letters
+  // a scroll is drawn once, in the letters it will keep: they get a moment to arrive, and a line too slow for that reads in the stand-in letters to the end
+  if (root.classList.contains('flow')) {
+    if (document.fonts && document.fonts.status !== 'loaded') {
+      root.classList.add('wait');
+      var show = function (late) { if (!root.classList.contains('wait')) return; if (late) root.classList.add('late'); root.classList.remove('wait'); };
+      document.fonts.ready.then(function () { show(false); }); setTimeout(show, 1000, true);
+    }
+  } else if (document.fonts && document.fonts.status !== 'loaded' && !root.classList.contains('crossed')) root.classList.remove('ready');   // first visit: wait for the letters
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { layout(); seen = sign(); });
   window.addEventListener('resize', again); window.addEventListener('load', again);
   if (window.ResizeObserver) { var ro = new ResizeObserver(again); blocks().forEach(function (c) { ro.observe(c); }); }
