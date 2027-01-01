@@ -397,3 +397,5 @@ html:not(.paged),html:not(.paged) body{overflow-x:clip}
   html.flow article,html.flow .list,html.flow .foot{max-width:calc(var(--measure) + 2*var(--edge))}
   html.flow article,html.flow .list{max-width:var(--measure)}
 }
+/* the same top row as the home page: on a phone only the name and the door */
+@media (max-width:699px){.bar nav a:not([href$="#contact"]){display:none}.bar nav a{font-weight:500;color:var(--ink)}}
