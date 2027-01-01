@@ -1,108 +1,537 @@
 <!doctype html>
-<html lang="en-IN">
+<html lang="en" data-world="both" data-held data-view="room">
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chander Kant Sharma (CK): building a sport you get to play</title>
-<meta name="description" content="CK is the co-founder of TorqWars, India's competitive RC racing. Take a lap of a track shaped like his name.">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chander Kant Sharma, builderguy. Co-founder of TorqWars</title>
+<meta name="description" content="Chander Kant Sharma, co-founder of TorqWars. I build things people gather around, and write down what I learn.">
 <link rel="canonical" href="https://builderguy.xyz/">
-<meta property="og:url" content="https://builderguy.xyz/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="You've watched enough. Take a lap.">
-<meta property="og:description" content="Chander Kant Sharma (CK), co-founder of TorqWars.">
-<meta property="og:image" content="https://builderguy.xyz/assets/images/share.jpg">
+<meta property="og:site_name" content="builderguy">
+<meta property="og:url" content="https://builderguy.xyz/">
+<meta property="og:title" content="Chander Kant Sharma, builderguy. Co-founder of TorqWars">
+<meta property="og:description" content="Chander Kant Sharma, co-founder of TorqWars. I build things people gather around, and write down what I learn.">
+<meta property="og:image" content="https://builderguy.xyz/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A hanging ring machine lit cold blue and hot orange, with the words: The hand is not ours to choose. The play is. Chander Kant Sharma.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/images/icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/Oxanium-Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<meta name="twitter:title" content="Chander Kant Sharma, builderguy. Co-founder of TorqWars">
+<meta name="twitter:description" content="Chander Kant Sharma, co-founder of TorqWars. I build things people gather around, and write down what I learn.">
+<meta name="twitter:image" content="https://builderguy.xyz/share.jpg">
+<meta name="twitter:image:alt" content="A hanging ring machine lit cold blue and hot orange, with the words: The hand is not ours to choose. The play is. Chander Kant Sharma.">
+<meta name="theme-color" content="#050508">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://builderguy.xyz/#person", "name": "Chander Kant Sharma", "url": "https://builderguy.xyz/", "alternateName": "builderguy", "jobTitle": "Co-founder", "worksFor": {"@type": "Organization", "name": "TorqWars"}, "sameAs": ["https://www.linkedin.com/in/chanderkantsharma/", "https://www.instagram.com/ck.builderguy/", "https://x.com/ck_builderguy"]}, {"@type": "WebSite", "@id": "https://builderguy.xyz/#website", "name": "builderguy", "url": "https://builderguy.xyz/", "description": "Chander Kant Sharma, co-founder of TorqWars. I build things people gather around, and write down what I learn.", "inLanguage": "en", "publisher": {"@id": "https://builderguy.xyz/#person"}}]}</script>
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/instrument-serif.woff2" crossorigin>
+<!-- world and still setup, before the first paint: the room (hero.js) reads both -->
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("builderguy.still")==="1")document.documentElement.dataset.still="1"}catch(e){}</script>
+<style>
+/* Type and spacing for every page. The lead owns this file. */
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Inter";font-weight:100 900;src:url(fonts/inter.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;src:url(fonts/inter-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono.woff2) format("woff2");font-display:swap}
+:root{
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,"Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:104px;
+  --edge:clamp(20px,4vw,64px);
+  --t-small:.875rem;--t-label:1rem;--t-body:1.125rem;--t-lead:clamp(1.375rem,1.1rem + .9vw,1.875rem);
+  --t-title:clamp(2.25rem,1.5rem + 2.6vw,4rem);--t-voice:clamp(2.75rem,1.4rem + 4.6vw,6rem);
+  --ink:#f3f1ee;--soft:#bdbbc2;--ground:#050508;--cold:#8fb4ff;--hot:#ff8a4c;
+}
+html{font-size:100%;-webkit-text-size-adjust:100%;background:var(--ground);color:var(--ink)}
+body{margin:0;font:400 var(--t-body)/1.55 var(--sans);font-stretch:normal;letter-spacing:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.voice{font:400 var(--t-voice)/1.02 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.title-think{font:400 var(--t-title)/1.06 var(--serif);letter-spacing:-.005em;text-wrap:balance}
+.title-build{font:600 var(--t-title)/1.04 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.lead{font-size:var(--t-lead);line-height:1.32;text-wrap:pretty}
+.text{max-width:34rem;text-wrap:pretty}
+.label{font-size:var(--t-label);line-height:1.4;font-weight:500}
+.date,.sample{font:400 var(--t-small)/1.4 var(--mono)}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* The front page: six scenes in one native scroll over one fixed picture. FRONT owns this file.
+   Sizes, faces and spacing steps come from type.css (lead). Loaded after it. */
+
+/* fallbacks cut to the web fonts' widths, so nothing moves when the fonts arrive */
+@font-face{font-family:"Inter Fallback";src:local("Arial");size-adjust:97.1%;ascent-override:99.9%;descent-override:24.7%;line-gap-override:0%}
+@font-face{font-family:"Inter Fallback";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Arial");size-adjust:94.4%;ascent-override:102.8%;descent-override:25.4%;line-gap-override:0%}
+@font-face{font-family:"Serif Fallback";src:local("Times New Roman");size-adjust:83.6%;ascent-override:118.4%;descent-override:37.1%;line-gap-override:0%}
+@font-face{font-family:"Mono Fallback";src:local("Menlo"),local("Courier New");size-adjust:99.7%;ascent-override:102.3%;descent-override:27.1%;line-gap-override:0%}
+:root{
+  --serif:"Instrument Serif","Serif Fallback",Georgia,serif;
+  --sans:"Inter","Inter Fallback",system-ui,"Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono","Mono Fallback",ui-monospace,Menlo,monospace;
+  --t-note:clamp(1.75rem,1.55rem + .55vw,2.125rem);    /* a note named beside its build: serif, never under 28px */
+  --t-notes:clamp(2rem,1.35rem + 1.9vw,3rem);          /* a note's title in the list of notes */
+  --t-row:1.375rem;                                     /* a build's name in the list */
+  --soft:#d2d0d6;                                       /* small grey words, lighter than the token: they stand over lit cables */
+  --shade:5,5,8;                                        /* the ground, for the soft darkening */
+  --rule:rgba(243,241,238,.2);
+  --ring:30vw; --gap:2vw;                               /* the middle of the opening frame belongs to the machine */
+  --colw:min(34rem,42vw);
+  --bar:52px;
+  --f:120px;                                             /* how far a darkening takes to fade out */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:var(--bar)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.glimpse,.line{transition:none!important}}
+body{min-height:100svh;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:inherit;font-size:inherit}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 7px rgba(var(--shade),.9);border-radius:2px}
+::selection{background:var(--ink);color:var(--ground)}
+.skip{position:fixed;z-index:9;left:var(--edge);top:8px;padding:10px 16px;min-height:44px;background:var(--ground);transform:translateY(-200%)}
+.skip:focus{transform:none}
+
+/* ---------- the picture ---------- */
+.hero{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--ground)}
+.hero__poster{position:absolute;inset:0;background:center / cover no-repeat;opacity:0;transition:opacity .3s linear}
+[data-world="both"] .hero__poster.both{opacity:1;background-image:url("poster-both-d.webp")}
+[data-world="piano"] .hero__poster.piano{opacity:1;background-image:url("poster-piano-d.webp")}
+[data-world="metal"] .hero__poster.metal{opacity:1;background-image:url("poster-metal-d.webp")}
+@media (max-aspect-ratio:4/5){
+  [data-world="both"] .hero__poster.both{background-image:url("poster-both-m.webp")}
+  [data-world="piano"] .hero__poster.piano{background-image:url("poster-piano-m.webp")}
+  [data-world="metal"] .hero__poster.metal{background-image:url("poster-metal-m.webp")}
+}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s ease}
+.hero-live #hero-canvas{opacity:1}
+.hero-still #hero-canvas{display:none}
+.hero-shot #hero-canvas,.hero-shot .hero__poster{transition:none}
+.hero__grain{position:absolute;inset:0;pointer-events:none}
+.hero-clean .bar,.hero-clean main{visibility:hidden}
+
+/* ---------- header: small and calm, on its own ground ---------- */
+.bar{position:fixed;z-index:5;inset:0 0 auto 0;min-height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:var(--s2);
+  padding:max(4px,env(safe-area-inset-top)) calc(var(--edge) - 8px) 4px;pointer-events:none}
+.bar::before{content:"";position:absolute;z-index:-1;inset:0 0 -20px 0;pointer-events:none;
+  background:linear-gradient(to bottom,rgb(var(--shade)) calc(100% - 20px),rgba(var(--shade),0))}
+.bar a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 8px;
+  font:400 var(--t-label)/1.4 var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.bar .name{font-weight:500}
+.nav{display:flex;align-items:center;justify-content:flex-end;gap:0 var(--s1)}
+.nav a{justify-content:center;color:var(--soft)}
+.bar a:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}
+/* the sound: one small sign, alone in the bottom right corner, on a small dark disc */
+#music-slot{position:fixed;z-index:5;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));pointer-events:auto;
+  display:flex;align-items:center;justify-content:center;width:44px;height:44px}
+#music-slot:not(:empty)::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:50%;pointer-events:none;background:rgba(var(--shade),.82)}
+/* stopping the motion: first stop for the keyboard (seen on focus), and a quiet line at the foot of the page */
+.still-btn{appearance:none;background:none;border:0;margin:0;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;min-width:44px;
+  font:400 var(--t-small)/1.4 var(--sans);color:var(--soft);white-space:nowrap}
+.still-btn.skip{color:var(--ink);font-size:var(--t-label);background:var(--ground);padding:10px 16px}
+.still-btn.quiet{padding:0 8px;margin-left:-8px;background:rgba(var(--shade),.86);box-shadow:0 0 14px 8px rgba(var(--shade),.86);border-radius:2px;text-decoration:underline;text-decoration-color:rgba(243,241,238,.45);text-decoration-thickness:1px;text-underline-offset:.22em}
+.still-btn.quiet:hover{color:var(--ink)}
+.still-btn[hidden],html:not(.js) .still-btn,html:not(.hero-live):not(.hero-still):not([data-still]) .still-btn{display:none}
+.skip--2{left:calc(var(--edge) + 11rem)}
+.skip{display:inline-flex;align-items:center}
+
+/* ---------- scenes ---------- */
+main{position:relative;z-index:1;overflow-x:clip}
+.scene{position:relative;scroll-margin-top:var(--s2);min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:var(--s6) var(--edge)}
+/* the darkening stands only behind words, takes their shape, and fades out on every side: the machine keeps its full light */
+.shade,.col::before{background:rgba(var(--shade),.76);pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent),linear-gradient(to bottom,transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent);
+  mask-image:linear-gradient(to right,transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent),linear-gradient(to bottom,transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.col{position:relative;width:var(--colw)}
+.col::before{content:"";position:absolute;z-index:-1;inset:calc(var(--f)*-1)}
+.scene--build .col{margin-left:auto}
+.scene a{text-decoration-color:rgba(243,241,238,.45);transition:text-decoration-color .15s linear,color .15s linear}
+.scene--build a:hover,.scene--build a:focus-visible{text-decoration-color:var(--hot)}
+.scene--think a:hover,.scene--think a:focus-visible{text-decoration-color:var(--cold)}
+.date{color:var(--soft)}
+.sample{color:var(--soft);white-space:nowrap}
+
+/* ---------- 1, 4 and 6: one line that crosses the machine ---------- */
+.split,.split__line{display:grid;grid-template-columns:minmax(0,1fr) var(--ring) minmax(0,1fr);column-gap:var(--gap)}
+.split{position:relative;row-gap:var(--s3)}
+.split__line{grid-column:1 / -1;align-items:last baseline}
+.split__l{grid-column:1;text-align:right;justify-self:end}
+.split__r{grid-column:3;text-align:left;justify-self:start}
+/* each shade is fenced into its own side: whatever the text size, it ends 36px past its column and never reaches the ring */
+.shade{position:absolute;z-index:-1;top:calc(var(--f)*-1);bottom:calc(var(--f)*-1);width:auto;--in:44px}
+.shade--l{grid-column:1 / 2;opacity:.72;left:calc(var(--edge)*-1);right:-36px;
+  -webkit-mask-image:linear-gradient(to left,transparent,#000 var(--in),#000 55%,transparent),linear-gradient(to bottom,transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent);
+  mask-image:linear-gradient(to left,transparent,#000 var(--in),#000 55%,transparent),linear-gradient(to bottom,transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent)}
+.shade--r{grid-column:3 / 4;left:-36px;right:calc(var(--edge)*-1);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--in),#000 88%,transparent),linear-gradient(to bottom,transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent);
+  mask-image:linear-gradient(to right,transparent,#000 var(--in),#000 88%,transparent),linear-gradient(to bottom,transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent)}
+.scene--top{--voice:min(var(--t-voice),5.4vw)}
+.scene--top .voice{font-size:var(--voice)}
+.play{font:600 calc(var(--voice)*.7)/1.04 var(--sans);letter-spacing:-.02em}
+.under{display:contents}
+.who{grid-column:3;max-width:27rem}
+.go{grid-row:3}
+.under .go{grid-column:3}
+.go a,.acts a{display:inline-flex;align-items:center;min-height:44px;font:500 var(--t-body)/1.3 var(--sans)}
+/* each half of the opening frame is its link (the visible links say the same) */
+.hit{position:absolute;z-index:-2;top:0;bottom:0;width:50%}
+.hit--l{left:0}.hit--r{right:0}
+.half--l:hover{text-decoration-color:var(--cold)}.half--r:hover{text-decoration-color:var(--hot)}
+
+/* ---------- 2 and 3: the side that builds. Inter, upright, ruled, exact ---------- */
+.scene--build .date{margin-bottom:var(--s1)}
+.scene--build .lead{margin-top:var(--s3);font-weight:500;letter-spacing:-.01em;max-width:22ch}
+.scene--build .text{margin-top:var(--s2);color:var(--soft)}
+.acts{margin-top:var(--s4)}
+.acts li{border-top:1px solid var(--rule);transition:border-color .15s linear}
+.acts a{width:100%;min-height:56px;text-decoration:none;justify-content:space-between;gap:var(--s2)}
+.acts a::after,.row__name a::after{content:"\2192";font-weight:400;color:var(--soft);transition:transform .15s ease,color .15s linear}
+.acts li:hover,.acts li:focus-within,.row:hover,.row:focus-within{border-top-color:var(--hot)}
+.acts a:hover::after,.acts a:focus-visible::after,.row__name a:hover::after,.row__name a:focus-visible::after{color:var(--hot);transform:translateX(4px)}
+
+.rows{margin-top:var(--s4);border-bottom:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:1fr auto;column-gap:var(--s3);align-items:baseline;padding:var(--s2) 0 var(--s1);
+  border-top:1px solid var(--rule);transition:border-color .15s linear}
+.row__name{font:600 var(--t-row)/1.25 var(--sans);letter-spacing:-.015em}
+.row__name a{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;min-width:44px;text-decoration:none}
+.row__date{text-align:right;white-space:nowrap}
+.row__line{grid-column:1 / -1;max-width:30rem;color:var(--soft);text-wrap:pretty}
+
+/* ---------- each build's own picture: a glimpse on the machine's side, sunk into the dark; no frame ---------- */
+.glimpse{position:fixed;z-index:-1;left:0;top:0;width:58vw;height:100svh;pointer-events:none;opacity:0;background:center / cover no-repeat;
+  transition:opacity .25s linear;
+  -webkit-mask-image:radial-gradient(ellipse 62% 58% at 46% 52%,#000 28%,rgba(0,0,0,.6) 58%,transparent 100%);mask-image:radial-gradient(ellipse 62% 58% at 46% 52%,#000 28%,rgba(0,0,0,.6) 58%,transparent 100%)}
+.glimpse.on{opacity:.92}
+.strip{display:none}
+
+/* ---------- the pair: a build and its note, each named in the other's voice ---------- */
+.pair{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--s2);font:400 var(--t-label)/1.4 var(--sans)}
+.row .pair{grid-column:1 / -1;margin-top:var(--s1)}
+.pair__k{color:var(--soft)}
+.pair__g{display:inline-flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--s2)}
+.pair__v{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.pair--note .pair__v{font:400 var(--t-note)/1.15 var(--serif);text-decoration:none;
+  background:linear-gradient(var(--cold),var(--cold)) 0 calc(100% - 6px) / 100% 1px no-repeat}
+.pair--build .pair__v{font:600 var(--t-body)/1.3 var(--sans);letter-spacing:-.01em;text-decoration:none;
+  background:linear-gradient(var(--hot),var(--hot)) 0 calc(100% - 9px) / 100% 1px no-repeat}
+.pair__v:hover,.pair__v:focus-visible{background-size:100% 2px}
+.scene--build > .col > .pair{margin-top:var(--s2)}
+/* arriving at a partner: a calm mark in its own colour */
+.row,.note,.scene--build .title-build{position:relative;scroll-margin-top:28svh}
+.row::before,.note::before,#torqwars .title-build::before{content:"";position:absolute;left:calc(var(--s2)*-1);top:var(--s2);bottom:var(--s2);width:2px;background:transparent;transition:background-color .4s linear}
+.row:target::before,#torqwars:target .title-build::before{background:var(--hot)}
+.note:target::before{background:var(--cold)}
+
+/* ---------- 4: the turn ---------- */
+.scene--turn{min-height:150svh;display:block;padding-top:0;padding-bottom:0}
+.hold{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:var(--s6) 0}
+.turn__a{font:600 calc(var(--t-title)*.66)/1.12 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.turn__b{font:400 calc(var(--t-title)*.9)/1.08 var(--serif);letter-spacing:-.005em;text-wrap:balance}
+
+/* ---------- 5: the side that thinks. Serif titles, more air, the middle used ---------- */
+.scene--think .col{width:min(46rem,54vw)}
+.shelf{display:grid;grid-template-columns:10rem minmax(0,1fr);column-gap:var(--s3);align-items:baseline;margin-top:var(--s5)}
+.title-think + .shelf{margin-top:var(--s5)}
+.shelf__name{font:400 var(--t-label)/1.4 var(--sans);color:var(--soft)}
+.note{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--s2);padding:0 0 var(--s3)}
+.note:last-child{padding-bottom:0}
+.note .pair{flex-basis:100%}
+.note__t{display:inline-block;padding:6px 0;font:400 var(--t-notes)/1.1 var(--serif);letter-spacing:-.005em;text-decoration:none;
+  background:linear-gradient(var(--cold),var(--cold)) 0 100% / 0 1px no-repeat;transition:background-size .25s ease}
+.note__t:hover,.note__t:focus-visible{background-size:100% 1px}
+
+/* ---------- 6: contact ---------- */
+.scene--contact .title-think{align-self:start;max-width:8.5em;font-size:min(var(--t-title),4.4vw)}
+.reach{align-self:start}
+.asks{border-bottom:1px solid var(--rule)}
+.asks li{border-top:1px solid var(--rule);transition:border-color .15s linear}
+.asks li:first-child{border-top:0}
+.ask{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:52px;min-width:min(20rem,100%);
+  font:600 var(--t-row)/1.25 var(--sans);letter-spacing:-.015em;text-decoration:none}
+.ask--lead{min-height:64px;font-size:clamp(1.75rem,1.4rem + 1vw,2.25rem);letter-spacing:-.02em;line-height:1.1}
+.ask::after{content:"\2192";font-weight:400;color:var(--soft);transition:transform .15s ease,color .15s linear}
+.asks li:hover,.asks li:focus-within{border-top-color:var(--hot)}
+.ask:hover::after,.ask:focus-visible::after{color:var(--hot);transform:translateX(4px)}
+.social{display:flex;flex-wrap:wrap;gap:0 var(--s3);margin-top:var(--s1)}
+.social a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font:400 var(--t-label)/1.4 var(--sans);color:var(--soft)}
+.social a:hover{color:var(--ink)}
+/* always a next step */
+.next{margin-top:var(--s3)}
+.next a{display:inline-flex;align-items:center;min-height:44px;font:400 var(--t-label)/1.4 var(--sans);color:var(--soft)}
+.next a:hover{color:var(--ink)}
+.tail{grid-column:3;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s3);max-width:27rem}
+.credit{font:400 var(--t-small)/1.5 var(--sans);color:var(--soft)}
+
+/* ---------- small windows: the machine keeps the top, the words stand below it ---------- */
+@media (max-width:43.74em){
+  :root{--colw:auto;--bar:52px;--f:64px}
+  .bar{padding-inline:12px;gap:0}
+  .nav{gap:0}.nav a{padding:0 6px}
+  .scene{padding-top:50svh;padding-bottom:var(--s6)}
+  .tail{grid-column:1 / -1;max-width:none;margin-top:var(--s2)}
+  .scene--contact{padding-bottom:calc(var(--s5) + var(--s1))}
+  /* the right 60px stay clear: the sound sign lives there and must never sit on a date or a link */
+  .scene--build .col{margin-left:12px;margin-right:var(--s4)}
+  .scene--think .col{width:auto;margin-right:52px}
+  /* no veil over the list: each line carries its own soft ground, and steps back when it rises into the ring's third */
+  .col::before{content:none}
+  .line{position:relative;transition:opacity .25s linear}
+  .line:not(.row)::after{content:"";position:absolute;z-index:-1;inset:-18px -48px;pointer-events:none;background:rgba(var(--shade),.82);
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+  .row > .line::after{left:-200px;right:-200px}
+  .row > .date::after{content:none}
+  html:not(.js) .col::before{content:"";inset:calc(var(--f)*-1) -40px;background:rgba(var(--shade),.82)}
+  .line.risen:not(.row):not(:focus-within){opacity:0}
+  .row.risen{border-top-color:transparent}
+  .row:focus-within > .line,.row:target > .line,.note:target{opacity:1!important}
+  .glimpse{display:none}
+  .strip{display:block;grid-column:1 / -1;width:100%;height:72px;margin:var(--s1) 0 var(--s2);object-fit:cover;object-position:50% 42%;opacity:.9;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent)}
+  .col > .strip{margin-top:var(--s3)}
+  .scene--both,.hold{justify-content:flex-end;padding-bottom:calc(var(--s5) + var(--s2))}
+  .scene--turn{padding-top:0}
+  .split,.split__line{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s3)}
+  .split__r,.under .go{grid-column:2}
+  .who{grid-column:1 / -1;justify-self:start}
+  .shade--r{display:none}
+  .shade--l{grid-column:1 / -1;left:-40px;right:-40px;width:auto}
+  .scene--top{--voice:2.25rem}
+  .play{font-size:1.625rem}
+  .turn{display:flex;flex-direction:column;align-items:flex-start}
+  .turn span{display:block;text-align:left;order:0}
+  .turn .turn__b{order:1}
+  .turn__a{font-size:1.75rem}.turn__b{font-size:2.25rem;margin-top:var(--s1)}
+  .scene--contact .title-think{grid-column:1 / -1;justify-self:start;text-align:left;max-width:none;font-size:var(--t-title)}
+  .reach{grid-column:1 / -1;justify-self:stretch}
+  .ask{min-height:48px}.ask--lead{min-height:56px}
+  .scene--contact .split{row-gap:var(--s1)}
+  .scene--top{padding-bottom:var(--s5)}
+  .scene--top .split{row-gap:var(--s2)}
+  .shelf{display:block}
+  .notes{margin-top:var(--s2)}
+}
+/* the narrowest phones: the header stays one clean row, and a date steps under its name */
+@media (max-width:23.25em){
+  .bar .name{font-size:.9375rem;padding:0 4px 0 0}
+  .nav a{padding:0;font-size:.9375rem}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .row__date{text-align:left;grid-row:2}
+  .scene--build .col{margin-left:0}
+}
+@media (max-width:21.25em){
+  .bar .name,.nav a{font-size:var(--t-small)}
+  .nav{gap:0 2px}
+  .bar{padding-inline:8px}.bar .name{padding:0}
+  .play{font-size:1.3125rem}
+}
+/* short windows (a phone on its side): nothing is pinned to a screen it cannot fit */
+@media (max-height:32.5em){
+  .scene{min-height:0;padding-top:var(--s5);padding-bottom:var(--s5)}
+  .scene--both,.hold{min-height:100svh}
+  .scene--turn{min-height:130svh;padding:0 var(--edge)}
+  .split{row-gap:var(--s1)}
+}
+@media (forced-colors:active){
+  .hero,.shade,.col::before,.line::after,.glimpse,.strip{display:none}
+}
+@media print{.hero,#music-slot,.still-btn,.glimpse,.strip,.shade,.col::before{display:none}.scene{min-height:0}.bar{position:static}}
+
+</style>
 </head>
 <body>
-<a class="skip" href="#ck">Skip the race</a>
-<header class="top">
-  <p class="name">Chander Kant Sharma</p>
-  <nav aria-label="Profiles">
-    <a href="https://www.linkedin.com/in/chanderkantsharma/">LinkedIn</a>
-    <a href="https://x.com/ck_builderguy">X</a>
-    <a href="https://www.instagram.com/ck.builderguy/">Instagram</a>
-  </nav>
-</header>
+  <button class="still-btn skip" type="button">Pause motion</button>
+  <a class="skip skip--2" href="#torqwars">Skip to the work</a>
 
-<main>
-<section class="hero" aria-labelledby="h">
-  <div class="lead">
-    <h1 id="h">You&rsquo;ve watched <img src="assets/images/enough.svg" alt="enough" width="581" height="169"></h1>
-    <div class="ask">
-      <p>Beat the autopilot.<br><span class="k">Arrow keys steer and brake.</span><span class="m">Hold left or right to steer.</span></p>
-      <button id="go" class="btn">Start your lap</button>
-    </div>
+  <!-- the picture: one fixed canvas, a still behind it until it is live and whenever it cannot be -->
+  <div class="hero" aria-hidden="true">
+    <div class="hero__poster both"></div>
+    <div class="hero__poster piano"></div>
+    <div class="hero__poster metal"></div>
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero__grain"></div>
   </div>
-  <div id="race" class="race">
-    <canvas id="c" role="img" aria-label="A top-down race track shaped like the letters C and K, with a small RC car driving around it"></canvas>
-    <div class="hud" id="hud" hidden>
-      <p><span>Lap</span><b id="t">0.00</b></p>
-      <p><span id="refl">Autopilot</span><b id="ref">0.00</b></p>
-      <button id="quit" aria-label="Leave the race">Quit</button>
-    </div>
-    <div class="lights" id="lights" hidden aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="done" id="done" hidden role="status">
-      <p class="time" id="dt"></p>
-      <p class="gap" id="dg"></p>
-      <p class="truth">You want another go. That&rsquo;s the whole business.</p>
-      <div><button id="again" class="btn">Go again</button><a id="why" class="btn ghost" href="#ck">See what I&rsquo;m building</a></div>
-    </div>
-    <div class="pads" id="pads" hidden><button id="pl" aria-label="Steer left">&larr;</button><button id="pr" aria-label="Steer right">&rarr;</button></div>
-  </div>
-</section>
 
-<section class="ck" id="ck" tabindex="-1">
-  <figure><img src="assets/images/ck.jpg" width="1000" height="1000" alt="CK, smiling, in glasses and a dark polo shirt"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34V0H34M100 66V100H66"/></svg></figure>
-  <div>
-    <h2>I&rsquo;m building a sport you get to play.</h2>
-    <p>I&rsquo;m CK, co-founder of TorqWars. Millions watch machines race. Almost nobody gets to race one.</p>
-    <p>We&rsquo;re fixing that with RC cars first: arenas, a league and D2C. The first arena is in Bandra, Mumbai.</p>
-    <p class="mission">To make battling with machines a real sport.</p>
-  </div>
-</section>
+  <header class="bar">
+    <a class="name" href="#top">Chander Kant Sharma</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#torqwars">Work</a>
+      <a href="#notes">Notes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span id="music-slot"></span>
+  </header>
 
-<section class="cars">
-  <img src="assets/images/cars.jpg" width="1800" height="1350" loading="lazy" alt="RC trucks lined up on green turf beside TorqWars boards">
-  <div>
-    <h2>It was never a toy.</h2>
-    <p>Game Day, Bandra. 17 Oct 2026.</p>
-  </div>
-</section>
+  <main id="main">
+    <div class="glimpse" aria-hidden="true"></div>
+    <p id="say" class="sr" role="status" aria-live="polite"></p>
 
-<section class="past">
-  <h2>It was always a tournament.</h2>
-  <ol>
-    <li><h3>Beyblades</h3><p><b>As a kid, Guwahati</b>I customised them, sold them and ran the tournaments.</p></li>
-    <li><h3>StockSelect</h3><p><b>2018 to 2022</b>A community for traders, built while I traded for a living.</p></li>
-    <li><h3>Fino Leagues</h3><p><b>2023 to 2024</b>Trading, turned into a league.</p></li>
-    <li><h3>Grull.work</h3><p><b>2023 to 2024</b>A freelance marketplace and design studio. It didn&rsquo;t find product-market fit. I sold the platform.</p></li>
-    <li><h3>Korzi</h3><p><b>2025 to 2026</b>RC machines for people who want control and chaos.</p></li>
-    <li><h3><a href="https://www.instagram.com/torqwars/"><img src="assets/images/torqwars.svg" alt="TorqWars, on Instagram"></a></h3><p><b>2026, with The Foundery</b>The machines, the arena and the league. All of it, in one place.</p></li>
-  </ol>
-</section>
+    <!-- 1 -->
+    <section class="scene scene--both scene--top" id="top" data-scene="top" data-side="both" data-seam="0.5" data-fx="0.5" data-zoom="1" data-light="open" aria-labelledby="top-h">
+      <a class="hit hit--l" href="#notes" tabindex="-1" aria-hidden="true"></a><a class="hit hit--r" href="#torqwars" tabindex="-1" aria-hidden="true"></a>
+      <div class="split">
+        <i class="shade shade--l" aria-hidden="true"></i><i class="shade shade--r" aria-hidden="true"></i>
+        <h1 class="split__line" id="top-h"><span class="voice split__l">The hand is not ours to choose.</span> <span class="split__r play">The play is.</span></h1>
+        <p class="split__l go"><a class="half half--l" href="#notes">Read the notes</a></p>
+        <div class="split__r under">
+          <p class="text who">Co-founder of TorqWars, in Mumbai. I build things people gather around: a trading community, a league, a marketplace, and now RC racing as a sport. I write down what I learn.</p>
+          <p class="go"><a class="half half--r" href="#torqwars">See the work</a></p>
+        </div>
+      </div>
+    </section>
 
-<section class="words">
-  <h2>I write about the business and culture of competitive machines.</h2>
-  <blockquote>I think we&rsquo;ve underestimated how much humans love competing. Not watching competition. Actually competing.</blockquote>
-  <blockquote>Most of us stopped playing somewhere in our twenties. It just happened.</blockquote>
-  <blockquote>If you pitch a city, a mall or a ground for an event, ask who pays for what stays, who pays for what goes, and what the owner earns if you leave after one year.</blockquote>
-  <a class="btn dark" href="https://www.linkedin.com/in/chanderkantsharma/recent-activity/all/">Read the posts on LinkedIn</a>
-</section>
+    <!-- 2 -->
+    <section class="scene scene--build" id="torqwars" data-scene="torqwars" data-side="build" data-seam="0.1" data-fx="0.32" data-zoom="1.32" data-light="forge" aria-labelledby="torqwars-h">
+      <div class="col" data-place="torqwars">
+        <p class="date">2026, now</p>
+        <h2 class="title-build" id="torqwars-h" tabindex="-1">TorqWars</h2>
+        <p class="lead">To make battling with machines a real sport.</p>
+        <p class="text">RC racing, built as a sport. The first Game Day was 17 October 2026 in Bandra.</p>
+        <ul class="acts">
+          <li><a href="reads/work-torqwars.html">Open TorqWars</a></li>
+        </ul>
+        <p class="pair pair--note"><span class="pair__k">The note behind it:</span> <a class="pair__v" href="#note-growth">Growth is a design choice</a></p>
+        <img class="strip" src="places/torqwars-m.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async">
+      </div>
+    </section>
 
-<section class="turn">
-  <h2>Your turn.</h2>
-  <p>Want to build this sport, race in it or put your brand on it? Write to me.</p>
-  <div>
-    <a class="btn dark" href="https://www.linkedin.com/in/chanderkantsharma/">Message me on LinkedIn</a>
-    <button id="back" class="btn line">Take another lap</button>
-  </div>
-</section>
-</main>
-<footer><p>Chander Kant Sharma. Mumbai.</p><p><a href="https://x.com/ck_builderguy">X @ck_builderguy</a><a href="https://www.instagram.com/ck.builderguy/">Instagram @ck.builderguy</a></p></footer>
-<script src="js/race.js"></script>
+    <!-- 3 -->
+    <section class="scene scene--build" id="road" data-scene="road" data-side="build" data-seam="0.1" data-fx="0.3" data-zoom="1.55" data-light="embers" aria-labelledby="road-h">
+      <div class="col">
+        <h2 class="title-build" id="road-h" tabindex="-1">What came before</h2>
+        <ol class="rows">
+          <li class="row" id="korzi" data-place="korzi">
+            <h3 class="row__name"><a href="reads/work-korzi.html">Korzi</a></h3>
+            <p class="date row__date">2025 to 2026</p>
+            <p class="row__line">RC machines.</p>
+            <p class="pair pair--note"><span class="pair__k">The note behind it:</span> <a class="pair__v" href="#note-inversion">Solve it backwards</a></p>
+            <img class="strip" src="places/korzi-m.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async">
+          </li>
+          <li class="row" id="grull" data-place="grull">
+            <h3 class="row__name"><a href="reads/work-grull.html">Grull</a></h3>
+            <p class="date row__date">2023 to 2024</p>
+            <p class="row__line">A freelance marketplace and design studio. It did not find its market, and the platform was sold.</p>
+            <p class="pair pair--note"><span class="pair__k">The note behind it:</span> <a class="pair__v" href="#note-on-fear">On fear</a></p>
+            <img class="strip" src="places/grull-m.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async">
+          </li>
+          <li class="row" id="fino-leagues" data-place="fino-leagues">
+            <h3 class="row__name"><a href="reads/work-fino-leagues.html">Fino Leagues</a></h3>
+            <p class="date row__date">2023 to 2024</p>
+            <p class="row__line">Trading, turned into a league.</p>
+            <p class="pair pair--note"><span class="pair__k">The note behind it:</span> <span class="pair__g"><a class="pair__v" href="#note-crowd">Start with the crowd</a> <span class="sample">Sample</span></span></p>
+            <img class="strip" src="places/fino-leagues-m.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async">
+          </li>
+          <li class="row" id="stockselect" data-place="stockselect">
+            <h3 class="row__name"><a href="reads/work-stockselect.html">StockSelect</a></h3>
+            <p class="date row__date">2018 to 2022</p>
+            <p class="row__line">A community for traders.</p>
+            <p class="pair pair--note"><span class="pair__k">The note behind it:</span> <a class="pair__v" href="#note-self-made">The myth of the self-made</a></p>
+            <img class="strip" src="places/stockselect-m.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async">
+          </li>
+        </ol>
+        <p class="next"><a href="#contact">Work with me</a></p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="scene scene--both scene--turn" id="turn" data-scene="turn" data-side="both" data-seam="0.1" data-seam-to="0.9" data-fx="0.5" data-zoom="1.12" data-light="turn" aria-label="Builds and notes">
+      <div class="hold">
+        <div class="split">
+          <i class="shade shade--l" aria-hidden="true"></i><i class="shade shade--r" aria-hidden="true"></i>
+          <p class="split__line turn"><span class="split__l turn__b">Each note went into the next build.</span> <span class="split__r turn__a">Each build left a note.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="scene scene--think" id="notes" data-scene="notes" data-side="think" data-seam="0.9" data-fx="0.76" data-zoom="1.32" data-light="night" aria-labelledby="notes-h">
+      <div class="col">
+        <h2 class="title-think" id="notes-h" tabindex="-1">Notes</h2>
+        <div class="shelf">
+          <h3 class="shelf__name" id="g-growth">Growth</h3>
+          <ul class="notes" aria-labelledby="g-growth">
+            <li class="note" id="note-growth"><a class="note__t" href="reads/growth.html">Growth is a design choice</a>
+              <span class="pair pair--build"><span class="pair__k">Used in:</span> <a class="pair__v" href="#torqwars">TorqWars</a></span></li>
+            <li class="note" id="note-inversion"><a class="note__t" href="reads/inversion.html">Solve it backwards</a>
+              <span class="pair pair--build"><span class="pair__k">Used in:</span> <a class="pair__v" href="#korzi">Korzi</a></span></li>
+          </ul>
+        </div>
+        <div class="shelf">
+          <h3 class="shelf__name" id="g-market">Going to market</h3>
+          <ul class="notes" aria-labelledby="g-market">
+            <li class="note" id="note-crowd"><a class="note__t" href="reads/crowd.html">Start with the crowd</a> <span class="sample">Sample</span>
+              <span class="pair pair--build"><span class="pair__k">Used in:</span> <a class="pair__v" href="#fino-leagues">Fino Leagues</a></span></li>
+            <li class="note" id="note-one-channel"><a class="note__t" href="reads/one-channel.html">One channel, then the next</a> <span class="sample">Sample</span>
+              <span class="pair pair--build"><span class="pair__k">Used in:</span> <a class="pair__v" href="#torqwars">TorqWars</a></span></li>
+          </ul>
+        </div>
+        <div class="shelf">
+          <h3 class="shelf__name" id="g-writing">Writing</h3>
+          <ul class="notes" aria-labelledby="g-writing">
+            <li class="note" id="note-self-made"><a class="note__t" href="reads/self-made.html">The myth of the self-made</a>
+              <span class="pair pair--build"><span class="pair__k">Used in:</span> <a class="pair__v" href="#stockselect">StockSelect</a></span></li>
+            <li class="note" id="note-on-fear"><a class="note__t" href="reads/on-fear.html">On fear</a>
+              <span class="pair pair--build"><span class="pair__k">Used in:</span> <a class="pair__v" href="#grull">Grull</a></span></li>
+            <li class="note" id="note-on-love"><a class="note__t" href="reads/on-love.html">On love</a>
+              <span class="pair pair--note"><span class="pair__k">Read next:</span> <a class="pair__v" href="#note-on-fear">On fear</a></span></li>
+          </ul>
+        </div>
+        <p class="next"><a href="#contact">Work with me</a></p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="scene scene--both scene--contact" id="contact" data-scene="contact" data-side="both" data-seam="0.5" data-fx="0.5" data-zoom="1" data-light="calm" aria-labelledby="contact-h">
+      <div class="split">
+        <i class="shade shade--l" aria-hidden="true"></i><i class="shade shade--r" aria-hidden="true"></i>
+        <h2 class="title-think split__l" id="contact-h" tabindex="-1">Tell me what you are building.</h2>
+        <div class="split__r reach">
+          <ul class="asks">
+            <li><a class="ask ask--lead" href="mailto:ck@torqwars.com?subject=Work%20with%20CK" data-contact="work">Work with me</a></li>
+            <li><a class="ask" href="mailto:ck@torqwars.com?subject=Meeting%20request" data-contact="meet">Ask for a meeting</a></li>
+            <li><a class="ask" href="mailto:ck@torqwars.com?subject=Hello" data-contact="mail">Send a mail</a></li>
+            <li><a class="ask" href="#torqwars">Know more first</a></li>
+          </ul>
+          <ul class="social" aria-label="Elsewhere">
+            <li><a href="https://www.linkedin.com/in/chanderkantsharma/" rel="me noopener">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/ck.builderguy/" rel="me noopener">Instagram</a></li>
+            <li><a href="https://x.com/ck_builderguy" rel="me noopener">X</a></li>
+          </ul>
+        </div>
+        <div class="tail">
+          <p id="music-credit" class="credit" hidden></p>
+          <button class="still-btn quiet" type="button">Pause motion</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- a build and its note: following the pair goes to the partner, keeps focus there, and tells the room -->
+  <script>(function(){
+    var root=document.documentElement,small=matchMedia('(max-width:43.74em)');
+    /* a build and its note: following the pair goes to the partner, keeps focus there, and tells the room. html.jumping while the page travels */
+    function partner(){var id=location.hash.slice(1),el=id&&document.getElementById(id);if(!el||!el.matches('.note,.row,#torqwars'))return;var f=el.matches('#torqwars')?el.querySelector('h2'):el.querySelector('a');if(f)f.focus({preventScroll:true});}
+    addEventListener('hashchange',partner);
+    var jt=0;function landed(){clearTimeout(jt);root.classList.remove('jumping')}
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;root.classList.add('jumping');clearTimeout(jt);jt=setTimeout(landed,1400)});
+    addEventListener('scrollend',landed);
+    function tell(e){var a=e.target.closest&&e.target.closest('.pair__v');if(!a||!window.room||typeof window.room.link!=='function')return;var r=a.getBoundingClientRect(),s=a.closest('.scene');try{window.room.link(s?s.dataset.side:'both',(r.left+r.width/2)/innerWidth,(r.top+r.height/2)/innerHeight)}catch(err){}}
+    document.addEventListener('pointerover',tell);document.addEventListener('focusin',tell);document.addEventListener('click',tell);
+    /* each build's own picture: a glimpse beside the machine while its row is pointed at or focused. Fetched only after the room is up */
+    var g=document.querySelector('.glimpse'),ready=false,now='';
+    function warm(){if(ready||small.matches)return;ready=true;[].forEach.call(document.querySelectorAll('[data-place]'),function(el){new Image().src='places/'+el.dataset.place+'.webp'})}
+    addEventListener('load',function(){setTimeout(warm,2500)});
+    function show(e){var el=e.target.closest&&e.target.closest('[data-place]');if(!g||small.matches)return;if(!el){if(e.type==='pointerover'&&now){now='';g.classList.remove('on')}return}warm();if(now!==el.dataset.place){now=el.dataset.place;g.style.backgroundImage='url(places/'+now+'.webp)'}g.classList.add('on')}
+    function hide(e){var el=e.target.closest&&e.target.closest('[data-place]');if(!g||!el||(e.relatedTarget&&el.contains(e.relatedTarget)))return;now='';g.classList.remove('on')}
+    document.addEventListener('pointerover',show);document.addEventListener('focusin',show);document.addEventListener('focusout',hide);
+    /* small windows: the top third belongs to the ring. Lines that rise into it step back */
+    var lines=[].slice.call(document.querySelectorAll('.scene--build .col > :not(.rows), .row, .row > *, .scene--think .col > h2, .shelf__name, .note, .scene--think .next')),tick=0;
+    lines.forEach(function(el){el.classList.add('line')});
+    function rise(){tick=0;var on=small.matches,h=innerHeight,at=h*.44;lines.forEach(function(el){var r=on&&el.getBoundingClientRect();el.classList.toggle('risen',!!r&&r.bottom>-h&&r.top<h&&(el.matches('.row')?r.top:r.top+r.height/2)<at)})}
+    addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(rise)},{passive:true});addEventListener('resize',rise);rise();
+  })();</script>
+  <script type="module" src="hero.js"></script>
 </body>
 </html>
