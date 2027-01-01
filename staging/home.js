@@ -8,6 +8,23 @@
   /* PC and tablet: the room, and the movement of the words (motion.js brings motion.css); neither is ever asked for by a phone */
   if (!phone) { add('hero.js'); var m = document.createElement('script'); m.src = 'motion.js'; document.body.append(m); return; }
   root.classList.add('phone'); window.__ready = true;
+  /* the living picture: a short silent loop of the same room lies over each still. Only the one on screen plays; the phone's own video chip does the work.
+     Without it (low power mode, data saver, reduced motion, a file that is missing) the still stays, and nothing else changes */
+  var calm = matchMedia('(prefers-reduced-motion:reduce)').matches, c = navigator.connection;
+  if (window.IntersectionObserver && !calm && !(c && (c.saveData || /2g/.test(c.effectiveType || '')))) {
+    var see = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      var v = e.target.querySelector('video');
+      if (!e.isIntersecting) { if (v) v.pause(); return; }
+      if (!v) {
+        v = document.createElement('video'); v.muted = v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.disableRemotePlayback = true;
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.tabIndex = -1;
+        v.addEventListener('playing', function () { v.classList.add('on'); }, { once: true }); v.addEventListener('error', function () { v.remove(); });
+        v.src = 'room/' + e.target.closest('.scene').id + '.mp4'; e.target.append(v);
+      }
+      var p = v.play(); if (p) p.catch(function () { /* the still stays */ });
+    }); }, { rootMargin: '12% 0px' });
+    addEventListener('load', function () { [].forEach.call(document.querySelectorAll('.shot'), function (x) { see.observe(x); }); });
+  }
   import('./music.js').then(function (m) {
     m.mountMusic(document.getElementById('music-slot'), { base: './', credit: document.getElementById('music-credit') });
     /* the mix follows the screen that is being read: one calm change per screen, never one per frame */

@@ -167,7 +167,8 @@ main{position:relative;z-index:1}
   .scene + .scene{margin-top:0}
   .scene::before{content:none}
   .shot{display:block;position:relative;margin:0 -22px;height:min(61svh,146vw);overflow:hidden}
-  .shot img{display:block;width:100%;height:112%;object-fit:cover;object-position:50% 20%}
+  .shot img,.shot video{display:block;width:100%;height:112%;object-fit:cover;object-position:50% 20%}
+  .shot video{position:absolute;inset:0 0 auto;opacity:0;transition:opacity .6s linear;pointer-events:none}.shot video.on{opacity:1}
   .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0) 16%,rgba(0,0,0,0) 56%,rgba(0,0,0,.72) 84%,#000)}
   #top .shot::after{background:linear-gradient(to bottom,rgba(0,0,0,0) 56%,rgba(0,0,0,.72) 84%,#000)}
   .say,.scene--left .say{position:relative;width:auto;margin:-9svh 0 0}
@@ -179,7 +180,7 @@ main{position:relative;z-index:1}
   #bg-sound{background:#0c0c11!important;border-radius:50%;box-shadow:0 0 0 1px rgba(243,241,238,.28)}
 }
 /* the picture drifts a little under the words, by the phone's own scrolling, where it knows how: no script */
-@media (max-width:43.74em) and (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.shot img{animation:drift linear both;animation-timeline:view();will-change:transform}@keyframes drift{from{transform:translateY(-9%)}to{transform:translateY(0)}}}}
+@media (max-width:43.74em) and (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.shot img,.shot video{animation:drift linear both;animation-timeline:view();will-change:transform}@keyframes drift{from{transform:translateY(-9%)}to{transform:translateY(0)}}}}
 /* a phone on its side: the picture on the left, the words on the right */
 @media (max-height:32.5em) and (min-width:30em){
   .scene{display:grid;grid-template-columns:46% 1fr;gap:28px;padding:0 max(24px,env(safe-area-inset-right)) 0 0;align-items:start}
@@ -193,7 +194,7 @@ main{position:relative;z-index:1}
 @media print{@page{margin:18mm}.hero,.shot,.bar .nav,#music-slot,#bg-sound,.still-btn,.skip,.scene::before,.bar::before,.credit{display:none!important}html,body{background:#fff!important}*{color:#000!important}.bar{position:static;padding:0}.scene,.scene + .scene{display:block;min-height:0;margin:0 0 10mm;padding:0;break-inside:avoid}.say,.scene--left .say{width:auto;margin:0}.say h1,.say h2{font-size:28pt}}
 /* short phones: the button belongs to the first screen */
 @media (max-width:43.74em) and (max-height:44em) and (min-height:32.51em){.shot{height:48svh}.say h1{font-size:3.25rem}.p{margin-top:.75rem}.do{margin-top:1.25rem}}
-@media (max-height:32.5em) and (min-width:30em){#contact .shot{height:100svh}#contact .shot img{object-position:50% 20%}}
+@media (max-height:32.5em) and (min-width:30em){#contact .shot{height:100svh}}
 @media (min-width:43.76em) and (orientation:portrait){.say h1{font-size:4.5rem}.say{width:46vw}}
 
 </style>
