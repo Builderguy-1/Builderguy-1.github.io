@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chander Kant Sharma, co-founder of TorqWars</title>
-<meta name="description" content="Chander Kant Sharma, co-founder of TorqWars, Mumbai. Building RC racing into a real sport, and looking for people who want to build it too.">
+<meta name="description" content="Chander Kant Sharma, co-founder of TorqWars in Mumbai, is building RC racing into a sport. Essays on growth, fear and luck.">
 <link rel="canonical" href="https://builderguy.xyz/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="builderguy">
 <meta property="og:url" content="https://builderguy.xyz/">
 <meta property="og:title" content="Chander Kant Sharma, co-founder of TorqWars">
-<meta property="og:description" content="Chander Kant Sharma, co-founder of TorqWars, Mumbai. Building RC racing into a real sport, and looking for people who want to build it too.">
+<meta property="og:description" content="Chander Kant Sharma, co-founder of TorqWars in Mumbai, is building RC racing into a sport. Essays on growth, fear and luck.">
 <meta property="og:image" content="https://builderguy.xyz/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A hanging ring machine lit cold blue and hot orange, with the words: I’m building a sport. Chander Kant Sharma, co-founder of TorqWars.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chander Kant Sharma, co-founder of TorqWars">
-<meta name="twitter:description" content="Chander Kant Sharma, co-founder of TorqWars, Mumbai. Building RC racing into a real sport, and looking for people who want to build it too.">
+<meta name="twitter:description" content="Chander Kant Sharma, co-founder of TorqWars in Mumbai, is building RC racing into a sport. Essays on growth, fear and luck.">
 <meta name="twitter:image" content="https://builderguy.xyz/share.jpg">
 <meta name="twitter:image:alt" content="A hanging ring machine lit cold blue and hot orange, with the words: I’m building a sport. Chander Kant Sharma, co-founder of TorqWars.">
 <meta name="theme-color" content="#050508">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://builderguy.xyz/#person", "name": "Chander Kant Sharma", "url": "https://builderguy.xyz/", "alternateName": "builderguy", "jobTitle": "Co-founder", "worksFor": {"@type": "Organization", "name": "TorqWars"}, "sameAs": ["https://www.linkedin.com/in/chanderkantsharma/", "https://www.instagram.com/ck.builderguy/", "https://x.com/ck_builderguy"]}, {"@type": "WebSite", "@id": "https://builderguy.xyz/#website", "name": "builderguy", "url": "https://builderguy.xyz/", "description": "Chander Kant Sharma, co-founder of TorqWars, Mumbai. Building RC racing into a real sport, and looking for people who want to build it too.", "inLanguage": "en", "publisher": {"@id": "https://builderguy.xyz/#person"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://builderguy.xyz/#person", "name": "Chander Kant Sharma", "url": "https://builderguy.xyz/", "alternateName": "builderguy", "jobTitle": "Co-founder", "worksFor": {"@type": "Organization", "name": "TorqWars"}, "sameAs": ["https://www.linkedin.com/in/chanderkantsharma/", "https://www.instagram.com/ck.builderguy/", "https://x.com/ck_builderguy"]}, {"@type": "WebSite", "@id": "https://builderguy.xyz/#website", "name": "builderguy", "url": "https://builderguy.xyz/", "description": "Chander Kant Sharma, co-founder of TorqWars in Mumbai, is building RC racing into a sport. Essays on growth, fear and luck.", "inLanguage": "en", "publisher": {"@id": "https://builderguy.xyz/#person"}}]}</script>
 <link rel="modulepreload" href="hero.js" media="(min-width:43.75em) and (min-height:32.51em)">
 <link rel="preload" as="fetch" href="plates/room/plates.json" crossorigin media="(prefers-reduced-motion: no-preference) and (min-width: 700px) and (min-height: 521px)">
 <link rel="preload" as="font" type="font/woff2" href="fonts/schibsted-grotesk.woff2" crossorigin>
@@ -45,9 +45,9 @@
 @font-face{font-family:"B Mono Fallback";src:local("Menlo"),local("Courier New");size-adjust:99.7%;ascent-override:96.3%;descent-override:24.1%;line-gap-override:0%}
 :root{
   --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:104px;
-  --edge:clamp(20px,4vw,64px);
+  --edge:clamp(20px,4vw,7rem);
   --ink:#f3f1ee;--soft:#bdbbc2;--ground:#050508;--cold:#8fb4ff;--hot:#ff8a4c;
-  --t-small:.875rem;--t-label:1rem;--t-body:1.0625rem;--t-lead:clamp(1.3125rem,1.06rem + .8vw,1.75rem);
+  --t-small:max(.875rem,14px);--t-label:max(1rem,15px);--t-body:1.0625rem;--t-lead:clamp(1.3125rem,1.06rem + .8vw,1.75rem);
   --t-title:clamp(2.125rem,1.45rem + 2.3vw,3.625rem);--t-voice:clamp(2.75rem,1.4rem + 4.6vw,6rem);
 }
 html:root{
@@ -67,7 +67,9 @@ html:root{
   --cold-text:"Newsreader Text","B Read Fallback",Georgia,serif;--k-cold-text:.92;
   --k-read:1.12;--lh-read:1.5;--ls-read:0em;
 }
-html{font-size:100%;-webkit-text-size-adjust:100%;background:var(--ground);color:var(--ink)}
+/* THE WHOLE PAGE SCALES WITH THE SCREEN. Every size on the site is in rem; the root follows the window's width and height, part of it stays fixed
+   so the browser's own zoom and text size still work. 1280x720 14.8 px, 1440x900 16, 1920x1080 19, 2560x1440 23. Phones: 320 wide 14.7, 390 16, 430 16.8 */
+html{font-size:calc(40% + min(.6667vw,1.164vh));-webkit-text-size-adjust:100%;background:var(--ground);color:var(--ink)}
 body{margin:0;font:400 var(--t-body)/1.55 var(--sans);font-stretch:normal;letter-spacing:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .voice{font:400 var(--t-voice)/1.02 var(--serif);text-wrap:balance}
 .title-think{font:400 var(--t-title)/1.06 var(--serif);text-wrap:balance}
@@ -79,53 +81,14 @@ body{margin:0;font:400 var(--t-body)/1.55 var(--sans);font-stretch:normal;letter
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 :focus-visible{outline:3px solid var(--hot);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-width:43.74em){html:root{--k-voice:.9;--k-play:.68}}
-/* ---- tuning over site.css and reads.css: the same rules in all four options, driven by the option's values above.
-   Every selector starts with html, so it wins wherever the lead places this file. ---- */
+@media (max-width:43.74em){html{font-size:calc(50% + 2.05vw)}}
+@media (min-width:43.76em) and (orientation:portrait){html{font-size:calc(50% + 1.05vw)}}
+@media (max-height:32.5em) and (min-width:30em){html{font-size:calc(50% + 1vw)}}
 html{font-synthesis:none;font-kerning:normal;font-optical-sizing:auto}
-html body{font-family:var(--sans);font-weight:var(--w-body);letter-spacing:var(--ls-body);font-feature-settings:var(--feat-body)}
-html .voice{font-weight:var(--w-voice);letter-spacing:var(--ls-voice);line-height:var(--lh-voice)}
-html .scene--top .voice{font-size:calc(var(--voice)*var(--k-voice))}
-html .play{font-family:var(--hot-face);font-weight:var(--w-play);font-size:calc(var(--voice)*var(--k-play));letter-spacing:var(--ls-play);line-height:1.04}
-html .title-think,html .turn__b,html .skill--cold .skill__n{font-weight:var(--w-think);letter-spacing:var(--ls-think)}
-html .title-build,html .turn__a{font-family:var(--hot-face);font-weight:var(--w-build);letter-spacing:var(--ls-build)}
-html .lead,html .scene--build .lead{font-family:var(--lead-face);font-weight:var(--w-lead);letter-spacing:var(--ls-lead)}
-html .row__name,html .part__n,html .ask,html .pair--build .pair__v,html .to-build a,html .skill--hot .skill__n{font-family:var(--hot-face);font-weight:var(--w-name);letter-spacing:var(--ls-name)}
-html .note__t,html .pair--note .pair__v,html .to-note a,html .list li a,html .body blockquote{font-weight:var(--w-note);letter-spacing:var(--ls-note)}
-html .skill--cold .skill__n{font-size:calc(clamp(2.25rem,1.6rem + 1.7vw,3.25rem)*var(--k-note))}
-html .skill--cold .skill__l{font-family:var(--cold-text);font-size:calc(1.375rem*var(--k-cold-text));letter-spacing:var(--ls-read)}
-html .to-note a,html .list li a{font-size:calc(1.875rem*var(--k-note))}
-html .bar a,html .bar .name,html .label,html .go a,html .acts a,html .pair,html .shelf__name,html .social a,html .next a,html .pager button,html .light{letter-spacing:var(--ls-label)}
-html .bar .name{font-weight:var(--w-ui)}
-html .go a,html .acts a,html .label,html .pager button,html .list h2{font-weight:var(--w-ui)}
-html .body h2{font-weight:var(--w-name);letter-spacing:var(--ls-label)}
-html .body strong,html .text strong{font-weight:var(--w-strong)}
-html .credit,html .still-btn{letter-spacing:var(--ls-small)}
-html .date,html .sample,html .count{font-family:var(--mono);font-size:var(--t-small);font-weight:var(--w-fact);letter-spacing:var(--ls-fact);text-transform:var(--tt-fact);font-stretch:var(--st-fact);font-variant-numeric:tabular-nums lining-nums}
-/* the reading pages: a note is read in the cold hand's text face, a build in the hot hand's */
-html[data-side=cold] .body{font-family:var(--read-face);font-size:calc(var(--read)*var(--k-read));line-height:var(--lh-read);letter-spacing:var(--ls-read);font-feature-settings:var(--feat-read)}
-@media (max-width:1240px){html[data-page] .title-think{font-size:calc(3rem*var(--k-think))}html[data-page] .title-build{font-size:calc(2.75rem*var(--k-build))}html .to-note a{font-size:calc(1.75rem*var(--k-note))}}
-@media (max-width:699px){html[data-page] .title-think{font-size:calc(2.375rem*var(--k-think))}html[data-page] .title-build{font-size:calc(2.25rem*var(--k-build))}html .list li a{font-size:calc(1.75rem*var(--k-note))}}
-@media (max-width:21.25em){html .play{font-size:calc(var(--voice)*var(--k-play)*.82)}}
-html .count{text-transform:none;letter-spacing:0}
-/* the turn on a wide screen: two lines, as with the last face */
-@media (min-width:64em){html .turn__b{font-size:calc(var(--t-title)*.76)}}
-/* the smallest phones: the headline in three lines, as on the others */
-@media (max-width:22.5em) and (orientation:portrait){html .scene--top .voice{font-size:min(calc(var(--voice)*var(--k-voice)),9.6vw)}}
-/* after the second jury, 1 Jan 2027 */
-html .skill--cold .skill__l{font-size:clamp(1.25rem,.88rem + .825vw,1.8rem)}                       /* the two voices read as one size */
-@media (max-width:43.74em){
-  html .note__t{min-height:44px;padding-block:8px;box-sizing:border-box}
-  html:root{--k-read:1.03}
-  html .turn .turn__b{margin-top:var(--s3)}
-}
-@media (max-width:30em){html .list li .date{display:none}}             /* each note carries its date on its own page */
-@media (min-width:43.75em) and (max-width:64em) and (orientation:portrait){html #torqwars{justify-content:flex-start;padding-top:47svh}}      /* an upright tablet: the words start under the ring */
-@media (max-width:43.74em){html .scene--turn .shade{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent);mask-image:linear-gradient(to bottom,transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent)}}      /* between two scenes the shade fades at both ends */
 
 /* The home page: five screens, one answer each. PC: words beside the live room. Phone: a picture, then its words, one plain scroll.
    Sizes and faces: type.css. What was here before: docs/hidden/before-five/ */
-:root{--soft:#d2d0d6;--shade:5,5,8;--rule:rgba(243,241,238,.22);--bar:60px}
+:root{--soft:#d2d0d6;--shade:5,5,8;--rule:rgba(243,241,238,.22);--bar:3.75rem}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:0}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -166,26 +129,27 @@ main{position:relative;z-index:1}
 .scene::before{content:"";position:absolute;z-index:-1;inset:-14svh 0;pointer-events:none;background:linear-gradient(to right,rgba(var(--shade),0) 34%,rgba(var(--shade),.62) 54%,rgba(var(--shade),.88) 74%);
   -webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent)}
 .scene--left::before{background:linear-gradient(to left,rgba(var(--shade),0) 34%,rgba(var(--shade),.62) 54%,rgba(var(--shade),.88) 74%)}
-.say{width:min(36rem,40vw);margin-left:auto;margin-right:max(0px,calc(50vw - 46rem))}
-.scene--left .say{margin-left:max(0px,calc(50vw - 46rem));margin-right:auto}
+.say{width:min(37rem,42vw);margin-left:auto;margin-right:max(0px,calc(50vw - 52rem))}
+.scene--left .say{margin-left:max(0px,calc(50vw - 52rem));margin-right:auto}
 .say h1,.say h2{font-family:var(--serif);font-weight:380;letter-spacing:-.025em;text-wrap:balance}
-.say h1{font-size:clamp(3.5rem,1.2rem + 5vw,7rem);line-height:1}
-.say h2{font-size:clamp(2.75rem,1.2rem + 3.1vw,4.75rem);line-height:1.04}
-.p{margin-top:1.1em;font-size:clamp(1.125rem,.85rem + .55vw,1.5rem);line-height:1.45;max-width:30em;text-wrap:pretty}
+.say h1{font-size:5.75rem;line-height:1}
+.say h2{font-size:4rem;line-height:1.04}
+.p{margin-top:1.1em;font-size:1.375rem;line-height:1.5;max-width:27em;text-wrap:pretty}
+.p--soft{margin-top:.9em;color:var(--soft)}
 .do{margin-top:2.25rem}
-.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;background:var(--ink);color:#0a0a0d;font:600 1.1875rem/1.2 var(--sans);text-decoration:none;transition:background-color .16s ease-out}
+.btn{display:inline-flex;align-items:center;min-height:max(3.5rem,48px);padding:0 1.9rem;background:var(--ink);color:#0a0a0d;font:600 1.1875rem/1.2 var(--sans);text-decoration:none;transition:background-color .16s ease-out}
 .btn:hover,.btn:focus-visible{background:var(--hot)}
 .sub{margin-top:2.25rem;font:600 1.1875rem/1.3 var(--sans);color:#ff9a5c}
 .rows{margin-top:.5rem}
 .scene h2 + .rows{margin-top:1.5rem}
-.rows li{border-bottom:1px solid var(--rule);font-size:clamp(1.125rem,.9rem + .5vw,1.4375rem);line-height:1.35;padding:.72em 0}
+.rows li{border-bottom:1px solid var(--rule);font-size:1.3125rem;line-height:1.35;padding:.72em 0}
 .rows--read{margin-top:1.25rem}.rows--read li{padding:0}
-.rows--read a{display:flex;align-items:center;min-height:64px;font:400 clamp(1.625rem,1.1rem + 1vw,2.25rem)/1.15 var(--serif);letter-spacing:-.014em;text-decoration:none;transition:color .16s ease-out}
+.rows--read a{display:flex;align-items:center;min-height:4rem;font:400 2rem/1.15 var(--serif);letter-spacing:-.014em;text-decoration:none;transition:color .16s ease-out}
 .rows--read a:hover,.rows--read a:focus-visible{color:var(--cold)}
 .more{margin-top:1.25rem}.more a{display:inline-flex;align-items:center;min-height:44px;font-size:1.0625rem;text-decoration-color:rgba(243,241,238,.5)}
 .more a:hover{text-decoration-color:currentColor}
 .good{margin-top:1.25rem}.good > div{padding:1.05rem 0;border-bottom:1px solid var(--rule)}
-.good dt{font:700 clamp(1.5rem,1.1rem + .8vw,2rem)/1.15 var(--sans);letter-spacing:-.02em}.good dd{margin-top:.3rem;font-size:clamp(1.125rem,.9rem + .45vw,1.375rem);line-height:1.4;color:#e4e2e6}
+.good dt{font:700 1.75rem/1.15 var(--sans);letter-spacing:-.02em}.good dd{margin-top:.3rem;font-size:1.3125rem;line-height:1.4;color:#e4e2e6}
 .social{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:1.5rem}.social a{display:inline-flex;align-items:center;min-height:44px}
 .tail{margin-top:1rem;color:var(--soft)}.credit{font-size:var(--t-small);line-height:1.5}
 .still-btn{appearance:none;background:none;border:0;cursor:pointer;min-height:44px;font:400 var(--t-small)/1.4 var(--sans);color:var(--soft)}
@@ -207,12 +171,12 @@ main{position:relative;z-index:1}
   .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0) 16%,rgba(0,0,0,0) 56%,rgba(0,0,0,.72) 84%,#000)}
   #top .shot::after{background:linear-gradient(to bottom,rgba(0,0,0,0) 56%,rgba(0,0,0,.72) 84%,#000)}
   .say,.scene--left .say{position:relative;width:auto;margin:-9svh 0 0}
-  .say h1{font-size:clamp(3rem,14.4vw,4.25rem)}.say h2{font-size:clamp(2.5rem,11.4vw,3.375rem)}
+  .say h1{font-size:3.6rem}.say h2{font-size:2.875rem}
   .p{font-size:1.1875rem;margin-top:1rem}
-  .do{margin-top:1.75rem}.btn{min-height:58px;padding:0 32px}
-  .sub{margin-top:1.75rem}.rows li{font-size:1.1875rem}.rows--read a{font-size:1.75rem;min-height:66px}
-  #contact .shot{height:min(46svh,110vw)}#contact .shot img{object-position:50% 12%}
-  #bg-sound{background:rgba(0,0,0,.66)!important;border-radius:50%}
+  .do{margin-top:1.75rem}.btn{min-height:3.6rem;padding:0 1.9rem}
+  .sub{margin-top:1.75rem}.rows li{font-size:1.1875rem}.rows--read a{font-size:1.75rem;min-height:4.1rem}
+  
+  #bg-sound{background:#0c0c11!important;border-radius:50%;box-shadow:0 0 0 1px rgba(243,241,238,.28)}
 }
 /* the picture drifts a little under the words, by the phone's own scrolling, where it knows how: no script */
 @media (max-width:43.74em) and (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.shot img{animation:drift linear both;animation-timeline:view();will-change:transform}@keyframes drift{from{transform:translateY(-9%)}to{transform:translateY(0)}}}}
@@ -228,9 +192,9 @@ main{position:relative;z-index:1}
 @media (forced-colors:active){.hero,.shot,.scene::before{display:none}.btn{border:1px solid ButtonText}}
 @media print{@page{margin:18mm}.hero,.shot,.bar .nav,#music-slot,#bg-sound,.still-btn,.skip,.scene::before,.bar::before,.credit{display:none!important}html,body{background:#fff!important}*{color:#000!important}.bar{position:static;padding:0}.scene,.scene + .scene{display:block;min-height:0;margin:0 0 10mm;padding:0;break-inside:avoid}.say,.scene--left .say{width:auto;margin:0}.say h1,.say h2{font-size:28pt}}
 /* short phones: the button belongs to the first screen */
-@media (max-width:43.74em) and (max-height:44em) and (min-height:32.51em){.shot{height:48svh}.say h1{font-size:3rem}.p{font-size:1.125rem;margin-top:.75rem}.do{margin-top:1.25rem}}
-@media (max-width:24em){.rows--read a{font-size:1.5rem;min-height:60px}}
+@media (max-width:43.74em) and (max-height:44em) and (min-height:32.51em){.shot{height:48svh}.say h1{font-size:3.25rem}.p{margin-top:.75rem}.do{margin-top:1.25rem}}
 @media (max-height:32.5em) and (min-width:30em){#contact .shot{height:100svh}#contact .shot img{object-position:50% 20%}}
+@media (min-width:43.76em) and (orientation:portrait){.say h1{font-size:4.5rem}.say{width:46vw}}
 
 </style>
 </head>
@@ -249,7 +213,7 @@ main{position:relative;z-index:1}
     <nav class="nav" aria-label="Main">
       <a class="wide" href="#torqwars">TorqWars</a>
       <a class="wide" href="#notes">Essays</a>
-      <a class="wide" href="#skills">Skills</a>
+      <a class="wide" href="#skills">Background</a>
       <a href="#contact">Write to me</a>
     </nav>
     <span id="music-slot"></span>
@@ -262,8 +226,8 @@ main{position:relative;z-index:1}
       <picture class="shot" aria-hidden="true"><source media="(max-width:43.74em),(max-height:32.5em)" srcset="room/top-2x.webp 780w, room/top.webp 1170w" sizes="(max-height:32.5em) 50vw, 100vw"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="390" height="570" decoding="async" fetchpriority="high"></picture>
       <div class="say">
         <h1 id="top-h">I’m building a&nbsp;sport.</h1>
-        <p class="p">Chander Kant Sharma, co-founder of TorqWars, Mumbai. We race RC cars, and we want it to become a real sport.</p>
-        <p class="do"><a class="btn" href="#contact">Work with me</a></p>
+        <p class="p">I’m Chander Kant Sharma, co-founder of TorqWars in Mumbai. We are turning RC racing into a sport people can compete in, and come back to.</p>
+        <p class="do"><a class="btn" href="#torqwars">See what we’re building</a></p>
       </div>
     </section>
 
@@ -272,14 +236,14 @@ main{position:relative;z-index:1}
       <picture class="shot" aria-hidden="true"><source media="(max-width:43.74em),(max-height:32.5em)" srcset="room/torqwars-2x.webp 780w, room/torqwars.webp 1170w" sizes="(max-height:32.5em) 50vw, 100vw"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="390" height="570" decoding="async" loading="lazy"></picture>
       <div class="say">
         <h2 id="torqwars-h" tabindex="-1">TorqWars</h2>
-        <p class="p">RC racing, built as a real sport. The first Game Day was 17&nbsp;October&nbsp;2026, in&nbsp;Bandra.</p>
-        <h3 class="sub">What is still hard</h3>
+        <p class="p">People already race RC cars in parking lots and cafés. What is missing is everything that makes it a sport. That is what we are building, starting with our first Game Day on 17&nbsp;October&nbsp;2026, in&nbsp;Bandra.</p>
+        <h3 class="sub">What we are working on</h3>
         <ul role="list" class="rows">
-          <li>Making two cars truly equal</li>
-          <li>Writing rules people trust</li>
-          <li>Giving people a reason to come back</li>
+          <li>Fair machines, so the driver decides the race</li>
+          <li>Rules people trust, even when they lose</li>
+          <li>A reason to come back, week after week</li>
         </ul>
-        <p class="more"><a href="reads/work-torqwars.html">What we learned at an early game</a></p>
+        <p class="more"><a href="reads/work-torqwars.html">What an early game taught us</a></p>
       </div>
     </section>
 
@@ -288,7 +252,7 @@ main{position:relative;z-index:1}
       <picture class="shot" aria-hidden="true"><source media="(max-width:43.74em),(max-height:32.5em)" srcset="room/notes-2x.webp 780w, room/notes.webp 1170w" sizes="(max-height:32.5em) 50vw, 100vw"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="390" height="570" decoding="async" loading="lazy"></picture>
       <div class="say">
         <h2 id="notes-h" tabindex="-1">How I think</h2>
-        <p class="p">I write to work things out. Start with one of these.</p>
+        <p class="p">I write to think clearly. Short essays, a few minutes each.</p>
         <ul role="list" class="rows rows--read">
           <li><a href="reads/growth.html">Growth is a design choice</a></li>
           <li><a href="reads/self-made.html">The myth of the self-made</a></li>
@@ -302,27 +266,24 @@ main{position:relative;z-index:1}
     <section class="scene" id="skills" data-scene="skills" data-seam="0.32" data-fx="0.32" data-fy="0.5" data-zoom="1.35" data-light="open" aria-labelledby="skills-h">
       <picture class="shot" aria-hidden="true"><source media="(max-width:43.74em),(max-height:32.5em)" srcset="room/skills-2x.webp 780w, room/skills.webp 1170w" sizes="(max-height:32.5em) 50vw, 100vw"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="390" height="570" decoding="async" loading="lazy"></picture>
       <div class="say">
-        <h2 id="skills-h" tabindex="-1">What I’m good at</h2>
+        <h2 id="skills-h" tabindex="-1">What I learned by&nbsp;doing</h2>
+        <p class="p">Three things I did before TorqWars, and lean on now.</p>
         <dl class="good">
-          <div><dt>Play</dt><dd>Turned an activity into a league.</dd></div>
-          <div><dt>People</dt><dd>Built communities, then stayed to run them.</dd></div>
-          <div><dt>Selling</dt><dd>Sold face to face, against targets.</dd></div>
+          <div><dt>Play</dt><dd>I turned an activity into a league.</dd></div>
+          <div><dt>People</dt><dd>I built communities, and stayed to run them.</dd></div>
+          <div><dt>Selling</dt><dd>I sold face to face, against targets.</dd></div>
         </dl>
       </div>
     </section>
 
-    <!-- 5 Is it for me, and what do I do? -->
+    <!-- 5 How do I reach him? -->
     <section class="scene" id="contact" data-scene="contact" data-seam="0.32" data-fx="0.32" data-zoom="1.3" data-light="calm" aria-labelledby="contact-h">
       <picture class="shot" aria-hidden="true"><source media="(max-width:43.74em),(max-height:32.5em)" srcset="room/contact-2x.webp 780w, room/contact.webp 1170w" sizes="(max-height:32.5em) 50vw, 100vw"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="390" height="570" decoding="async" loading="lazy"></picture>
       <div class="say">
-        <h2 id="contact-h" tabindex="-1">Who I want to hear&nbsp;from</h2>
-        <ul role="list" class="rows">
-          <li>Engineers who can make two cars equal</li>
-          <li>Designers who can make one stand out in a pack</li>
-          <li>People who can run a race day</li>
-        </ul>
-        <p class="p">Send me something you made. A few lines are enough.</p>
-        <p class="do"><a class="btn" href="mailto:ck@torqwars.com?subject=Something%20I%20made" data-contact="work">Write to me</a></p>
+        <h2 id="contact-h" tabindex="-1">Let’s talk.</h2>
+        <p class="p">If you build things, invest in new ones, or simply love machines, I would be glad to hear from you.</p>
+        <p class="p p--soft">Tell me what you are working on, or ask me anything about TorqWars. A few lines are enough.</p>
+        <p class="do"><a class="btn" href="mailto:ck@torqwars.com?subject=Hello" data-contact="mail">Write to me</a></p>
         <ul role="list" class="social" aria-label="Elsewhere">
           <li><a href="https://www.linkedin.com/in/chanderkantsharma/" rel="me noopener">LinkedIn</a></li>
           <li><a href="https://www.instagram.com/ck.builderguy/" rel="me noopener">Instagram</a></li>
