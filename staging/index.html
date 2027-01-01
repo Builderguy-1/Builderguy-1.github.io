@@ -3,31 +3,31 @@
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chander Kant Sharma, builderguy. Co-founder of TorqWars</title>
-<meta name="description" content="Chander Kant Sharma, co-founder of TorqWars. I build things people gather around, and write down what I learn.">
+<title>Chander Kant Sharma, co-founder of TorqWars</title>
+<meta name="description" content="Co-founder of TorqWars, Mumbai. Making RC racing into a sport. Notes on growth, fear, love and luck.">
 <link rel="canonical" href="https://builderguy.xyz/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="builderguy">
 <meta property="og:url" content="https://builderguy.xyz/">
-<meta property="og:title" content="Chander Kant Sharma, builderguy. Co-founder of TorqWars">
-<meta property="og:description" content="Chander Kant Sharma, co-founder of TorqWars. I build things people gather around, and write down what I learn.">
+<meta property="og:title" content="Chander Kant Sharma, co-founder of TorqWars">
+<meta property="og:description" content="Co-founder of TorqWars, Mumbai. Making RC racing into a sport. Notes on growth, fear, love and luck.">
 <meta property="og:image" content="https://builderguy.xyz/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A hanging ring machine lit cold blue and hot orange, with the words: The hand is not ours to choose. The play is. Chander Kant Sharma.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Chander Kant Sharma, builderguy. Co-founder of TorqWars">
-<meta name="twitter:description" content="Chander Kant Sharma, co-founder of TorqWars. I build things people gather around, and write down what I learn.">
+<meta name="twitter:title" content="Chander Kant Sharma, co-founder of TorqWars">
+<meta name="twitter:description" content="Co-founder of TorqWars, Mumbai. Making RC racing into a sport. Notes on growth, fear, love and luck.">
 <meta name="twitter:image" content="https://builderguy.xyz/share.jpg">
 <meta name="twitter:image:alt" content="A hanging ring machine lit cold blue and hot orange, with the words: The hand is not ours to choose. The play is. Chander Kant Sharma.">
 <meta name="theme-color" content="#050508">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://builderguy.xyz/#person", "name": "Chander Kant Sharma", "url": "https://builderguy.xyz/", "alternateName": "builderguy", "jobTitle": "Co-founder", "worksFor": {"@type": "Organization", "name": "TorqWars"}, "sameAs": ["https://www.linkedin.com/in/chanderkantsharma/", "https://www.instagram.com/ck.builderguy/", "https://x.com/ck_builderguy"]}, {"@type": "WebSite", "@id": "https://builderguy.xyz/#website", "name": "builderguy", "url": "https://builderguy.xyz/", "description": "Chander Kant Sharma, co-founder of TorqWars. I build things people gather around, and write down what I learn.", "inLanguage": "en", "publisher": {"@id": "https://builderguy.xyz/#person"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://builderguy.xyz/#person", "name": "Chander Kant Sharma", "url": "https://builderguy.xyz/", "alternateName": "builderguy", "jobTitle": "Co-founder", "worksFor": {"@type": "Organization", "name": "TorqWars"}, "sameAs": ["https://www.linkedin.com/in/chanderkantsharma/", "https://www.instagram.com/ck.builderguy/", "https://x.com/ck_builderguy"]}, {"@type": "WebSite", "@id": "https://builderguy.xyz/#website", "name": "builderguy", "url": "https://builderguy.xyz/", "description": "Co-founder of TorqWars, Mumbai. Making RC racing into a sport. Notes on growth, fear, love and luck.", "inLanguage": "en", "publisher": {"@id": "https://builderguy.xyz/#person"}}]}</script>
 <link rel="preload" as="font" type="font/woff2" href="fonts/inter.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/instrument-serif.woff2" crossorigin>
 <!-- world and still setup, before the first paint: the room (hero.js) reads both -->
-<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("builderguy.still")==="1")document.documentElement.dataset.still="1"}catch(e){}</script>
+<script>document.documentElement.classList.add("js");var L="0";try{if(sessionStorage.getItem("builderguy.lit")||(location.hash&&location.hash!=="#top"))L="1"}catch(e){}document.documentElement.dataset.lit=L;try{if(localStorage.getItem("builderguy.still")==="1")document.documentElement.dataset.still="1"}catch(e){}</script>
 <style>
 /* Type and spacing for every page. The lead owns this file. */
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format("woff2");font-display:swap}
@@ -56,7 +56,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 :focus-visible{outline:3px solid var(--hot);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* The front page: six scenes in one native scroll over one fixed picture. FRONT owns this file.
+/* The front page: six scenes (top, torqwars, turn, notes, skills, contact) in one native scroll over one fixed picture. FRONT owns this file.
    Sizes, faces and spacing steps come from type.css (lead). Loaded after it. */
 
 /* fallbacks cut to the web fonts' widths, so nothing moves when the fonts arrive */
@@ -82,7 +82,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:var(--bar)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-@media (prefers-reduced-motion:reduce){.glimpse,.line{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.glimpse,.line,.skill,.light,.cue{transition:none!important}}
 body{min-height:100svh;overflow-x:clip}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}
 ul,ol{list-style:none}
@@ -96,7 +96,9 @@ h1,h2,h3{font-weight:inherit;font-size:inherit}
 
 /* ---------- the picture ---------- */
 .hero{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--ground)}
-.hero__poster{position:absolute;inset:0;background:center / cover no-repeat;opacity:0;transition:opacity .3s linear}
+.hero__poster{position:absolute;inset:0;background:center / cover no-repeat;opacity:0;transition:opacity .3s linear,filter .3s linear}
+/* low light while the room waits for its first touch (entry.js) */
+[data-lit="0"] .hero__poster{filter:brightness(.3) saturate(.8)}
 [data-world="both"] .hero__poster.both{opacity:1;background-image:url("poster-both-d.webp")}
 [data-world="piano"] .hero__poster.piano{opacity:1;background-image:url("poster-piano-d.webp")}
 [data-world="metal"] .hero__poster.metal{opacity:1;background-image:url("poster-metal-d.webp")}
@@ -120,7 +122,7 @@ h1,h2,h3{font-weight:inherit;font-size:inherit}
 .bar a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 8px;
   font:400 var(--t-label)/1.4 var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
 .bar .name{font-weight:500}
-.nav{display:flex;align-items:center;justify-content:flex-end;gap:0 var(--s1)}
+.nav{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:0 var(--s1)}
 .nav a{justify-content:center;color:var(--soft)}
 .bar a:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}
 /* the sound: one small sign, alone in the bottom right corner, on a small dark disc */
@@ -152,7 +154,6 @@ main{position:relative;z-index:1;overflow-x:clip}
 .scene--build a:hover,.scene--build a:focus-visible{text-decoration-color:var(--hot)}
 .scene--think a:hover,.scene--think a:focus-visible{text-decoration-color:var(--cold)}
 .date{color:var(--soft)}
-.sample{color:var(--soft);white-space:nowrap}
 
 /* ---------- 1, 4 and 6: one line that crosses the machine ---------- */
 .split,.split__line{display:grid;grid-template-columns:minmax(0,1fr) var(--ring) minmax(0,1fr);column-gap:var(--gap)}
@@ -176,9 +177,26 @@ main{position:relative;z-index:1;overflow-x:clip}
 .go{grid-row:3}
 .under .go{grid-column:3}
 .go a,.acts a{display:inline-flex;align-items:center;min-height:44px;font:500 var(--t-body)/1.3 var(--sans)}
-/* each half of the opening frame is its link (the visible links say the same) */
-.hit{position:absolute;z-index:-2;top:0;bottom:0;width:50%}
-.hit--l{left:0}.hit--r{right:0}
+/* the invitation: shown only while the room waits (html[data-lit="0"]); gone, without moving anything, once it is lit or where no script runs.
+   It stands under the ring, on the tear, clear of both texts; on a phone it is the last line of the stack, under the thumb */
+.light{appearance:none;border:0;margin:0;cursor:pointer;position:absolute;z-index:2;left:50%;bottom:clamp(40px,11svh,112px);transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 20px 0 16px;border-radius:24px;white-space:nowrap;
+  font:500 var(--t-label)/1 var(--sans);letter-spacing:.01em;color:var(--ink);
+  background:rgba(var(--shade),.62);box-shadow:inset 0 0 0 1px rgba(243,241,238,.22),0 0 28px 10px rgba(var(--shade),.5);
+  opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s,box-shadow .2s linear}
+[data-lit="0"] .light{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s,box-shadow .2s linear}
+.light:hover,.light:focus-visible{box-shadow:inset 0 0 0 1px rgba(243,241,238,.6),0 0 28px 10px rgba(var(--shade),.5)}
+/* its sign: the ring itself, small. Half frost, half ember, breathing */
+.light i{flex:none;width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--hot) 0 50%,var(--cold) 0);
+  -webkit-mask:radial-gradient(circle,transparent 4px,#000 4.6px);mask:radial-gradient(circle,transparent 4px,#000 4.6px);animation:breathe 3.2s ease-in-out infinite}
+.light:hover i,.light:focus-visible i{animation-duration:1.2s}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+/* after the light: a thread that falls from the ring towards the work. No words, no link */
+.cue{position:absolute;left:50%;bottom:clamp(28px,7svh,72px);width:1px;height:clamp(36px,8svh,72px);margin-left:-.5px;pointer-events:none;overflow:hidden;opacity:.9;transition:opacity .9s ease .5s}
+.cue::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent,var(--ink));animation:fall 2.6s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes fall{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+[data-lit="0"] .cue{opacity:0;transition:none}
+@media (prefers-reduced-motion:reduce){.cue::before{transform:none;opacity:.5}}
 .half--l:hover{text-decoration-color:var(--cold)}.half--r:hover{text-decoration-color:var(--hot)}
 
 /* ---------- 2 and 3: the side that builds. Inter, upright, ruled, exact ---------- */
@@ -188,30 +206,56 @@ main{position:relative;z-index:1;overflow-x:clip}
 .acts{margin-top:var(--s4)}
 .acts li{border-top:1px solid var(--rule);transition:border-color .15s linear}
 .acts a{width:100%;min-height:56px;text-decoration:none;justify-content:space-between;gap:var(--s2)}
-.acts a::after,.row__name a::after{content:"\2192";font-weight:400;color:var(--soft);transition:transform .15s ease,color .15s linear}
-.acts li:hover,.acts li:focus-within,.row:hover,.row:focus-within{border-top-color:var(--hot)}
-.acts a:hover::after,.acts a:focus-visible::after,.row__name a:hover::after,.row__name a:focus-visible::after{color:var(--hot);transform:translateX(4px)}
+.acts a::after{content:"\2192";font-weight:400;color:var(--soft);transition:transform .15s ease,color .15s linear}
+.acts li:hover,.acts li:focus-within{border-top-color:var(--hot)}
+.acts a:hover::after,.acts a:focus-visible::after{color:var(--hot);transform:translateX(4px)}
+/* the problem, in four parts: a ruled sheet, the name of the part and what it has to do. Nothing to click: they are there to be thought about */
+.parts{margin-top:var(--s4)}
+.part{display:grid;grid-template-columns:8.5rem minmax(0,1fr);column-gap:var(--s3);align-items:baseline;padding:14px 0;border-top:1px solid var(--rule);transition:border-color .2s linear}
+.part__n{font:600 var(--t-body)/1.35 var(--sans);letter-spacing:-.01em}
+.part__l{color:var(--soft);text-wrap:pretty;transition:color .2s linear}
+@media (hover:hover){.part:hover{border-top-color:var(--hot)}.part:hover .part__l{color:var(--ink)}}
+.parts + .acts{margin-top:0}
 
-.rows{margin-top:var(--s4);border-bottom:1px solid var(--rule)}
-.row{display:grid;grid-template-columns:1fr auto;column-gap:var(--s3);align-items:baseline;padding:var(--s2) 0 var(--s1);
-  border-top:1px solid var(--rule);transition:border-color .15s linear}
-.row__name{font:600 var(--t-row)/1.25 var(--sans);letter-spacing:-.015em}
-.row__name a{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;min-width:44px;text-decoration:none}
-.row__date{text-align:right;white-space:nowrap}
-.row__line{grid-column:1 / -1;max-width:30rem;color:var(--soft);text-wrap:pretty}
-
-/* ---------- each build's own picture: a glimpse on the machine's side, sunk into the dark; no frame ---------- */
-.glimpse{position:fixed;z-index:-1;left:0;top:0;width:58vw;height:100svh;pointer-events:none;opacity:0;background:center / cover no-repeat;
-  transition:opacity .25s linear;
-  -webkit-mask-image:radial-gradient(ellipse 62% 58% at 46% 52%,#000 28%,rgba(0,0,0,.6) 58%,transparent 100%);mask-image:radial-gradient(ellipse 62% 58% at 46% 52%,#000 28%,rgba(0,0,0,.6) 58%,transparent 100%)}
-.glimpse.on{opacity:.92}
-.strip{display:none}
+/* ---------- the glimpses: each picture is light added to the room (screen), never a framed image. One layer per picture, inside the fixed picture.
+   A line names its picture with data-place; pointing at it, focusing it, or (small windows) carrying it past the middle (.mid) lights the layer.
+   The files are fetched after the room is up (html.warm) or at once by the first line that asks ---------- */
+.glimpse{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden;background:center / cover no-repeat;mix-blend-mode:screen;
+  transition:opacity .5s ease,visibility 0s linear .5s;
+  -webkit-mask-image:radial-gradient(ellipse 46% 56% at 50% 50%,#000 30%,rgba(0,0,0,.55) 62%,transparent 100%);mask-image:radial-gradient(ellipse 46% 56% at 50% 50%,#000 30%,rgba(0,0,0,.55) 62%,transparent 100%)}
+.g-work{right:42vw;-webkit-mask-image:radial-gradient(ellipse 62% 58% at 46% 52%,#000 28%,rgba(0,0,0,.6) 58%,transparent 100%);mask-image:radial-gradient(ellipse 62% 58% at 46% 52%,#000 28%,rgba(0,0,0,.6) 58%,transparent 100%)}
+.warm .g-work,html:has([data-place="work"]:is(:focus-visible,:focus-within,.mid)) .g-work,html:has([data-place="work"]:hover) .g-work{background-image:url(places/torqwars.webp)}
+.warm .g-arena,html:has([data-place="arena"]:is(:focus-visible,:focus-within,.mid)) .g-arena,html:has([data-place="arena"]:hover) .g-arena{background-image:url(places/torqwars.webp)}
+.warm .g-hall,html:has([data-place="hall"]:is(:focus-visible,:focus-within,.mid)) .g-hall,html:has([data-place="hall"]:hover) .g-hall{background-image:url(places/hall.webp)}
+.warm .g-stair,html:has([data-place="stair"]:is(:focus-visible,:focus-within,.mid)) .g-stair,html:has([data-place="stair"]:hover) .g-stair{background-image:url(places/stair.webp)}
+.warm .g-steps,html:has([data-place="steps"]:is(:focus-visible,:focus-within,.mid)) .g-steps,html:has([data-place="steps"]:hover) .g-steps{background-image:url(places/steps.webp)}
+.warm .g-slit,html:has([data-place="slit"]:is(:focus-visible,:focus-within,.mid)) .g-slit,html:has([data-place="slit"]:hover) .g-slit{background-image:url(places/slit.webp)}
+.warm .g-frame,html:has([data-place="frame"]:is(:focus-visible,:focus-within,.mid)) .g-frame,html:has([data-place="frame"]:hover) .g-frame{background-image:url(places/frame.webp)}
+html:has([data-place="work"]:is(:focus-visible,:focus-within,.mid)) .g-work,
+html:has([data-place="arena"]:is(:focus-visible,:focus-within,.mid)) .g-arena,
+html:has([data-place="hall"]:is(:focus-visible,:focus-within,.mid)) .g-hall,
+html:has([data-place="stair"]:is(:focus-visible,:focus-within,.mid)) .g-stair,
+html:has([data-place="steps"]:is(:focus-visible,:focus-within,.mid)) .g-steps,
+html:has([data-place="slit"]:is(:focus-visible,:focus-within,.mid)) .g-slit,
+html:has([data-place="frame"]:is(:focus-visible,:focus-within,.mid)) .g-frame{opacity:.92;visibility:visible;transition:opacity .5s ease,visibility 0s}
+@media (hover:hover){html:has([data-place="work"]:hover) .g-work,
+html:has([data-place="arena"]:hover) .g-arena,
+html:has([data-place="hall"]:hover) .g-hall,
+html:has([data-place="stair"]:hover) .g-stair,
+html:has([data-place="steps"]:hover) .g-steps,
+html:has([data-place="slit"]:hover) .g-slit,
+html:has([data-place="frame"]:hover) .g-frame{opacity:.92;visibility:visible;transition:opacity .5s ease,visibility 0s}}
+@media (max-aspect-ratio:4/5){.warm .g-work,html:has([data-place="work"]:is(:focus-visible,:focus-within,.mid)) .g-work,html:has([data-place="work"]:hover) .g-work{background-image:url(places/torqwars-m.webp)}
+.warm .g-arena,html:has([data-place="arena"]:is(:focus-visible,:focus-within,.mid)) .g-arena,html:has([data-place="arena"]:hover) .g-arena{background-image:url(places/torqwars-m.webp)}
+.warm .g-hall,html:has([data-place="hall"]:is(:focus-visible,:focus-within,.mid)) .g-hall,html:has([data-place="hall"]:hover) .g-hall{background-image:url(places/hall-m.webp)}
+.warm .g-stair,html:has([data-place="stair"]:is(:focus-visible,:focus-within,.mid)) .g-stair,html:has([data-place="stair"]:hover) .g-stair{background-image:url(places/stair-m.webp)}
+.warm .g-steps,html:has([data-place="steps"]:is(:focus-visible,:focus-within,.mid)) .g-steps,html:has([data-place="steps"]:hover) .g-steps{background-image:url(places/steps-m.webp)}
+.warm .g-slit,html:has([data-place="slit"]:is(:focus-visible,:focus-within,.mid)) .g-slit,html:has([data-place="slit"]:hover) .g-slit{background-image:url(places/slit-m.webp)}
+.warm .g-frame,html:has([data-place="frame"]:is(:focus-visible,:focus-within,.mid)) .g-frame,html:has([data-place="frame"]:hover) .g-frame{background-image:url(places/frame-m.webp)}}
 
 /* ---------- the pair: a build and its note, each named in the other's voice ---------- */
 .pair{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--s2);font:400 var(--t-label)/1.4 var(--sans)}
-.row .pair{grid-column:1 / -1;margin-top:var(--s1)}
 .pair__k{color:var(--soft)}
-.pair__g{display:inline-flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--s2)}
 .pair__v{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 .pair--note .pair__v{font:400 var(--t-note)/1.15 var(--serif);text-decoration:none;
   background:linear-gradient(var(--cold),var(--cold)) 0 calc(100% - 6px) / 100% 1px no-repeat}
@@ -220,31 +264,54 @@ main{position:relative;z-index:1;overflow-x:clip}
 .pair__v:hover,.pair__v:focus-visible{background-size:100% 2px}
 .scene--build > .col > .pair{margin-top:var(--s2)}
 /* arriving at a partner: a calm mark in its own colour */
-.row,.note,.scene--build .title-build{position:relative;scroll-margin-top:28svh}
-.row::before,.note::before,#torqwars .title-build::before{content:"";position:absolute;left:calc(var(--s2)*-1);top:var(--s2);bottom:var(--s2);width:2px;background:transparent;transition:background-color .4s linear}
-.row:target::before,#torqwars:target .title-build::before{background:var(--hot)}
+.note,.scene--build .title-build{position:relative;scroll-margin-top:28svh}
+.note::before,#torqwars .title-build::before{content:"";position:absolute;left:calc(var(--s2)*-1);top:var(--s2);bottom:var(--s2);width:2px;background:transparent;transition:background-color .4s linear}
+#torqwars:target .title-build::before{background:var(--hot)}
 .note:target::before{background:var(--cold)}
 
 /* ---------- 4: the turn ---------- */
-.scene--turn{min-height:150svh;display:block;padding-top:0;padding-bottom:0}
+.scene--turn{min-height:135svh;display:block;padding-top:0;padding-bottom:0}
 .hold{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:var(--s6) 0}
 .turn__a{font:600 calc(var(--t-title)*.66)/1.12 var(--sans);letter-spacing:-.02em;text-wrap:balance}
 .turn__b{font:400 calc(var(--t-title)*.9)/1.08 var(--serif);letter-spacing:-.005em;text-wrap:balance}
 
 /* ---------- 5: the side that thinks. Serif titles, more air, the middle used ---------- */
 .scene--think .col{width:min(46rem,54vw)}
-.shelf{display:grid;grid-template-columns:10rem minmax(0,1fr);column-gap:var(--s3);align-items:baseline;margin-top:var(--s5)}
-.title-think + .shelf{margin-top:var(--s5)}
-.shelf__name{font:400 var(--t-label)/1.4 var(--sans);color:var(--soft)}
-.note{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--s2);padding:0 0 var(--s3)}
+.notes{margin-top:var(--s4)}
+.note{padding:0 0 var(--s3)}
+.note__l{color:var(--soft);max-width:30rem}
 .note:last-child{padding-bottom:0}
-.note .pair{flex-basis:100%}
 .note__t{display:inline-block;padding:6px 0;font:400 var(--t-notes)/1.1 var(--serif);letter-spacing:-.005em;text-decoration:none;
   background:linear-gradient(var(--cold),var(--cold)) 0 100% / 0 1px no-repeat;transition:background-size .25s ease}
 .note__t:hover,.note__t:focus-visible{background-size:100% 1px}
 
+/* ---------- 5: what I bring. Two hands beside the machine: the cold hand speaks in the serif, the hot hand in Inter 600.
+   At rest six plain lines. The one that is looked at lights its picture in the room, draws its mark, and the others step back ---------- */
+.bring{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--ring) minmax(0,1fr);column-gap:var(--gap);grid-auto-flow:row dense;align-items:start}
+.bring__h{grid-column:1 / -1;text-align:right;padding-right:calc(50% + var(--ring)/2 + var(--gap));margin-bottom:var(--s3);font-size:min(var(--t-title),4.4vw)}
+.skills{display:contents}
+.skill{position:relative;padding:var(--s2) 0;max-width:24rem;cursor:default;transition:opacity .3s ease}
+.skill__n{display:inline;padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat;transition:background-size .35s ease}
+.skill--cold .skill__n{font:400 clamp(2.25rem,1.6rem + 1.7vw,3.25rem)/1.05 var(--serif);letter-spacing:-.005em;background-position:100% 100%}
+.skill--hot .skill__n{font:600 clamp(1.625rem,1.2rem + 1.15vw,2.25rem)/1.1 var(--sans);letter-spacing:-.02em}
+.skill__l{margin-top:var(--s1);color:var(--soft);text-wrap:balance;transition:color .3s ease}
+.skill--cold .skill__l{font:400 1.375rem/1.3 var(--serif)}
+.skill--hot .skill__l{font:400 var(--t-label)/1.45 var(--sans)}
+.skill:focus-visible .skill__n,.skill.mid .skill__n{background-size:100% 1px}
+.skill:focus-visible .skill__l,.skill.mid .skill__l{color:var(--ink)}
+.skill--cold:is(:focus-visible,.mid) .skill__n{color:var(--cold)}.skill--hot:is(:focus-visible,.mid) .skill__n{color:var(--hot)}
+.skills:has(.skill:focus-visible) .skill:not(:focus-visible){opacity:.42}
+@media (hover:hover){
+  .skill:hover .skill__n{background-size:100% 1px}.skill:hover .skill__l{color:var(--ink)}
+  .skill--cold:hover .skill__n{color:var(--cold)}.skill--hot:hover .skill__n{color:var(--hot)}
+  .skills:has(.skill:hover) .skill:not(:hover){opacity:.42}
+}
+.bring .next{grid-column:3}
+
 /* ---------- 6: contact ---------- */
-.scene--contact .title-think{align-self:start;max-width:8.5em;font-size:min(var(--t-title),4.4vw)}
+.ask-h{align-self:start}
+.scene--contact .title-think{max-width:8.5em;margin-left:auto;font-size:min(var(--t-title),4.4vw)}
+.ask-l{margin-top:var(--s2);color:var(--soft)}
 .reach{align-self:start}
 .asks{border-bottom:1px solid var(--rule)}
 .asks li{border-top:1px solid var(--rule);transition:border-color .15s linear}
@@ -279,18 +346,16 @@ main{position:relative;z-index:1;overflow-x:clip}
   /* no veil over the list: each line carries its own soft ground, and steps back when it rises into the ring's third */
   .col::before{content:none}
   .line{position:relative;transition:opacity .25s linear}
-  .line:not(.row)::after{content:"";position:absolute;z-index:-1;inset:-18px -48px;pointer-events:none;background:rgba(var(--shade),.82);
+  .line::after{content:"";position:absolute;z-index:-1;inset:-18px -48px;pointer-events:none;background:rgba(var(--shade),.82);
     -webkit-mask-image:linear-gradient(to bottom,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
-  .row > .line::after{left:-200px;right:-200px}
-  .row > .date::after{content:none}
+  .part.line::after{content:none}
   html:not(.js) .col::before{content:"";inset:calc(var(--f)*-1) -40px;background:rgba(var(--shade),.82)}
-  .line.risen:not(.row):not(:focus-within){opacity:0}
-  .row.risen{border-top-color:transparent}
-  .row:focus-within > .line,.row:target > .line,.note:target{opacity:1!important}
-  .glimpse{display:none}
-  .strip{display:block;grid-column:1 / -1;width:100%;height:72px;margin:var(--s1) 0 var(--s2);object-fit:cover;object-position:50% 42%;opacity:.9;
-    -webkit-mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent)}
-  .col > .strip{margin-top:var(--s3)}
+  .line.risen:not(:focus-within):not(:focus){opacity:0}
+  .note:target{opacity:1!important}
+  .part{grid-template-columns:minmax(0,1fr);padding:12px 0}
+  /* a glimpse keeps to the ring's part of the screen */
+  .glimpse,.g-work{right:0;bottom:38svh;-webkit-mask-image:linear-gradient(to bottom,transparent 40px,#000 30%,#000 62%,transparent);mask-image:linear-gradient(to bottom,transparent 40px,#000 30%,#000 62%,transparent)}
+  html:has([data-place="work"]) .g-work{opacity:0}
   .scene--both,.hold{justify-content:flex-end;padding-bottom:calc(var(--s5) + var(--s2))}
   .scene--turn{padding-top:0}
   .split,.split__line{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s3)}
@@ -304,26 +369,41 @@ main{position:relative;z-index:1;overflow-x:clip}
   .turn span{display:block;text-align:left;order:0}
   .turn .turn__b{order:1}
   .turn__a{font-size:1.75rem}.turn__b{font-size:2.25rem;margin-top:var(--s1)}
-  .scene--contact .title-think{grid-column:1 / -1;justify-self:start;text-align:left;max-width:none;font-size:var(--t-title)}
+  .ask-h{grid-column:1 / -1;justify-self:start;text-align:left}
+  .scene--contact .title-think{max-width:none;margin-left:0;font-size:var(--t-title)}
   .reach{grid-column:1 / -1;justify-self:stretch}
   .ask{min-height:48px}.ask--lead{min-height:56px}
   .scene--contact .split{row-gap:var(--s1)}
   .scene--top{padding-bottom:var(--s5)}
   .scene--top .split{row-gap:var(--s2)}
-  .shelf{display:block}
   .notes{margin-top:var(--s2)}
+  /* the invitation is the last line of the first screen; the thread takes its place */
+  .light{position:relative;left:auto;bottom:auto;transform:none;align-self:flex-start;margin:var(--s2) 0 0}
+  .cue{left:calc(var(--edge) + 14px);bottom:var(--s5);height:44px}
+  /* what I bring: one column under the ring, like the other lists; each voice keeps its face */
+  .scene--skills{justify-content:center;padding-top:50svh;padding-bottom:var(--s6)}
+  .bring{display:block;margin-right:52px}
+  .bring .shade{display:none}
+  .bring__h{text-align:left;padding:0;font-size:var(--t-title)}
+  .skill,.skill.split__l,.skill.split__r{text-align:left;max-width:none;padding:var(--s2) 0}
+  .skill--cold .skill__n{background-position:0 100%}
+  .skills:has(.mid) .skill:not(.mid){opacity:.6}
+  .skills:has(.mid) .skill.risen{opacity:0}
+}
+/* phones: the name and four links share one row */
+@media (max-width:27em){
+  .bar .name{font-size:.9375rem;padding:0 4px 0 0}
+  .nav a{font-size:.9375rem;padding:0 4px}
 }
 /* the narrowest phones: the header stays one clean row, and a date steps under its name */
 @media (max-width:23.25em){
-  .bar .name{font-size:.9375rem;padding:0 4px 0 0}
-  .nav a{padding:0;font-size:.9375rem}
-  .row{grid-template-columns:minmax(0,1fr)}
-  .row__date{text-align:left;grid-row:2}
+  .bar .name,.nav a{font-size:var(--t-small)}
+  .nav a{padding:0 3px}
   .scene--build .col{margin-left:0}
 }
 @media (max-width:21.25em){
-  .bar .name,.nav a{font-size:var(--t-small)}
-  .nav{gap:0 2px}
+  .bar .name{white-space:normal;max-width:6.2em;line-height:1.15}
+  .nav a{padding:0 1px}
   .bar{padding-inline:8px}.bar .name{padding:0}
   .play{font-size:1.3125rem}
 }
@@ -335,9 +415,9 @@ main{position:relative;z-index:1;overflow-x:clip}
   .split{row-gap:var(--s1)}
 }
 @media (forced-colors:active){
-  .hero,.shade,.col::before,.line::after,.glimpse,.strip{display:none}
+  .hero,.shade,.col::before,.line::after,.glimpse{display:none}
 }
-@media print{.hero,#music-slot,.still-btn,.glimpse,.strip,.shade,.col::before{display:none}.scene{min-height:0}.bar{position:static}}
+@media print{.hero,#music-slot,.still-btn,.glimpse,.light,.cue,.shade,.col::before{display:none}.scene{min-height:0}.bar{position:static}}
 
 </style>
 </head>
@@ -345,12 +425,14 @@ main{position:relative;z-index:1;overflow-x:clip}
   <button class="still-btn skip" type="button">Pause motion</button>
   <a class="skip skip--2" href="#torqwars">Skip to the work</a>
 
-  <!-- the picture: one fixed canvas, a still behind it until it is live and whenever it cannot be -->
+  <!-- the picture: one fixed canvas, a still behind it until it is live and whenever it cannot be.
+       The glimpses are light added to the room: one per picture, lit by the line that owns it (see "glimpse" in site.css) -->
   <div class="hero" aria-hidden="true">
     <div class="hero__poster both"></div>
     <div class="hero__poster piano"></div>
     <div class="hero__poster metal"></div>
     <canvas id="hero-canvas"></canvas>
+    <i class="glimpse g-work"></i><i class="glimpse g-arena"></i><i class="glimpse g-hall"></i><i class="glimpse g-stair"></i><i class="glimpse g-steps"></i><i class="glimpse g-slit"></i><i class="glimpse g-frame"></i>
     <div class="hero__grain"></div>
   </div>
 
@@ -359,140 +441,110 @@ main{position:relative;z-index:1;overflow-x:clip}
     <nav class="nav" aria-label="Main">
       <a href="#torqwars">Work</a>
       <a href="#notes">Notes</a>
+      <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
     <span id="music-slot"></span>
   </header>
 
   <main id="main">
-    <div class="glimpse" aria-hidden="true"></div>
     <p id="say" class="sr" role="status" aria-live="polite"></p>
 
-    <!-- 1 -->
+    <!-- 1 TOP. Low light until the first touch: html[data-lit="0"] shows the invitation, "1" takes it away (entry.js sets both) -->
     <section class="scene scene--both scene--top" id="top" data-scene="top" data-side="both" data-seam="0.5" data-fx="0.5" data-zoom="1" data-light="open" aria-labelledby="top-h">
-      <a class="hit hit--l" href="#notes" tabindex="-1" aria-hidden="true"></a><a class="hit hit--r" href="#torqwars" tabindex="-1" aria-hidden="true"></a>
       <div class="split">
         <i class="shade shade--l" aria-hidden="true"></i><i class="shade shade--r" aria-hidden="true"></i>
         <h1 class="split__line" id="top-h"><span class="voice split__l">The hand is not ours to choose.</span> <span class="split__r play">The play is.</span></h1>
         <p class="split__l go"><a class="half half--l" href="#notes">Read the notes</a></p>
         <div class="split__r under">
-          <p class="text who">Co-founder of TorqWars, in Mumbai. I build things people gather around: a trading community, a league, a marketplace, and now RC racing as a sport. I write down what I learn.</p>
+          <p class="text who">Co-founder of TorqWars, in Mumbai. We are making RC racing into a sport. Most of this is still open.</p>
           <p class="go"><a class="half half--r" href="#torqwars">See the work</a></p>
         </div>
       </div>
+      <button class="light" id="light" type="button"><i aria-hidden="true"></i><span>Light the room</span></button>
+      <i class="cue" aria-hidden="true"></i>
     </section>
 
-    <!-- 2 -->
+    <!-- 2 TORQWARS. The only project, and the problem in four parts -->
     <section class="scene scene--build" id="torqwars" data-scene="torqwars" data-side="build" data-seam="0.1" data-fx="0.32" data-zoom="1.32" data-light="forge" aria-labelledby="torqwars-h">
-      <div class="col" data-place="torqwars">
-        <p class="date">2026, now</p>
+      <div class="col" data-place="work">
         <h2 class="title-build" id="torqwars-h" tabindex="-1">TorqWars</h2>
         <p class="lead">To make battling with machines a real sport.</p>
-        <p class="text">RC racing, built as a sport. The first Game Day was 17 October 2026 in Bandra.</p>
+        <p class="text">The first Game Day was 17 October 2026, in Bandra.</p>
+        <ol class="parts" aria-label="The problem, in four parts">
+          <li class="part"><h3 class="part__n">The rules</h3><p class="part__l">They have to feel fair to the person who just lost.</p></li>
+          <li class="part"><h3 class="part__n">The machines</h3><p class="part__l">Close enough that the driver decides the race.</p></li>
+          <li class="part"><h3 class="part__n">The room</h3><p class="part__l">Worth standing in, even when you are not racing.</p></li>
+          <li class="part"><h3 class="part__n">The return</h3><p class="part__l">People have to come back without being asked.</p></li>
+        </ol>
         <ul class="acts">
           <li><a href="reads/work-torqwars.html">Open TorqWars</a></li>
         </ul>
         <p class="pair pair--note"><span class="pair__k">The note behind it:</span> <a class="pair__v" href="#note-growth">Growth is a design choice</a></p>
-        <img class="strip" src="places/torqwars-m.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async">
       </div>
     </section>
 
-    <!-- 3 -->
-    <section class="scene scene--build" id="road" data-scene="road" data-side="build" data-seam="0.1" data-fx="0.3" data-zoom="1.55" data-light="embers" aria-labelledby="road-h">
-      <div class="col">
-        <h2 class="title-build" id="road-h" tabindex="-1">What came before</h2>
-        <ol class="rows">
-          <li class="row" id="korzi" data-place="korzi">
-            <h3 class="row__name"><a href="reads/work-korzi.html">Korzi</a></h3>
-            <p class="date row__date">2025 to 2026</p>
-            <p class="row__line">RC machines.</p>
-            <p class="pair pair--note"><span class="pair__k">The note behind it:</span> <a class="pair__v" href="#note-inversion">Solve it backwards</a></p>
-            <img class="strip" src="places/korzi-m.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async">
-          </li>
-          <li class="row" id="grull" data-place="grull">
-            <h3 class="row__name"><a href="reads/work-grull.html">Grull</a></h3>
-            <p class="date row__date">2023 to 2024</p>
-            <p class="row__line">A freelance marketplace and design studio. It did not find its market, and the platform was sold.</p>
-            <p class="pair pair--note"><span class="pair__k">The note behind it:</span> <a class="pair__v" href="#note-on-fear">On fear</a></p>
-            <img class="strip" src="places/grull-m.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async">
-          </li>
-          <li class="row" id="fino-leagues" data-place="fino-leagues">
-            <h3 class="row__name"><a href="reads/work-fino-leagues.html">Fino Leagues</a></h3>
-            <p class="date row__date">2023 to 2024</p>
-            <p class="row__line">Trading, turned into a league.</p>
-            <p class="pair pair--note"><span class="pair__k">The note behind it:</span> <span class="pair__g"><a class="pair__v" href="#note-crowd">Start with the crowd</a> <span class="sample">Sample</span></span></p>
-            <img class="strip" src="places/fino-leagues-m.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async">
-          </li>
-          <li class="row" id="stockselect" data-place="stockselect">
-            <h3 class="row__name"><a href="reads/work-stockselect.html">StockSelect</a></h3>
-            <p class="date row__date">2018 to 2022</p>
-            <p class="row__line">A community for traders.</p>
-            <p class="pair pair--note"><span class="pair__k">The note behind it:</span> <a class="pair__v" href="#note-self-made">The myth of the self-made</a></p>
-            <img class="strip" src="places/stockselect-m.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async">
-          </li>
-        </ol>
-        <p class="next"><a href="#contact">Work with me</a></p>
-      </div>
-    </section>
-
-    <!-- 4 -->
-    <section class="scene scene--both scene--turn" id="turn" data-scene="turn" data-side="both" data-seam="0.1" data-seam-to="0.9" data-fx="0.5" data-zoom="1.12" data-light="turn" aria-label="Builds and notes">
+    <!-- 3 TURN -->
+    <section class="scene scene--both scene--turn" id="turn" data-scene="turn" data-side="both" data-seam="0.1" data-seam-to="0.9" data-fx="0.5" data-zoom="1.12" data-light="turn" aria-label="From building to writing">
       <div class="hold">
         <div class="split">
           <i class="shade shade--l" aria-hidden="true"></i><i class="shade shade--r" aria-hidden="true"></i>
-          <p class="split__line turn"><span class="split__l turn__b">Each note went into the next build.</span> <span class="split__r turn__a">Each build left a note.</span></p>
+          <p class="split__line turn"><span class="split__l turn__b">What I do not know yet, I write down.</span> <span class="split__r turn__a">What I think I know, I build and test.</span></p>
         </div>
       </div>
     </section>
 
-    <!-- 5 -->
+    <!-- 4 NOTES. Five pieces, in the order of the "Read next" chain on their pages -->
     <section class="scene scene--think" id="notes" data-scene="notes" data-side="think" data-seam="0.9" data-fx="0.76" data-zoom="1.32" data-light="night" aria-labelledby="notes-h">
       <div class="col">
         <h2 class="title-think" id="notes-h" tabindex="-1">Notes</h2>
-        <div class="shelf">
-          <h3 class="shelf__name" id="g-growth">Growth</h3>
-          <ul class="notes" aria-labelledby="g-growth">
-            <li class="note" id="note-growth"><a class="note__t" href="reads/growth.html">Growth is a design choice</a>
-              <span class="pair pair--build"><span class="pair__k">Used in:</span> <a class="pair__v" href="#torqwars">TorqWars</a></span></li>
-            <li class="note" id="note-inversion"><a class="note__t" href="reads/inversion.html">Solve it backwards</a>
-              <span class="pair pair--build"><span class="pair__k">Used in:</span> <a class="pair__v" href="#korzi">Korzi</a></span></li>
-          </ul>
-        </div>
-        <div class="shelf">
-          <h3 class="shelf__name" id="g-market">Going to market</h3>
-          <ul class="notes" aria-labelledby="g-market">
-            <li class="note" id="note-crowd"><a class="note__t" href="reads/crowd.html">Start with the crowd</a> <span class="sample">Sample</span>
-              <span class="pair pair--build"><span class="pair__k">Used in:</span> <a class="pair__v" href="#fino-leagues">Fino Leagues</a></span></li>
-            <li class="note" id="note-one-channel"><a class="note__t" href="reads/one-channel.html">One channel, then the next</a> <span class="sample">Sample</span>
-              <span class="pair pair--build"><span class="pair__k">Used in:</span> <a class="pair__v" href="#torqwars">TorqWars</a></span></li>
-          </ul>
-        </div>
-        <div class="shelf">
-          <h3 class="shelf__name" id="g-writing">Writing</h3>
-          <ul class="notes" aria-labelledby="g-writing">
-            <li class="note" id="note-self-made"><a class="note__t" href="reads/self-made.html">The myth of the self-made</a>
-              <span class="pair pair--build"><span class="pair__k">Used in:</span> <a class="pair__v" href="#stockselect">StockSelect</a></span></li>
-            <li class="note" id="note-on-fear"><a class="note__t" href="reads/on-fear.html">On fear</a>
-              <span class="pair pair--build"><span class="pair__k">Used in:</span> <a class="pair__v" href="#grull">Grull</a></span></li>
-            <li class="note" id="note-on-love"><a class="note__t" href="reads/on-love.html">On love</a>
-              <span class="pair pair--note"><span class="pair__k">Read next:</span> <a class="pair__v" href="#note-on-fear">On fear</a></span></li>
-          </ul>
-        </div>
-        <p class="next"><a href="#contact">Work with me</a></p>
+        <ol class="notes">
+          <li class="note" id="note-self-made"><a class="note__t" href="reads/self-made.html">The myth of the self-made</a>
+            <p class="note__l">You owe your start. You answer for the rest.</p></li>
+          <li class="note" id="note-growth"><a class="note__t" href="reads/growth.html">Growth is a design choice</a>
+            <p class="note__l">Growth is something you design for.</p>
+            <p class="pair pair--build"><span class="pair__k">Used in:</span> <a class="pair__v" href="#torqwars">TorqWars</a></p></li>
+          <li class="note" id="note-on-fear"><a class="note__t" href="reads/on-fear.html">On fear</a>
+            <p class="note__l">Ask what is worth being afraid of.</p></li>
+          <li class="note" id="note-on-love"><a class="note__t" href="reads/on-love.html">On love</a>
+            <p class="note__l">Love does not promise that anything stays.</p></li>
+          <li class="note" id="note-inversion"><a class="note__t" href="reads/inversion.html">Solve it backwards</a>
+            <p class="note__l">Start from the failure and work back.</p></li>
+        </ol>
+        <p class="next"><a href="#skills">What I bring</a></p>
       </div>
     </section>
 
-    <!-- 6 -->
+    <!-- 5 SKILLS. Six lines, two hands: "cold" speaks in the serif, "hot" in Inter 600. data-place names the picture each one lights in the room -->
+    <section class="scene scene--both scene--skills" id="skills" data-scene="skills" data-side="both" data-seam="0.5" data-fx="0.5" data-fy="0.5" data-zoom="1.6" data-light="calm" aria-labelledby="skills-h">
+      <div class="bring">
+        <i class="shade shade--l" aria-hidden="true"></i><i class="shade shade--r" aria-hidden="true"></i>
+        <h2 class="title-think bring__h" id="skills-h" tabindex="-1">What I bring</h2>
+        <ol class="skills">
+          <li class="skill skill--cold split__l" data-place="arena" tabindex="0"><h3 class="skill__n">Play</h3><p class="skill__l">Turned an activity into a league.</p></li>
+          <li class="skill skill--hot split__r" data-place="hall" tabindex="0"><h3 class="skill__n">People</h3><p class="skill__l">Built communities, then stayed to run them.</p></li>
+          <li class="skill skill--hot split__r" data-place="stair" tabindex="0"><h3 class="skill__n">Selling</h3><p class="skill__l">Sold face to face, against targets.</p></li>
+          <li class="skill skill--hot split__r" data-place="steps" tabindex="0"><h3 class="skill__n">Hosting</h3><p class="skill__l">Worked behind a bar, judged at ScopeBev and WorldSkills India.</p></li>
+          <li class="skill skill--cold split__l" data-place="slit" tabindex="0"><h3 class="skill__n">Risk</h3><p class="skill__l">Traded full time for years.</p></li>
+          <li class="skill skill--cold split__l" data-place="frame" tabindex="0"><h3 class="skill__n">Making</h3><p class="skill__l">Drew an RC truck from scratch in CAD, in 2025.</p></li>
+        </ol>
+        <p class="next"><a href="#contact">Show me something you made</a></p>
+      </div>
+    </section>
+
+    <!-- 6 CONTACT -->
     <section class="scene scene--both scene--contact" id="contact" data-scene="contact" data-side="both" data-seam="0.5" data-fx="0.5" data-zoom="1" data-light="calm" aria-labelledby="contact-h">
       <div class="split">
         <i class="shade shade--l" aria-hidden="true"></i><i class="shade shade--r" aria-hidden="true"></i>
-        <h2 class="title-think split__l" id="contact-h" tabindex="-1">Tell me what you are building.</h2>
+        <div class="split__l ask-h">
+          <h2 class="title-think" id="contact-h" tabindex="-1">Show me something you made.</h2>
+          <p class="ask-l">A few lines are enough.</p>
+        </div>
         <div class="split__r reach">
           <ul class="asks">
-            <li><a class="ask ask--lead" href="mailto:ck@torqwars.com?subject=Work%20with%20CK" data-contact="work">Work with me</a></li>
+            <li><a class="ask ask--lead" href="mailto:ck@torqwars.com?subject=Something%20I%20made" data-contact="work">Work with me</a></li>
             <li><a class="ask" href="mailto:ck@torqwars.com?subject=Meeting%20request" data-contact="meet">Ask for a meeting</a></li>
             <li><a class="ask" href="mailto:ck@torqwars.com?subject=Hello" data-contact="mail">Send a mail</a></li>
-            <li><a class="ask" href="#torqwars">Know more first</a></li>
           </ul>
           <ul class="social" aria-label="Elsewhere">
             <li><a href="https://www.linkedin.com/in/chanderkantsharma/" rel="me noopener">LinkedIn</a></li>
@@ -508,30 +560,28 @@ main{position:relative;z-index:1;overflow-x:clip}
     </section>
   </main>
 
-  <!-- a build and its note: following the pair goes to the partner, keeps focus there, and tells the room -->
   <script>(function(){
     var root=document.documentElement,small=matchMedia('(max-width:43.74em)');
-    /* a build and its note: following the pair goes to the partner, keeps focus there, and tells the room. html.jumping while the page travels */
-    function partner(){var id=location.hash.slice(1),el=id&&document.getElementById(id);if(!el||!el.matches('.note,.row,#torqwars'))return;var f=el.matches('#torqwars')?el.querySelector('h2'):el.querySelector('a');if(f)f.focus({preventScroll:true});}
+    /* a pair (TorqWars and its note): following it goes to the partner, keeps focus there, and tells the room. html.jumping while the page travels */
+    function partner(){var id=location.hash.slice(1),el=id&&document.getElementById(id);if(!el||!el.matches('.note,#torqwars'))return;var f=el.matches('#torqwars')?el.querySelector('h2'):el.querySelector('a');if(f)f.focus({preventScroll:true});}
     addEventListener('hashchange',partner);
     var jt=0;function landed(){clearTimeout(jt);root.classList.remove('jumping')}
     document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;root.classList.add('jumping');clearTimeout(jt);jt=setTimeout(landed,1400)});
     addEventListener('scrollend',landed);
     function tell(e){var a=e.target.closest&&e.target.closest('.pair__v');if(!a||!window.room||typeof window.room.link!=='function')return;var r=a.getBoundingClientRect(),s=a.closest('.scene');try{window.room.link(s?s.dataset.side:'both',(r.left+r.width/2)/innerWidth,(r.top+r.height/2)/innerHeight)}catch(err){}}
     document.addEventListener('pointerover',tell);document.addEventListener('focusin',tell);document.addEventListener('click',tell);
-    /* each build's own picture: a glimpse beside the machine while its row is pointed at or focused. Fetched only after the room is up */
-    var g=document.querySelector('.glimpse'),ready=false,now='';
-    function warm(){if(ready||small.matches)return;ready=true;[].forEach.call(document.querySelectorAll('[data-place]'),function(el){new Image().src='places/'+el.dataset.place+'.webp'})}
-    addEventListener('load',function(){setTimeout(warm,2500)});
-    function show(e){var el=e.target.closest&&e.target.closest('[data-place]');if(!g||small.matches)return;if(!el){if(e.type==='pointerover'&&now){now='';g.classList.remove('on')}return}warm();if(now!==el.dataset.place){now=el.dataset.place;g.style.backgroundImage='url(places/'+now+'.webp)'}g.classList.add('on')}
-    function hide(e){var el=e.target.closest&&e.target.closest('[data-place]');if(!g||!el||(e.relatedTarget&&el.contains(e.relatedTarget)))return;now='';g.classList.remove('on')}
-    document.addEventListener('pointerover',show);document.addEventListener('focusin',show);document.addEventListener('focusout',hide);
-    /* small windows: the top third belongs to the ring. Lines that rise into it step back */
-    var lines=[].slice.call(document.querySelectorAll('.scene--build .col > :not(.rows), .row, .row > *, .scene--think .col > h2, .shelf__name, .note, .scene--think .next')),tick=0;
+    /* the glimpses are fetched after the room is up (html.warm), or at once by the line that is pointed at */
+    addEventListener('load',function(){setTimeout(function(){root.classList.add('warm')},2500)});
+    /* small windows: the top third belongs to the ring. Lines that rise into it step back; the line with a picture that passes the middle lights it (.mid) */
+    var lines=[].slice.call(document.querySelectorAll('.scene--build .col > *, .part, .scene--think .col > h2, .note, .scene--think .next, .bring > h2, .skill, .bring > .next')),places=[].slice.call(document.querySelectorAll('.skill')),tick=0;
     lines.forEach(function(el){el.classList.add('line')});
-    function rise(){tick=0;var on=small.matches,h=innerHeight,at=h*.44;lines.forEach(function(el){var r=on&&el.getBoundingClientRect();el.classList.toggle('risen',!!r&&r.bottom>-h&&r.top<h&&(el.matches('.row')?r.top:r.top+r.height/2)<at)})}
+    function rise(){tick=0;var on=small.matches,h=innerHeight,at=h*.44,m=h*.62,best=null,d=h*.16;
+      lines.forEach(function(el){var r=on&&el.getBoundingClientRect();el.classList.toggle('risen',!!r&&r.bottom>-h&&r.top<h&&r.top+r.height/2<at)});
+      if(on)places.forEach(function(el){var r=el.getBoundingClientRect(),q=Math.abs(r.top+r.height/2-m);if(q<d){d=q;best=el}});
+      places.forEach(function(el){el.classList.toggle('mid',el===best)});
+      if(best)root.classList.add('warm')}
     addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(rise)},{passive:true});addEventListener('resize',rise);rise();
   })();</script>
-  <script type="module" src="hero.js"></script>
+  <script type="module" src="hero.js" onerror="document.documentElement.dataset.lit='1'"></script>
 </body>
 </html>
